@@ -15,7 +15,7 @@ services:
       - key: LOG_LEVEL
         value: info
       - key: CORS_ORIGIN
-        value: https://medical-project.wasmer.app
+        value: https://medical-project-26.wasmer.app
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAME_SITE
