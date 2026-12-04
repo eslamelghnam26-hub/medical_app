@@ -27,6 +27,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+# Demo/POC build configuration; contains only the public API URL, no secrets.
+!.env.production
 backend/.env
 backend/.env.*
 !backend/.env.example
