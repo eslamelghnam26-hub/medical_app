@@ -10,7 +10,7 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react'
-import type { AppRoute } from '../../appRoutes'
+import type { AppRoute, Navigate } from '../../appRoutes'
 
 export type Announce = (message: string) => void
 
@@ -38,7 +38,7 @@ export function DashboardTopNav({
 }: {
   onAction: Announce
   breadcrumb?: string
-  onNavigate?: (route: AppRoute) => void
+  onNavigate?: Navigate
   searchValue?: string
   onSearchChange?: (value: string) => void
   todayLabel?: string | null
@@ -66,7 +66,13 @@ export function DashboardTopNav({
 
         <button
           type="button"
-          onClick={() => goTo('patients', 'إدارة المرضى والمواعيد')}
+          onClick={() => {
+            if (onNavigate) {
+              onNavigate('patients', { new: '1' })
+            } else {
+              onAction('إدارة المرضى والمواعيد')
+            }
+          }}
           className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1 text-xs font-semibold leading-4 text-white"
         >
           مريض جديد

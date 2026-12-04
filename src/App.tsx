@@ -162,7 +162,7 @@ function AppRoutes() {
   }
 
   if (route === 'patients') {
-    return <PatientsPage navigate={navigate} />
+    return <PatientsPage navigate={navigate} openNewPatient={query.new === '1'} />
   }
 
   if (route === 'dashboard') {

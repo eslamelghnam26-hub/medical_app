@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Navigate } from '../appRoutes'
 import { useAuth } from '../auth/useAuth'
 import { ErrorState, Field, FormDialog, FormErrors, LoadingState, StatusBadge } from '../components/clinical/ClinicalUi'
@@ -11,7 +11,7 @@ import { clinicApi } from '../lib/clinicApi'
 import { clinicalApi, type ClinicalPatient } from '../lib/clinicalApi'
 import { createAppointmentFormSchema, createPatientFormSchema } from '../schemas/clinical'
 
-type PatientsPageProps = { navigate?: Navigate }
+type PatientsPageProps = { navigate?: Navigate; openNewPatient?: boolean }
 
 type PatientDraft = {
   fullName: string
@@ -47,7 +47,7 @@ function messageFrom(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback
 }
 
-export function PatientsPage({ navigate }: PatientsPageProps) {
+export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageProps) {
   const { me } = useAuth()
   const canCreate = useClinicalPermission('tenant.patients.create')
   const canBook = useClinicalPermission('tenant.appointments.create')
@@ -82,6 +82,14 @@ export function PatientsPage({ navigate }: PatientsPageProps) {
   const rows = useMemo(() => resource.state.data?.items ?? [], [resource.state.data])
   const notify = (message: string) => setAnnouncement(message)
   const refresh = () => setRevision((value) => value + 1)
+
+  useEffect(() => {
+    if (!openNewPatient) return
+    // oxlint-disable-next-line react/set-state-in-effect -- open the dialog from a one-shot route query
+    if (canCreate) setDialog('patient')
+    // Consume the one-shot query flag so closing the dialog does not reopen it.
+    navigate?.('patients')
+  }, [openNewPatient, canCreate, navigate])
 
   const submitPatient = async () => {
     setFormErrors({})

@@ -48,7 +48,7 @@ describe('clinic shell chrome (M-4)', () => {
     )
     await screen.findByText('عيادة الحقيقة')
     fireEvent.click(screen.getByRole('button', { name: 'مريض جديد' }))
-    expect(navigate).toHaveBeenCalledWith('patients')
+    expect(navigate).toHaveBeenCalledWith('patients', { new: '1' })
   })
 
   it('only renders a clinic switcher when a real handler is supplied', async () => {
