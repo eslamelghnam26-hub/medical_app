@@ -69,19 +69,19 @@ export async function seedFoundationalData(pools: Pools, nodeEnv = 'development'
   const platform = pools.platform
   const tenantAlpha = await insertTenant(
     platform,
-    'ط¹ظٹط§ط¯ط© طھط¬ط±ظٹط¨ظٹط© ط£ظ„ظپط§ â€” ط¨ظٹط§ظ†ط§طھ ط؛ظٹط± ط­ظ‚ظٹظ‚ظٹط©',
+    'عيادة تجريبية ألفا — بيانات غير حقيقية',
     'synthetic-alpha',
   )
   const tenantBeta = await insertTenant(
     platform,
-    'ظ…ط±ظƒط² طھط¬ط±ظٹط¨ظٹ ط¨ظٹطھط§ â€” ط¨ظٹط§ظ†ط§طھ ط؛ظٹط± ط­ظ‚ظٹظ‚ظٹط©',
+    'مركز تجريبي بيتا — بيانات غير حقيقية',
     'synthetic-beta',
   )
 
   const users = {
-    ownerAlpha: await insertUser(platform, 'ظ…ط§ظ„ظƒ طھط¬ط±ظٹط¨ظٹ ط£ظ„ظپط§', 'owner.alpha'),
-    ownerBeta: await insertUser(platform, 'ظ…ط§ظ„ظƒ طھط¬ط±ظٹط¨ظٹ ط¨ظٹطھط§', 'owner.beta'),
-    doctorAlpha: await insertUser(platform, 'ط·ط¨ظٹط¨ طھط¬ط±ظٹط¨ظٹ ط£ظ„ظپط§', 'doctor.alpha'),
+    ownerAlpha: await insertUser(platform, 'مالك تجريبي ألفا', 'owner.alpha'),
+    ownerBeta: await insertUser(platform, 'مالك تجريبي بيتا', 'owner.beta'),
+    doctorAlpha: await insertUser(platform, 'طبيب تجريبي ألفا', 'doctor.alpha'),
   }
 
   const roles = {
@@ -122,8 +122,8 @@ export async function seedFoundationalData(pools: Pools, nodeEnv = 'development'
   const tenantSeeds = [
     {
       tenantId: tenantAlpha,
-      branchName: 'ط§ظ„ظپط±ط¹ ط§ظ„طھط¬ط±ظٹط¨ظٹ ط§ظ„ط±ط¦ظٹط³ظٹ ط£ظ„ظپط§',
-      departmentName: 'ظ‚ط³ظ… طھط¬ط±ظٹط¨ظٹ ط£ظ„ظپط§',
+      branchName: 'الفرع التجريبي الرئيسي ألفا',
+      departmentName: 'قسم تجريبي ألفا',
       ownerId: users.ownerAlpha,
       doctorId: users.doctorAlpha,
       roleId: roles.tenantOwner,
@@ -131,8 +131,8 @@ export async function seedFoundationalData(pools: Pools, nodeEnv = 'development'
     },
     {
       tenantId: tenantBeta,
-      branchName: 'ط§ظ„ظپط±ط¹ ط§ظ„طھط¬ط±ظٹط¨ظٹ ط§ظ„ط±ط¦ظٹط³ظٹ ط¨ظٹطھط§',
-      departmentName: 'ظ‚ط³ظ… طھط¬ط±ظٹط¨ظٹ ط¨ظٹطھط§',
+      branchName: 'الفرع التجريبي الرئيسي بيتا',
+      departmentName: 'قسم تجريبي بيتا',
       ownerId: users.ownerBeta,
       doctorId: users.ownerBeta,
       roleId: roles.tenantOwner,

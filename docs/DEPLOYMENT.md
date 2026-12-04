@@ -1,10 +1,15 @@
 # Deployment Notes
 
-The frontend is hosted on Wasmer. The current app URL used for verification is
-`https://medical-project-26.wasmer.app/`; replace it with the actual app URL if
-the app is deployed under a different name. The hosted frontend cannot call a
-backend on `127.0.0.1`; the API must be reachable over HTTPS from the public
-internet.
+The frontend is hosted on Wasmer at `https://medical-app.wasmer.app/`. Wasmer
+builds the Vite app from the `eslamelghnam26-hub/medical_app` GitHub repository
+and redeploys on every push to `main`. The hosted frontend cannot call a backend
+on `127.0.0.1`; the API must be reachable over HTTPS from the public internet.
+
+For the current demo/POC deployment, the API is exposed through a temporary
+Cloudflare quick tunnel and the URL is committed in `.env.production` so Wasmer
+can bake it into the static build. This is a demo setup, not production hosting:
+the tunnel URL changes if `cloudflared` restarts, and the backend must stay
+running.
 
 ## Backend
 
@@ -24,7 +29,7 @@ Required environment variables:
 | `DATABASE_URL` | Supabase session-pooler URL for `eyadaty_tenant_app` |
 | `PLATFORM_DATABASE_URL` | Supabase session-pooler URL for `eyadaty_platform_app` |
 | `MIGRATION_DATABASE_URL` | Supabase pooler URL for the migration/admin role |
-| `CORS_ORIGIN` | The exact deployed frontend origin, for example `https://medical-project-26.wasmer.app` |
+| `CORS_ORIGIN` | The exact deployed frontend origin, for example `https://medical-app.wasmer.app` |
 | `COOKIE_SECURE` | `true` |
 | `COOKIE_SAME_SITE` | `strict` when frontend and API share a site; `none` when they are on different sites |
 | `TRUST_PROXY` | `true` when TLS terminates at the host/proxy |
@@ -55,7 +60,7 @@ Configure the host health check to use `/api/v1/ready`.
 The repository includes `render.yaml` for a Render Docker web service in the
 Frankfurt region. Create a new Render Blueprint from the GitHub repository and
 fill the `sync: false` secrets in the dashboard. The blueprint sets
-`CORS_ORIGIN=https://medical-project-26.wasmer.app` and
+`CORS_ORIGIN=https://medical-app.wasmer.app` and
 `COOKIE_SAME_SITE=none`, because the Render hostname is on a different site from
 `wasmer.app`. Update `CORS_ORIGIN` if the frontend uses a different Wasmer app
 URL.
@@ -112,6 +117,19 @@ dashboard, make sure nested entries use forward slashes. Windows
 ```powershell
 tar.exe -a -c -f site.zip -C dist index.html favicon.svg icons.svg assets
 ```
+
+### Current demo build
+
+For the POC, `.env.production` contains only the public API URL and is committed
+so Wasmer's GitHub build uses it automatically. If the backend tunnel changes:
+
+1. Start the backend and `cloudflared`.
+2. Update `VITE_API_BASE_URL` in `.env.production`.
+3. Set the backend `CORS_ORIGIN` to `https://medical-app.wasmer.app`.
+4. Push `main`; Wasmer rebuilds and redeploys the frontend.
+
+Never put database passwords, Supabase secret keys, session peppers, or MFA keys
+in `.env.production`.
 
 ## Verification after deployment
 
