@@ -11,11 +11,11 @@ type FormFieldProps = {
 
 export function FormField({ id, label, icon, action, error, children }: FormFieldProps) {
   return (
-    <div className="flex w-full flex-col gap-1">
+    <div className="flex w-full flex-col gap-1.5">
       <div className="flex w-full items-center justify-between gap-2">
         <label
           htmlFor={id}
-          className="flex items-center gap-1 text-xs font-semibold leading-4 text-slate-900"
+          className="flex items-center gap-1 text-xs font-semibold leading-4 text-slate-700"
         >
           <span>{label}</span>
           {icon}
@@ -26,7 +26,7 @@ export function FormField({ id, label, icon, action, error, children }: FormFiel
       {children}
 
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-[11px] font-medium leading-4 text-rose-600">
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium leading-4 text-rose-700">
           {error}
         </p>
       ) : null}

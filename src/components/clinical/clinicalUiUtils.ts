@@ -1,5 +1,4 @@
-export const inputClass =
-  'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal text-slate-800 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100'
+export { inputClass } from '../ui/tokens'
 
 import { formatDateTime } from '../../lib/dateTime'
 
