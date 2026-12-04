@@ -64,7 +64,8 @@ export function requireAuth(context: AuthContext) {
   }
 }
 
-function assertMfaForPrivilegedRole(auth: AuthenticatedUser, mfaRequired: boolean): void {
+function assertMfaForPrivilegedRole(context: AuthContext, auth: AuthenticatedUser, mfaRequired: boolean): void {
+  if (context.config.MFA_MODE === 'disabled') return
   if (!mfaRequired) return
   if (!auth.mfaEnabledAt) {
     throw new AppError({
@@ -88,7 +89,7 @@ export function requirePlatformPermission(context: AuthContext, requiredCodes: s
     if (auth.session.scope !== 'platform' || !auth.platformAdmin) {
       throw new AppError({ status: 403, code: 'PLATFORM_FORBIDDEN', message: 'هذه الصلاحية مخصصة لمالك المنصة فقط.' })
     }
-    assertMfaForPrivilegedRole(auth, auth.platformAdmin.mfaRequired)
+    assertMfaForPrivilegedRole(context, auth, auth.platformAdmin.mfaRequired)
 
     const roleResult = await context.pools.platform.query<{ roleId: string }>(
       `SELECT role_id::text AS "roleId" FROM roles
@@ -120,7 +121,7 @@ export function requireTenantPermission(context: AuthContext, requiredCodes: str
       throw new AppError({ status: 403, code: 'TENANT_FORBIDDEN', message: 'لا تملك صلاحية الوصول إلى هذه العيادة.' })
     }
 
-    assertMfaForPrivilegedRole(auth, membership.roleName === 'tenant_owner')
+    assertMfaForPrivilegedRole(context, auth, membership.roleName === 'tenant_owner')
 
     const permissions = await resolveTenantPermissions(context, tenantId, auth.userId, membership)
     if (!requiredCodes.some((code) => permissions.includes(code))) {

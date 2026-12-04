@@ -195,7 +195,10 @@ async function effectivePermissions(context: AuthContext, auth: AuthenticatedUse
   return { platformPermissions, tenantPermissions }
 }
 
-function mfaState(auth: AuthenticatedUser) {
+function mfaState(context: AuthContext, auth: AuthenticatedUser) {
+  if (context.config.MFA_MODE === 'disabled') {
+    return { enabled: false, verifiedInSession: true, enrollmentRequired: false }
+  }
   const privilegedRole =
     auth.session.scope === 'platform' ||
     auth.memberships.some((membership) => membership.tenantId === auth.session.activeTenantId && membership.roleName === 'tenant_owner')
@@ -259,7 +262,8 @@ export function createAuthService(context: AuthContext) {
       await revokeCookieSession(request, context)
 
       const scope = identity.platformAdminId ? 'platform' : 'tenant_staff'
-      const mfaRequired = Boolean(identity.platformAdminId && identity.platformMfaRequired)
+      const mfaRequired =
+        context.config.MFA_MODE !== 'disabled' && Boolean(identity.platformAdminId && identity.platformMfaRequired)
       const memberships = scope === 'tenant_staff' ? await getMemberships(context.pools.platform, identity.userId) : []
 
       if (mfaRequired && identity.mfaEnabledAt) {
@@ -414,7 +418,7 @@ export function createAuthService(context: AuthContext) {
         scope: auth.session.scope,
         activeTenantId: auth.session.activeTenantId,
         landing: landingFor(auth.session.scope, auth.memberships),
-        mfa: mfaState(auth),
+        mfa: mfaState(context, auth),
         memberships,
         permissions,
         session: sessionDto(auth.session),

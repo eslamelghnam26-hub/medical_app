@@ -56,6 +56,8 @@ export const envSchema = z.object({
   // Phase 3 identity and session settings. No default credential or key is provided.
   SESSION_PEPPER: z.string().min(32, 'SESSION_PEPPER must be at least 32 characters'),
   MFA_ENCRYPTION_KEY: secret64,
+  // Demo/POC switch. Production must keep MFA required.
+  MFA_MODE: z.enum(['required', 'disabled']).default('required'),
   COOKIE_SECURE: z
     .enum(['true', 'false'])
     .default('false')
@@ -103,6 +105,9 @@ export const envSchema = z.object({
   }
   if (value.PORTAL_OTP_MODE !== 'disabled') {
     addIssue('PORTAL_OTP_MODE', 'Test OTP mode must never be enabled in production')
+  }
+  if (value.MFA_MODE !== 'required') {
+    addIssue('MFA_MODE', 'MFA_MODE must remain required in production')
   }
   if (
     placeholderPattern.test(value.SESSION_PEPPER) ||

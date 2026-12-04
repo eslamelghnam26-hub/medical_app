@@ -35,6 +35,7 @@ Required environment variables:
 | `TRUST_PROXY` | `true` when TLS terminates at the host/proxy |
 | `SESSION_PEPPER` | A fresh long random value |
 | `MFA_ENCRYPTION_KEY` | A fresh 32-byte base64 value |
+| `MFA_MODE` | `required` in production; `disabled` only for the local demo/POC |
 | `SEED_ALLOWED` | `false` |
 | `PORTAL_OTP_MODE` | `disabled` |
 
@@ -121,7 +122,9 @@ tar.exe -a -c -f site.zip -C dist index.html favicon.svg icons.svg assets
 ### Current demo build
 
 For the POC, `.env.production` contains only the public API URL and is committed
-so Wasmer's GitHub build uses it automatically. If the backend tunnel changes:
+so Wasmer's GitHub build uses it automatically. The demo backend runs with
+`MFA_MODE=disabled` and the synthetic admin and doctor accounts use separate
+passwords. Do not use this mode in production. If the backend tunnel changes:
 
 1. Start the backend and `cloudflared`.
 2. Update `VITE_API_BASE_URL` in `.env.production`.
@@ -136,9 +139,10 @@ in `.env.production`.
 1. `GET https://<backend-host>/api/v1/ready` returns `ready`.
 2. The deployed frontend loads without a CSP `connect-src` violation.
 3. Login with `doctor.alpha@synthetic.example` reaches the doctor dashboard.
-4. Login with `admin.alpha@synthetic.example`. A fresh seed prompts for TOTP
-   enrollment on first use; an already-enrolled account asks for the current
-   authenticator code. Both paths should reach clinic settings.
+4. Login with `admin.alpha@synthetic.example`. For the current demo,
+   `MFA_MODE=disabled` means it goes directly to clinic settings. In production,
+   a fresh privileged account prompts for TOTP enrollment and an enrolled
+   account asks for the current authenticator code.
 5. Confirm the browser only sends the session cookie to the backend origin and
    that `Set-Cookie` is marked `Secure`, `HttpOnly`, and either `SameSite=Strict`
    (same-site deployment) or `SameSite=None` with CSRF/Origin checks intact
