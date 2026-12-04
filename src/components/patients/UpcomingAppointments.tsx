@@ -20,46 +20,46 @@ export function UpcomingAppointments({ onAction }: { onAction: Announce }) {
   ]
 
   return (
-    <section className="flex w-full flex-col gap-2 rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full flex-col gap-2 rounded-control bg-white p-3 shadow-card">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1">
-          <span className="h-4 w-4 rounded-sm bg-emerald-700" aria-hidden="true" />
+          <span className="h-4 w-4 rounded-control bg-emerald-700" aria-hidden="true" />
           <h2 className="text-base font-semibold leading-6 text-slate-900">مواعيد قادمة اليوم</h2>
         </div>
-        <span className="text-[10px] font-bold leading-4 text-emerald-700">مباشر</span>
+        <span className="text-xs font-bold leading-4 text-emerald-700">مباشر</span>
       </div>
 
       {items.map(({ patient, time, physician, status, statusClass }) => (
-        <article key={patient.mrn} className="flex flex-col gap-1 rounded-lg bg-blue-50 p-2">
+        <article key={patient.mrn} className="flex flex-col gap-1 rounded-control bg-slate-50 p-2">
           <div className="flex items-start justify-between gap-2">
-            <span className="rounded-xs bg-white px-1 py-0.5 text-[10px] font-semibold leading-4 text-slate-900">
+            <span className="rounded-control bg-white px-1 py-0.5 text-xs font-semibold leading-4 text-slate-900">
               {time}
             </span>
             <div className="flex flex-col items-end">
               <span className="text-right text-base font-semibold leading-6 text-slate-900">{patient.name}</span>
-              <span className="text-right text-[10px] font-semibold leading-4 text-zinc-500">
+              <span className="text-right text-xs font-semibold leading-4 text-slate-600">
                 {patient.mrn} • {physician}
               </span>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-2 border-t border-blue-100/60 pt-1">
+          <div className="flex items-center justify-between gap-2 border-t border-line/60 pt-1">
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => onAction(`تم إلغاء موعد ${patient.name}`)}
-                className="rounded-xs bg-rose-200/40 px-1 py-0.5 text-[10px] font-semibold leading-4 text-red-800"
+                className="rounded-control bg-rose-200/40 px-1 py-0.5 text-xs font-semibold leading-4 text-red-800"
               >
                 إلغاء
               </button>
               <button
                 type="button"
                 onClick={() => onAction(`تم فتح تعديل موعد ${patient.name}`)}
-                className="rounded-xs bg-white px-1 py-0.5 text-[10px] font-semibold leading-4 text-slate-900"
+                className="rounded-control bg-white px-1 py-0.5 text-xs font-semibold leading-4 text-slate-900"
               >
                 تعديل
               </button>
             </div>
-            <span className={`text-right text-[10px] font-medium leading-4 ${statusClass}`}>{status}</span>
+            <span className={`text-right text-xs font-medium leading-4 ${statusClass}`}>{status}</span>
           </div>
         </article>
       ))}

@@ -125,7 +125,7 @@ export function DoctorExamPanel({ onAction }: { onAction?: (message: string) => 
             </select>
           </Field>
 
-          <p className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+          <p className="rounded-control bg-slate-50 px-3 py-2 text-xs text-slate-600">
             تُسجَّل القياسات على الزيارة المحددة فقط، ويتحقق الخادم من ملكية الطبيب للزيارة.
           </p>
 
@@ -151,24 +151,24 @@ export function DoctorExamPanel({ onAction }: { onAction?: (message: string) => 
           </Field>
 
           {draft.sourceCode === 'demo' ? (
-            <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+            <p role="alert" className="rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
               سيُعرض هذا السجل بوضوح كقيمة عرض تجريبي ولن يُعامل كقياس حقيقي.
             </p>
           ) : null}
-          {submitError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-700">{submitError}</p> : null}
+          {submitError ? <p role="alert" className="rounded-control border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{submitError}</p> : null}
           <FormErrors errors={errors} />
           <div className="flex justify-end">
             <button
               type="button"
               disabled={submitting}
               onClick={submit}
-              className="rounded-lg bg-sky-700 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-control bg-sky-700 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               حفظ القياس
             </button>
           </div>
 
-          <div className="border-t border-slate-200 pt-3">
+          <div className="border-t border-line pt-3">
             <h3 className="mb-2 text-xs font-bold text-slate-700">أحدث القياسات على هذه الزيارة</h3>
             {observationsResource.state.status === 'loading' ? <LoadingState label="جارٍ تحميل القياسات..." /> : null}
             {observationsResource.state.status === 'error' ? (
@@ -180,13 +180,13 @@ export function DoctorExamPanel({ onAction }: { onAction?: (message: string) => 
             {observations.length > 0 ? (
               <ul className="flex flex-col gap-2">
                 {observations.map((observation) => (
-                  <li key={observation.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs">
+                  <li key={observation.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2 text-xs">
                     <span className="font-mono" dir="ltr">{observation.code}</span>
                     <span>{observation.value} {observation.unit ?? ''}</span>
                     <span className={observation.isDemo ? 'text-amber-700' : 'text-emerald-700'}>
                       {observationSourceLabel(observation.sourceCode)}
                     </span>
-                    <span className="text-[10px] text-slate-500" dir="ltr">{formatLocal(observation.recordedAt)}</span>
+                    <span className="text-xs text-slate-500" dir="ltr">{formatLocal(observation.recordedAt)}</span>
                   </li>
                 ))}
               </ul>

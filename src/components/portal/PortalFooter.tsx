@@ -10,7 +10,7 @@ export function PortalFooter({ clinicName, supportPhone, onAction }: PortalFoote
   return (
     <footer className="w-full bg-white shadow-[0px_-1px_4px_0px_rgba(15,43,72,0.03)]">
       <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-6 sm:px-6">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-normal leading-4 text-zinc-700">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-normal leading-4 text-slate-700">
           <button
             type="button"
             onClick={() => onAction('سيتم فتح صفحة المساعدة والدعم الطبي.')}
@@ -18,7 +18,7 @@ export function PortalFooter({ clinicName, supportPhone, onAction }: PortalFoote
           >
             المساعدة والدعم الطبي
           </button>
-          <span className="text-neutral-300">•</span>
+          <span className="text-slate-400">•</span>
           <button
             type="button"
             onClick={() => onAction('سيتم فتح سياسة الخصوصية وسرية البيانات.')}
@@ -26,16 +26,16 @@ export function PortalFooter({ clinicName, supportPhone, onAction }: PortalFoote
           >
             سياسة الخصوصية وسرية البيانات
           </button>
-          <span className="text-neutral-300">•</span>
+          <span className="text-slate-400">•</span>
           <span className="font-mono font-medium" dir="ltr">
             {supportPhone || 'غير مسجل'}
           </span>
         </div>
         <div className="flex items-center gap-2 text-right">
           <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-          <p className="text-xs font-normal leading-4 text-zinc-700">
+          <p className="text-xs font-normal leading-4 text-slate-700">
             {clinicName}
-            <span className="block text-[10px] font-medium text-zinc-500">
+            <span className="block text-xs font-medium text-slate-600">
               بيانات الاعتماد تُعرض إذا كانت مسجلة في إعدادات العيادة
             </span>
           </p>

@@ -53,10 +53,10 @@ function settledValue<T>(result: PromiseSettledResult<T>): T | null {
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg bg-white p-4 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="rounded-control bg-white p-4 shadow-card">
       <div className="mb-3 flex flex-col gap-1">
         <h2 className="text-right text-sm font-semibold leading-5 text-slate-900">{title}</h2>
-        {description ? <p className="text-right text-xs leading-5 text-zinc-700">{description}</p> : null}
+        {description ? <p className="text-right text-xs leading-5 text-slate-700">{description}</p> : null}
       </div>
       {children}
     </section>
@@ -84,7 +84,7 @@ function Field({
     'w-full rounded-sm border border-blue-100 bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-sky-950'
   return (
     <label className="flex min-w-0 flex-col gap-1">
-      <span className="text-right text-[10px] font-semibold leading-4 text-zinc-700">{label}</span>
+      <span className="text-right text-xs font-semibold leading-4 text-slate-700">{label}</span>
       {textarea ? (
         <textarea
           value={value}
@@ -104,7 +104,7 @@ function Field({
           dir={type === 'email' || type === 'number' ? 'ltr' : undefined}
         />
       )}
-      {error?.length ? <span className="text-right text-[10px] text-red-700">{error.join('، ')}</span> : null}
+      {error?.length ? <span className="text-right text-xs text-red-700">{error.join('، ')}</span> : null}
     </label>
   )
 }
@@ -122,11 +122,11 @@ function SelectField({
 }) {
   return (
     <label className="flex min-w-0 flex-col gap-1">
-      <span className="text-right text-[10px] font-semibold leading-4 text-zinc-700">{label}</span>
+      <span className="text-right text-xs font-semibold leading-4 text-slate-700">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-sm border border-blue-100 bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-sky-950"
+        className="w-full rounded-control border border-line bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
       >
         <option value="">—</option>
         {options.map((option) => (
@@ -140,7 +140,7 @@ function SelectField({
 }
 
 function Empty({ label }: { label: string }) {
-  return <p className="rounded-sm bg-blue-50 p-3 text-right text-xs leading-5 text-zinc-700">{label}</p>
+  return <p className="rounded-control bg-slate-50 p-3 text-right text-xs leading-5 text-slate-700">{label}</p>
 }
 
 function SubmitButton({ label, busy }: { label: string; busy: boolean }) {
@@ -148,7 +148,7 @@ function SubmitButton({ label, busy }: { label: string; busy: boolean }) {
     <button
       type="submit"
       disabled={busy}
-      className="inline-flex items-center rounded-sm bg-sky-950 px-4 py-1 text-xs font-semibold leading-4 text-white disabled:opacity-60"
+      className="inline-flex items-center rounded-control bg-brand-800 px-4 py-1 text-xs font-semibold leading-4 text-white disabled:opacity-60 hover:bg-brand-900 transition-colors"
     >
       {busy ? 'جارٍ الحفظ...' : label}
     </button>
@@ -465,7 +465,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
           <Field label="التفضيلات (JSON)" value={profileForm.preferencesJson} onChange={(value) => setProfileForm({ ...profileForm, preferencesJson: value })} textarea />
           <Field label="سبب التعديل" value={profileForm.reason} onChange={(value) => setProfileForm({ ...profileForm, reason: value })} error={fieldErrors.reason} />
           <div className="flex items-end">
-            {canManageSettings ? <SubmitButton label="حفظ البيانات" busy={busy} /> : <span className="text-xs text-zinc-700">للقراءة فقط</span>}
+            {canManageSettings ? <SubmitButton label="حفظ البيانات" busy={busy} /> : <span className="text-xs text-slate-700">للقراءة فقط</span>}
           </div>
         </form>
       )}
@@ -496,7 +496,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
             <Field label="السبب" value={branchForm.reason} onChange={(value) => setBranchForm({ ...branchForm, reason: value })} error={fieldErrors.reason} />
             <div className="flex items-end gap-2">
               <SubmitButton label={editingBranch ? 'حفظ التعديل' : 'إنشاء الفرع'} busy={busy} />
-              {editingBranch ? <button type="button" onClick={() => setEditingBranch(null)} className="text-xs text-zinc-700">إلغاء</button> : null}
+              {editingBranch ? <button type="button" onClick={() => setEditingBranch(null)} className="text-xs text-slate-700">إلغاء</button> : null}
             </div>
           </form>
         </Card>
@@ -509,16 +509,16 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         ) : (
           <div className="flex flex-col gap-2">
             {branches.map((branch) => (
-              <div key={branch.id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2">
+              <div key={branch.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2">
                 <div className="flex flex-col items-start">
                   <span className="text-xs font-semibold text-slate-900">{branch.name}</span>
-                  <span className="font-mono text-[10px] text-zinc-700">{branch.code ?? '—'} · {branch.status}</span>
+                  <span className="font-mono text-xs text-slate-700">{branch.code ?? '—'} · {branch.status}</span>
                 </div>
                 {canManageSettings ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      className="text-xs text-sky-950 underline"
+                      className="text-xs text-brand-800 underline"
                       onClick={() => {
                         setEditingBranch(branch.id)
                         setBranchForm({ name: branch.name, code: branch.code ?? '', address: branch.address ?? '', phone: branch.phone ?? '', reason: '' })
@@ -548,7 +548,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
                         {branch.status === 'active' ? 'إيقاف' : 'تفعيل'}
                       </button>
                     ) : (
-                      <span className="text-[10px] text-emerald-700">الفرع الرئيسي</span>
+                      <span className="text-xs text-emerald-700">الفرع الرئيسي</span>
                     )}
                   </div>
                 ) : null}
@@ -583,7 +583,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
             <Field label="السبب" value={departmentForm.reason} onChange={(value) => setDepartmentForm({ ...departmentForm, reason: value })} error={fieldErrors.reason} />
             <div className="flex items-end gap-2">
               <SubmitButton label={editingDepartment ? 'حفظ التعديل' : 'إنشاء القسم'} busy={busy} />
-              {editingDepartment ? <button type="button" onClick={() => setEditingDepartment(null)} className="text-xs text-zinc-700">إلغاء</button> : null}
+              {editingDepartment ? <button type="button" onClick={() => setEditingDepartment(null)} className="text-xs text-slate-700">إلغاء</button> : null}
             </div>
           </form>
         </Card>
@@ -596,16 +596,16 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         ) : (
           <div className="flex flex-col gap-2">
             {departments.map((department) => (
-              <div key={department.id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2">
+              <div key={department.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2">
                 <div className="flex flex-col items-start">
                   <span className="text-xs font-semibold text-slate-900">{department.name}</span>
-                  <span className="text-[10px] text-zinc-700">{department.branchName ?? 'بدون فرع'} · {department.status}</span>
+                  <span className="text-xs text-slate-700">{department.branchName ?? 'بدون فرع'} · {department.status}</span>
                 </div>
                 {canManageSettings ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      className="text-xs text-sky-950 underline"
+                      className="text-xs text-brand-800 underline"
                       onClick={() => {
                         setEditingDepartment(department.id)
                         setDepartmentForm({ name: department.name, branchId: department.branchId ?? '', description: department.description ?? '', reason: '' })
@@ -676,7 +676,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
                 <Field label="السبب" value={staffForm.reason} onChange={(value) => setStaffForm({ ...staffForm, reason: value })} error={fieldErrors.reason} />
                 <div className="flex items-end gap-2">
                   <SubmitButton label="حفظ التعديل" busy={busy} />
-                  <button type="button" onClick={() => setEditingStaff(null)} className="text-xs text-zinc-700">إلغاء</button>
+                  <button type="button" onClick={() => setEditingStaff(null)} className="text-xs text-slate-700">إلغاء</button>
                 </div>
               </form>
             ) : (
@@ -724,9 +724,9 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
               </form>
             )}
             {activationToken ? (
-              <div role="alert" className="mt-3 rounded-sm border border-emerald-200 bg-emerald-50 p-3">
+              <div role="alert" className="mt-3 rounded-control border border-emerald-200 bg-emerald-50 p-3">
                 <p className="text-right text-xs font-semibold text-emerald-950">رمز التفعيل لمرة واحدة (لا يُحفظ ككلمة مرور):</p>
-                <textarea readOnly value={activationToken} dir="ltr" className="mt-2 w-full rounded-sm bg-white p-2 font-mono text-xs" />
+                <textarea readOnly value={activationToken} dir="ltr" className="mt-2 w-full rounded-control bg-white p-2 font-mono text-xs" />
               </div>
             ) : null}
           </Card>
@@ -740,16 +740,16 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         ) : (
           <div className="flex flex-col gap-2">
             {staff.map((member) => (
-              <div key={member.membershipId} className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2">
+              <div key={member.membershipId} className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2">
                 <div className="flex flex-col items-start">
                   <span className="text-xs font-semibold text-slate-900">{member.fullName}</span>
-                  <span className="text-[10px] text-zinc-700">{member.email ?? '—'} · {member.role} · {member.status}</span>
+                  <span className="text-xs text-slate-700">{member.email ?? '—'} · {member.role} · {member.status}</span>
                 </div>
                 {canManageStaff ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      className="text-xs text-sky-950 underline"
+                      className="text-xs text-brand-800 underline"
                       onClick={() => {
                         setEditingStaff(member.membershipId)
                         setStaffForm({ role: member.role, branchId: member.branchId ?? '', departmentId: member.departmentId ?? '', jobTitle: member.jobTitle ?? '', reason: '' })
@@ -841,7 +841,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
             <Field label="السبب" value={doctorForm.reason} onChange={(value) => setDoctorForm({ ...doctorForm, reason: value })} error={fieldErrors.reason} />
             <div className="flex items-end gap-2">
               <SubmitButton label={editingDoctor ? 'حفظ التعديل' : 'إضافة الطبيب'} busy={busy} />
-              {editingDoctor ? <button type="button" onClick={() => setEditingDoctor(null)} className="text-xs text-zinc-700">إلغاء</button> : null}
+              {editingDoctor ? <button type="button" onClick={() => setEditingDoctor(null)} className="text-xs text-slate-700">إلغاء</button> : null}
             </div>
           </form>
         </Card>
@@ -854,15 +854,15 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         ) : (
           <div className="flex flex-col gap-2">
             {doctors.map((doctor) => (
-              <div key={doctor.id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2">
+              <div key={doctor.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2">
                 <div className="flex flex-col items-start">
                   <span className="text-xs font-semibold text-slate-900">{doctor.displayName}</span>
-                  <span className="font-mono text-[10px] text-zinc-700">{doctor.licenseNumber ?? '—'} · {doctor.status}</span>
+                  <span className="font-mono text-xs text-slate-700">{doctor.licenseNumber ?? '—'} · {doctor.status}</span>
                 </div>
                 {canManageDoctors ? (
                   <button
                     type="button"
-                    className="text-xs text-sky-950 underline"
+                    className="text-xs text-brand-800 underline"
                     onClick={() => {
                       setEditingDoctor(doctor.id)
                       setDoctorForm({ displayName: doctor.displayName, userId: doctor.userId ?? '', licenseNumber: doctor.licenseNumber ?? '', branchId: doctor.branchId ?? '', departmentId: doctor.departmentId ?? '', status: doctor.status === 'active' ? 'active' : 'inactive', reason: '' })
@@ -889,9 +889,9 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
             <div className="flex flex-col gap-2">
               <h3 className="text-right text-xs font-semibold text-slate-900">الأدوار النظامية</h3>
               {roles.length === 0 ? <Empty label="لا توجد أدوار." /> : roles.map((role) => (
-                <div key={role.id} className="rounded-sm bg-blue-50 p-2">
+                <div key={role.id} className="rounded-control bg-slate-50 p-2">
                   <p className="text-right text-xs font-semibold text-slate-900">{role.name}</p>
-                  <p className="mt-1 text-right font-mono text-[10px] leading-4 text-zinc-700">{role.permissions.join(' · ') || 'لا صلاحيات'}</p>
+                  <p className="mt-1 text-right font-mono text-xs leading-4 text-slate-700">{role.permissions.join(' · ') || 'لا صلاحيات'}</p>
                 </div>
               ))}
             </div>
@@ -931,8 +931,8 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
                 ) : (
                   <div className="flex flex-col gap-1">
                     {staffDetail.permissionOverrides.map((item) => (
-                      <div key={item.permissionCode} className="flex items-center justify-between rounded-sm bg-blue-50 p-2">
-                        <span className="font-mono text-[10px] text-zinc-700">{item.permissionCode} · {item.effect}</span>
+                      <div key={item.permissionCode} className="flex items-center justify-between rounded-control bg-slate-50 p-2">
+                        <span className="font-mono text-xs text-slate-700">{item.permissionCode} · {item.effect}</span>
                         {canManageStaff ? (
                           <button
                             type="button"
@@ -976,11 +976,11 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
     return (
       <div className="flex flex-col gap-4">
         {providerReady ? (
-          <div className="rounded-sm border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+          <div className="rounded-control border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
             المزوّد مفعّل. يمكنك متابعة الفواتير المستحقة عبر رابط الدفع الذي يولّده الخادم فقط.
           </div>
         ) : (
-          <div className="rounded-sm border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="status">
+          <div className="rounded-control border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="status">
             لم يتم اختيار مزوّد دفع بعد (D-19). يمكنك مراجعة فواتيرك واشتراكك فقط؛ لا يمكن بدء دفع فعلي أو إدخال بيانات
             بطاقة. لا تُخزّن أي أسرار مزوّد في المتصفح.
           </div>
@@ -990,13 +990,13 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
           {billingSummary.state.status === 'loading' ? (
             <Empty label="جارٍ تحميل الملخص..." />
           ) : billingSummary.state.status === 'error' ? (
-            <div className="rounded-sm bg-rose-50 p-3 text-xs text-red-800" role="alert">
+            <div className="rounded-control bg-rose-50 p-3 text-xs text-red-800" role="alert">
               {billingSummary.state.error}
             </div>
           ) : !summary ? (
             <Empty label="لا يوجد اشتراك مرتبط بهذه العيادة." />
           ) : (
-            <div className="grid gap-2 text-xs text-zinc-700 sm:grid-cols-2">
+            <div className="grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
               <div>الباقة: <span className="font-semibold">{summary.subscription?.planName ?? '—'}</span></div>
               <div>الحالة: <span className="font-semibold">{summary.subscription?.status ?? '—'}</span></div>
               <div>السعر: <span dir="ltr">{summary.subscription ? money(summary.subscription.priceMinor, summary.subscription.currencyCode) : '—'}</span></div>
@@ -1011,7 +1011,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
           {billingInvoices.state.status === 'loading' ? (
             <Empty label="جارٍ تحميل الفواتير..." />
           ) : billingInvoices.state.status === 'error' ? (
-            <div className="rounded-sm bg-rose-50 p-3 text-xs text-red-800" role="alert">
+            <div className="rounded-control bg-rose-50 p-3 text-xs text-red-800" role="alert">
               {billingInvoices.state.error}
             </div>
           ) : invoices.length === 0 ? (
@@ -1021,16 +1021,16 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
               {invoices.map((invoice) => (
                 <div
                   key={invoice.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2 text-xs"
                 >
-                  <span className="font-mono text-[10px]" dir="ltr">{invoice.invoiceNo}</span>
+                  <span className="font-mono text-xs" dir="ltr">{invoice.invoiceNo}</span>
                   <span dir="ltr">{money(invoice.amountMinor, invoice.currencyCode)}</span>
                   <span>{invoice.status}</span>
                   <span>{new Date(invoice.issuedAt).toLocaleDateString('ar-EG')}</span>
                   {canManageBilling && invoice.status === 'open' ? (
                     <button
                       type="button"
-                      className="rounded-sm bg-sky-950 px-2 py-1 text-[11px] text-white disabled:opacity-50"
+                      className="rounded-control bg-brand-800 px-2 py-1 text-xs text-white disabled:opacity-50 hover:bg-brand-900 transition-colors"
                       disabled={busy || !providerReady}
                       onClick={() => void checkoutInvoice(invoice)}
                     >
@@ -1044,7 +1044,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         </Card>
 
         {billingError ? (
-          <div className="rounded-sm bg-rose-50 p-3 text-xs text-red-800" role="alert">
+          <div className="rounded-control bg-rose-50 p-3 text-xs text-red-800" role="alert">
             {billingError}
           </div>
         ) : null}
@@ -1061,9 +1061,9 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
       ) : (
         <div className="flex flex-col gap-1">
           {audit.map((entry) => (
-            <div key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-blue-50 p-2">
-              <span className="font-mono text-[10px] text-zinc-700">{entry.action} · {entry.entityType}</span>
-              <span className="text-[10px] text-zinc-700">{entry.actorName ?? 'النظام'} · {entry.createdAt}</span>
+            <div key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-slate-50 p-2">
+              <span className="font-mono text-xs text-slate-700">{entry.action} · {entry.entityType}</span>
+              <span className="text-xs text-slate-700">{entry.actorName ?? 'النظام'} · {entry.createdAt}</span>
             </div>
           ))}
         </div>
@@ -1148,22 +1148,22 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
 
       <div className="flex w-full flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label className="flex items-center gap-2 text-xs text-zinc-700">
+          <label className="flex items-center gap-2 text-xs text-slate-700">
             بحث الخادم
             <input
               value={listSearch}
               onChange={(event) => setListSearch(event.target.value)}
               placeholder="ابحث بالاسم أو الرخصة أو البريد"
-              className="w-56 rounded-sm border border-blue-100 bg-white px-2 py-1 text-xs"
+              className="w-56 rounded-control border border-line bg-white px-2 py-1 text-xs"
             />
           </label>
           {section === 'staff' ? (
-            <label className="flex items-center gap-2 text-xs text-zinc-700">
+            <label className="flex items-center gap-2 text-xs text-slate-700">
               الدور
               <select
                 value={staffRole}
                 onChange={(event) => setStaffRole(event.target.value)}
-                className="rounded-sm border border-blue-100 bg-white px-2 py-1 text-xs"
+                className="rounded-control border border-line bg-white px-2 py-1 text-xs"
               >
                 <option value="">الكل</option>
                 {ALL_STAFF_ROLES.map((role) => (
@@ -1175,7 +1175,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
           <button
             type="button"
             onClick={() => void load()}
-            className="rounded-sm bg-white px-3 py-1 text-xs font-medium text-slate-900 shadow-sm"
+            className="rounded-control bg-white px-3 py-1 text-xs font-medium text-slate-900 shadow-card"
           >
             تحديث البيانات
           </button>
@@ -1183,7 +1183,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
 
         {loading ? <p role="status">جارٍ تحميل البيانات من الخادم...</p> : null}
         {error ? (
-          <div role="alert" className="rounded-sm bg-red-50 p-3 text-xs text-red-800">
+          <div role="alert" className="rounded-control bg-red-50 p-3 text-xs text-red-800">
             <p>تعذر تحميل بيانات العيادة: {error}</p>
             <button type="button" onClick={() => void load()} className="mt-2 underline">إعادة المحاولة</button>
           </div>
@@ -1192,7 +1192,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
         {!loading && !error ? renderSection() : null}
 
         {announcement ? (
-          <p role="status" className="rounded-sm bg-teal-50 p-2 text-xs text-emerald-900">
+          <p role="status" className="rounded-control bg-brand-50 p-2 text-xs text-emerald-900">
             {announcement}
           </p>
         ) : null}
@@ -1203,26 +1203,26 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
 
       {confirmation ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <div role="dialog" aria-modal="true" aria-label={confirmation.title} className="w-full max-w-md rounded-lg bg-white p-4 shadow-xl">
+          <div role="dialog" aria-modal="true" aria-label={confirmation.title} className="w-full max-w-md rounded-control bg-white p-4 shadow-overlay">
             <h2 className="text-right text-sm font-semibold text-slate-900">{confirmation.title}</h2>
-            <p className="mt-2 text-right text-xs leading-5 text-zinc-700">{confirmation.description}</p>
+            <p className="mt-2 text-right text-xs leading-5 text-slate-700">{confirmation.description}</p>
             <label className="mt-3 flex flex-col gap-1">
-              <span className="text-right text-[10px] font-semibold text-zinc-700">السبب (8 أحرف على الأقل)</span>
+              <span className="text-right text-xs font-semibold text-slate-700">السبب (8 أحرف على الأقل)</span>
               <input
                 value={confirmReason}
                 onChange={(event) => setConfirmReason(event.target.value)}
-                className="rounded-sm border border-blue-100 px-2 py-1 text-xs"
+                className="rounded-control border border-line px-2 py-1 text-xs"
               />
             </label>
             <div className="mt-4 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmation(null)} className="rounded-sm px-3 py-1 text-xs text-zinc-700">
+              <button type="button" onClick={() => setConfirmation(null)} className="rounded-control px-3 py-1 text-xs text-slate-700">
                 إلغاء
               </button>
               <button
                 type="button"
                 disabled={busy || confirmReason.trim().length < 8}
                 onClick={() => void confirmation.action(confirmReason.trim())}
-                className="rounded-sm bg-red-700 px-3 py-1 text-xs font-semibold text-white disabled:opacity-50"
+                className="rounded-control bg-red-700 px-3 py-1 text-xs font-semibold text-white disabled:opacity-50"
               >
                 {confirmation.confirmLabel}
               </button>

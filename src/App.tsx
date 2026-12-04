@@ -48,9 +48,9 @@ const ReceptionWorkspacePage = lazy(() =>
 function LoadingScreen() {
   return (
     <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 font-sans text-slate-900">
-      <div className="rounded-lg bg-white px-6 py-5 text-center shadow-sm">
+      <div className="rounded-control bg-white px-6 py-5 text-center shadow-card">
         <p className="text-sm font-semibold">جارٍ التحقق من الجلسة...</p>
-        <p className="mt-1 text-xs text-zinc-500">لا يتم الوصول إلى أي واجهة قبل تأكيد الهوية من الخادم.</p>
+        <p className="mt-1 text-xs text-slate-600">لا يتم الوصول إلى أي واجهة قبل تأكيد الهوية من الخادم.</p>
       </div>
     </main>
   )
@@ -61,7 +61,7 @@ function ForbiddenScreen({ me, navigate }: { me: Me; navigate: Navigate }) {
   const landing = landingRoute(me)
   return (
     <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 text-center shadow-sm">
+      <div className="w-full max-w-md rounded-control bg-white p-6 text-center shadow-card">
         <h1 className="text-lg font-bold">لا تملك صلاحية الوصول إلى هذه الواجهة</h1>
         <p className="mt-2 text-xs leading-6 text-zinc-600">
           تم تحديد الصلاحيات من الخادم بناءً على الجلسة وعضوية العيادة النشطة.
@@ -70,14 +70,14 @@ function ForbiddenScreen({ me, navigate }: { me: Me; navigate: Navigate }) {
           <button
             type="button"
             onClick={() => navigate(landing)}
-            className="rounded-sm bg-sky-950 px-4 py-2 text-xs font-semibold text-white"
+            className="rounded-control bg-brand-800 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-900 transition-colors"
           >
             العودة إلى الواجهة المصرّح بها
           </button>
           <button
             type="button"
             onClick={() => void logout()}
-            className="rounded-sm border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+            className="rounded-control border border-line px-4 py-2 text-xs font-semibold text-slate-700"
           >
             تسجيل الخروج
           </button>

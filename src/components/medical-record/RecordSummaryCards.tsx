@@ -32,13 +32,13 @@ function SummaryCard({
     tone === 'danger' ? 'text-red-700' : tone === 'success' ? 'text-emerald-700' : 'text-sky-950'
 
   return (
-    <article className={`flex min-w-0 flex-col gap-1 rounded-lg border p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] ${toneClass}`}>
+    <article className={`flex min-w-0 flex-col gap-1 rounded-control border p-3 shadow-card ${toneClass}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-right text-[10px] font-semibold leading-4 text-zinc-500">{label}</span>
+        <span className="text-right text-xs font-semibold leading-4 text-slate-600">{label}</span>
         <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden="true" />
       </div>
       <p className={`text-right text-lg font-bold leading-6 ${iconClass}`}>{value}</p>
-      {hint ? <p className="truncate text-right text-[10px] font-medium leading-4 text-zinc-600">{hint}</p> : null}
+      {hint ? <p className="truncate text-right text-xs font-medium leading-4 text-zinc-600">{hint}</p> : null}
     </article>
   )
 }

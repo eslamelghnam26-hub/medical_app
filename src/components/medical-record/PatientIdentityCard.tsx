@@ -15,10 +15,10 @@ function Detail({
   mono?: boolean
 }) {
   return (
-    <div className={`rounded-sm bg-blue-50 p-2 ${wide ? 'sm:col-span-2' : ''}`}>
+    <div className={`rounded-control bg-slate-50 p-2 ${wide ? 'sm:col-span-2' : ''}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-right text-xs font-semibold leading-4 text-zinc-700">{label}</span>
-        {Icon ? <Icon className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" /> : null}
+        <span className="text-right text-xs font-semibold leading-4 text-slate-700">{label}</span>
+        {Icon ? <Icon className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" /> : null}
       </div>
       <p
         dir={/[ا-ي]/.test(value) ? 'rtl' : 'ltr'}
@@ -32,22 +32,22 @@ function Detail({
 
 export function PatientIdentityCard({ patient }: { patient: Patient }) {
   return (
-    <section className="flex w-full flex-col gap-3 rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full flex-col gap-3 rounded-control bg-white p-3 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-50 pb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`flex h-12 w-12 items-center justify-center rounded-xl text-lg font-semibold leading-6 ${patient.avatarClass}`}>
+          <span className={`flex h-12 w-12 items-center justify-center rounded-card text-lg font-semibold leading-6 ${patient.avatarClass}`}>
             {patient.avatar}
           </span>
           <div className="text-right">
             <h2 className="text-xl font-semibold leading-7 text-slate-900">{patient.name}</h2>
             <div className="flex flex-wrap items-center justify-end gap-2 pt-0.5">
-              <span className="rounded-xs bg-blue-50 px-1 py-0.5 font-mono text-[10px] font-semibold leading-4 text-slate-900">
+              <span className="rounded-control bg-slate-50 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-slate-900">
                 {patient.mrn}
               </span>
-              <span className="rounded-xs bg-teal-200 px-1 py-0.5 text-[10px] font-semibold leading-4 text-emerald-700">
+              <span className="rounded-control bg-brand-200 px-1 py-0.5 text-xs font-semibold leading-4 text-emerald-700">
                 {patient.status}
               </span>
-              <span className="text-[10px] font-semibold leading-4 text-zinc-500">
+              <span className="text-xs font-semibold leading-4 text-slate-600">
                 تاريخ التسجيل: {patient.registrationDate}
               </span>
             </div>

@@ -16,17 +16,17 @@ function KpiCard({
   note: string
 }) {
   return (
-    <article className="flex min-w-0 flex-col items-start gap-0.5 rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <article className="flex min-w-0 flex-col items-start gap-0.5 rounded-control bg-white p-3 shadow-card">
       <div className="flex w-full items-center justify-between gap-2">
-        <span className={`flex h-7 w-7 items-center justify-center rounded-sm ${iconClass}`}>{icon}</span>
-        <h2 className="text-right text-xs font-semibold leading-4 text-zinc-700">{title}</h2>
+        <span className={`flex h-7 w-7 items-center justify-center rounded-control ${iconClass}`}>{icon}</span>
+        <h2 className="text-right text-xs font-semibold leading-4 text-slate-700">{title}</h2>
       </div>
       <div className="w-full pt-2">
         <div className="flex w-full items-end justify-between gap-2">
           <span className="text-2xl font-bold leading-8 text-slate-900">{value}</span>
-          <span className="text-right text-[10px] font-semibold leading-4 text-zinc-700">{unit}</span>
+          <span className="text-right text-xs font-semibold leading-4 text-slate-700">{unit}</span>
         </div>
-        <p className="mt-1 text-right text-[10px] font-semibold leading-4 text-emerald-700">{note}</p>
+        <p className="mt-1 text-right text-xs font-semibold leading-4 text-emerald-700">{note}</p>
       </div>
     </article>
   )

@@ -176,7 +176,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
             <button
               type="button"
               onClick={() => setDialog('patient')}
-              className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+              className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
             >
               تسجيل مريض جديد
             </button>
@@ -190,21 +190,21 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
         {resource.state.status === 'ready' && rows.length === 0 ? <EmptyStateCompat message="لا يوجد مرضى مطابقون للبحث." /> : null}
 
         {resource.state.status === 'ready' && rows.length > 0 ? (
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-panel border border-line bg-white shadow-card">
             <table className="w-full min-w-[640px] text-right text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-600">
+              <thead className="border-b border-line bg-slate-50 text-xs text-slate-600">
                 <tr>
-                  <th className="px-4 py-3">المريض</th>
-                  <th className="px-4 py-3">الملف</th>
-                  <th className="px-4 py-3">الهاتف</th>
-                  <th className="px-4 py-3">تاريخ الميلاد</th>
-                  <th className="px-4 py-3">الحالة</th>
-                  <th className="px-4 py-3">إجراءات</th>
+                  <th scope="col" className="px-4 py-3">المريض</th>
+                  <th scope="col" className="px-4 py-3">الملف</th>
+                  <th scope="col" className="px-4 py-3">الهاتف</th>
+                  <th scope="col" className="px-4 py-3">تاريخ الميلاد</th>
+                  <th scope="col" className="px-4 py-3">الحالة</th>
+                  <th scope="col" className="px-4 py-3">إجراءات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {rows.map((patient: ClinicalPatient) => (
-                  <tr key={patient.id} className="hover:bg-slate-50/60">
+                  <tr key={patient.id} className="transition-colors hover:bg-slate-50">
                     <td className="px-4 py-3 font-semibold text-slate-800">{patient.fullName}</td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">
                       {patient.mrn}
@@ -213,15 +213,15 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                       {patient.phoneE164 ?? '—'}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600">{patient.dateOfBirth ?? '—'}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-xs text-slate-600">
                       <StatusBadge status={patient.status} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-xs text-slate-600">
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() => go('record', { patient: patient.id, patientName: patient.fullName })}
-                          className="rounded-md border border-slate-300 px-2 py-1 text-[11px] font-semibold text-slate-700"
+                          className="rounded-control border border-line-strong px-2 py-1 text-xs font-semibold text-slate-700 transition-colors"
                         >
                           الملف الطبي
                         </button>
@@ -232,7 +232,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                               setBookingDraft((current) => ({ ...current, patientId: patient.id }))
                               setDialog('booking')
                             }}
-                            className="rounded-md bg-slate-900 px-2 py-1 text-[11px] font-semibold text-white"
+                            className="rounded-control bg-brand-700 px-2 py-1 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
                           >
                             حجز موعد
                           </button>
@@ -254,7 +254,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                 type="button"
                 disabled={page === 1}
                 onClick={() => setPage((value) => Math.max(1, value - 1))}
-                className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-40"
+                className="rounded-control border border-line-strong px-3 py-1 disabled:opacity-40 transition-colors"
               >
                 السابق
               </button>
@@ -262,7 +262,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                 type="button"
                 disabled={page * 10 >= (resource.state.data?.total ?? 0)}
                 onClick={() => setPage((value) => value + 1)}
-                className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-40"
+                className="rounded-control border border-line-strong px-3 py-1 disabled:opacity-40 transition-colors"
               >
                 التالي
               </button>
@@ -302,8 +302,8 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
           <FormErrors errors={formErrors} />
           {submitError ? <p role="alert" className="text-xs text-rose-700">{submitError}</p> : null}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button>
-            <button type="button" onClick={submitPatient} className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white">حفظ</button>
+            <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
+            <button type="button" onClick={submitPatient} className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors">حفظ</button>
           </div>
         </FormDialog>
       ) : null}
@@ -342,8 +342,8 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
           <FormErrors errors={formErrors} />
           {submitError ? <p role="alert" className="text-xs text-rose-700">{submitError}</p> : null}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button>
-            <button type="button" onClick={submitBooking} className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white">حجز</button>
+            <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
+            <button type="button" onClick={submitBooking} className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors">حجز</button>
           </div>
         </FormDialog>
       ) : null}
@@ -355,7 +355,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
 
 function EmptyStateCompat({ message }: { message: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500">
+    <div className="rounded-card border border-dashed border-line-strong bg-white px-4 py-10 text-center text-sm text-slate-500">
       {message}
     </div>
   )

@@ -25,7 +25,7 @@ const tabs: Array<{ key: ClinicSection; label: string }> = [
 ]
 
 const actionButtonClass =
-  'inline-flex items-center gap-1 rounded-sm bg-white px-3 py-1 text-xs font-medium leading-4 text-slate-900 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]'
+  'inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-control border border-line bg-white px-3 text-xs font-medium leading-4 text-slate-900 shadow-sm transition-colors hover:bg-slate-50'
 
 type SettingsHeaderProps = {
   active: ClinicSection
@@ -56,14 +56,14 @@ export function SettingsHeader({
   }
 
   return (
-    <section className="flex w-full flex-col gap-3 bg-white px-4 py-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:px-6 lg:px-8 2xl:px-10">
+    <section className="flex w-full flex-col gap-3 bg-white px-4 py-3 shadow-card sm:px-6 lg:px-8 2xl:px-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {canManageSettings ? (
             <button
               type="button"
               onClick={() => select('settings', 'فتح إعدادات ومواعيد العمل')}
-              className="inline-flex items-center gap-1 rounded-sm bg-sky-950 px-4 py-1 text-xs font-semibold leading-4 text-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="inline-flex items-center gap-1 rounded-control bg-brand-800 px-4 py-1 text-xs font-semibold leading-4 text-white shadow-card hover:bg-brand-900 transition-colors"
             >
               حفظ التغييرات
               <Save className="h-3.5 w-3.5" aria-hidden="true" />
@@ -91,18 +91,18 @@ export function SettingsHeader({
 
         <div className="flex flex-col items-start gap-0.5">
           <div className="flex flex-wrap items-center justify-end gap-1 self-stretch">
-            <span className="text-right text-[10px] font-semibold leading-4 text-slate-900">إدارة المنشأة والكوادر</span>
-            <span className="text-right text-[10px] font-semibold leading-4 text-zinc-700">/</span>
-            <span className="text-right text-[10px] font-semibold leading-4 text-zinc-700">إعدادات العيادة</span>
+            <span className="text-right text-xs font-semibold leading-4 text-slate-900">إدارة المنشأة والكوادر</span>
+            <span className="text-right text-xs font-semibold leading-4 text-slate-700">/</span>
+            <span className="text-right text-xs font-semibold leading-4 text-slate-700">إعدادات العيادة</span>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2 self-stretch">
-            <span className="rounded-xs bg-blue-100 px-1 py-0.5 text-right text-[10px] font-semibold leading-4 text-slate-900">
+            <span className="rounded-control bg-slate-100 px-1 py-0.5 text-right text-xs font-semibold leading-4 text-slate-900">
               {branchLabel ?? 'لا يوجد فرع نشط'}
             </span>
             <h1 className="text-right text-2xl font-semibold leading-8 text-slate-900">
               {clinicName ?? 'إدارة العيادة وإعدادات المنشأة'}
             </h1>
-            <Building2 className="h-5 w-5 text-sky-950" aria-hidden="true" />
+            <Building2 className="h-5 w-5 text-brand-800" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -114,14 +114,14 @@ export function SettingsHeader({
             type="button"
             aria-current={active === tab.key ? 'page' : undefined}
             onClick={() => onSelect(tab.key)}
-            className={`inline-flex items-center gap-1 rounded-sm px-3 py-1 text-xs font-medium leading-4 ${
-              active === tab.key ? 'bg-sky-950 text-white' : 'text-zinc-700 hover:bg-blue-50'
+            className={`inline-flex items-center gap-1 rounded-control px-3 py-1 text-xs font-medium leading-4 ${
+              active === tab.key ? 'bg-brand-950 text-white' : 'text-slate-700 hover:bg-slate-50'
             }`}
           >
             {counts[tab.key] !== undefined ? (
               <span
-                className={`rounded-xl p-0.5 text-center font-mono text-[10px] font-semibold leading-4 ${
-                  active === tab.key ? 'bg-white/10 text-white' : 'bg-blue-100 text-slate-900'
+                className={`rounded-card p-0.5 text-center font-mono text-xs font-semibold leading-4 ${
+                  active === tab.key ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-900'
                 }`}
               >
                 {counts[tab.key]}

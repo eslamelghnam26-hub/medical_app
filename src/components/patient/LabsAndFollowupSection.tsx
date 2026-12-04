@@ -18,9 +18,9 @@ const labFields = [
 
 export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
   return (
-    <section className="rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="rounded-control bg-white p-3 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-right text-[10px] font-semibold leading-4 text-zinc-500">
+        <span className="text-right text-xs font-semibold leading-4 text-slate-600">
           مطلوب إجراؤها قبل المراجعة القادمة
         </span>
         <div className="flex items-center gap-1">
@@ -33,19 +33,19 @@ export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
 
       <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
         {labFields.map((field) => (
-          <div key={field.title} className="min-w-0 flex-1 rounded-sm bg-blue-50 p-2">
+          <div key={field.title} className="min-w-0 flex-1 rounded-control bg-slate-50 p-2">
             <div className="flex items-start gap-1">
               <input
                 aria-label="كود الفحص"
                 placeholder="كود الفحص"
-                className="w-20 rounded-xs bg-blue-100 px-1 py-1 text-center font-mono text-[10px] font-bold leading-4 text-zinc-500 outline-none placeholder:text-zinc-500"
+                className="w-20 rounded-control bg-slate-100 px-1 py-1 text-center font-mono text-xs font-bold leading-4 text-slate-600 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-right text-[10px] font-bold leading-4 text-slate-900">{field.title}</p>
+                <p className="text-right text-xs font-bold leading-4 text-slate-900">{field.title}</p>
                 <input
                   aria-label={field.title}
                   placeholder={field.placeholder}
-                  className="w-full rounded-xs bg-white px-1 py-1.5 text-right text-xs font-medium leading-4 text-zinc-500 outline-none placeholder:text-zinc-500"
+                  className="w-full rounded-control bg-white px-1 py-1.5 text-right text-xs font-medium leading-4 text-slate-600 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
                 />
               </div>
             </div>
@@ -53,7 +53,7 @@ export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
               <input
                 aria-label="شروط الفحص"
                 placeholder={field.conditions}
-                className="min-w-0 flex-1 rounded-xs bg-white px-1 py-1.5 text-right text-xs font-normal leading-4 text-zinc-500 outline-none placeholder:text-zinc-500"
+                className="min-w-0 flex-1 rounded-control bg-white px-1 py-1.5 text-right text-xs font-normal leading-4 text-slate-600 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
               />
               {field.urgent ? (
                 <AlertTriangle className="h-3.5 w-3 text-red-700" aria-hidden="true" />
@@ -74,11 +74,11 @@ export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
         ))}
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-sm bg-sky-100 p-1">
+      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-control bg-sky-100 p-1">
         <button
           type="button"
           onClick={() => onAction('سيتم تأكيد حجز الموعد.')}
-          className="inline-flex items-center gap-0.5 rounded-sm bg-sky-950 px-2 py-1 text-xs font-semibold leading-4 text-white"
+          className="inline-flex items-center gap-0.5 rounded-control bg-brand-800 px-2 py-1 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors"
         >
           تأكيد حجز الموعد
           <CalendarCheck2 className="h-2 w-2.5" aria-hidden="true" />
@@ -88,12 +88,12 @@ export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
           <input
             aria-label="ملاحظة الموعد"
             placeholder="ملاحظة الموعد (مثال: بعد أسبوعين لمتابعة قياس الضغط)"
-            className="min-w-0 flex-1 rounded-xs bg-white px-2 py-1.5 text-right text-xs font-normal leading-4 text-zinc-500 outline-none placeholder:text-zinc-500"
+            className="min-w-0 flex-1 rounded-control bg-white px-2 py-1.5 text-right text-xs font-normal leading-4 text-slate-600 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <input
             aria-label="الموعد المقترح للمتابعة القادمة"
             placeholder="mm / dd / yyyy"
-            className="rounded-xs bg-white px-2 py-1 font-mono text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-slate-900"
+            className="rounded-control bg-white px-2 py-1 font-mono text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-slate-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <span className="text-right text-xs font-semibold leading-4 text-slate-900">
             الموعد المقترح للمتابعة القادمة:

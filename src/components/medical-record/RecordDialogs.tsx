@@ -24,7 +24,7 @@ export function ModalFrame({
         aria-modal="true"
         aria-label={title}
         onClick={(event) => event.stopPropagation()}
-        className={`max-h-[88vh] w-full overflow-y-auto rounded-lg bg-white shadow-2xl ${wide ? 'max-w-3xl' : 'max-w-xl'}`}
+        className={`max-h-[88vh] w-full overflow-y-auto rounded-control bg-white shadow-2xl ${wide ? 'max-w-3xl' : 'max-w-xl'}`}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-blue-50 bg-white px-4 py-3">
           <h2 className="text-base font-semibold leading-6 text-slate-900">{title}</h2>
@@ -32,7 +32,7 @@ export function ModalFrame({
             type="button"
             onClick={onClose}
             aria-label="إغلاق"
-            className="rounded-sm p-1 text-zinc-500 hover:bg-blue-50 hover:text-slate-900"
+            className="rounded-control p-1 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -44,8 +44,8 @@ export function ModalFrame({
 }
 
 const fieldClass =
-  'w-full rounded-sm bg-blue-50 px-2 py-1.5 text-right text-xs font-medium leading-4 text-slate-900 outline-none focus:ring-1 focus:ring-sky-950'
-const labelClass = 'flex flex-col gap-1 text-right'
+  'w-full rounded-control border border-line bg-white px-2.5 py-1.5 text-right text-xs font-medium leading-4 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
+const labelClass = 'flex flex-col gap-1.5 text-right text-xs font-semibold text-slate-700'
 
 export function PatientEditDialog({
   patient,
@@ -83,38 +83,38 @@ export function PatientEditDialog({
         }}
       >
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">اسم المريض</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">اسم المريض</span>
           <input className={fieldClass} value={form.name} onChange={(event) => update('name', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">رقم الهاتف</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">رقم الهاتف</span>
           <input dir="ltr" className={fieldClass} value={form.phone} onChange={(event) => update('phone', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">البريد الإلكتروني</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">البريد الإلكتروني</span>
           <input dir="ltr" className={fieldClass} value={form.email} onChange={(event) => update('email', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">فصيلة الدم</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">فصيلة الدم</span>
           <input dir="ltr" className={fieldClass} value={form.bloodType} onChange={(event) => update('bloodType', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">رقم الهوية</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">رقم الهوية</span>
           <input dir="ltr" className={fieldClass} value={form.nationalId} onChange={(event) => update('nationalId', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">الطبيب المعالج</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">الطبيب المعالج</span>
           <input className={fieldClass} value={form.physician} onChange={(event) => update('physician', event.target.value)} />
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">العنوان الوطني</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">العنوان الوطني</span>
           <input className={fieldClass} value={form.address} onChange={(event) => update('address', event.target.value)} />
         </label>
         <div className="flex items-center justify-end gap-2 sm:col-span-2">
-          <button type="button" onClick={onClose} className="rounded-sm bg-blue-50 px-3 py-1.5 text-xs font-semibold leading-4 text-zinc-700">
+          <button type="button" onClick={onClose} className="rounded-control bg-slate-50 px-3 py-1.5 text-xs font-semibold leading-4 text-slate-700">
             إلغاء
           </button>
-          <button type="submit" className="rounded-sm bg-sky-950 px-3 py-1.5 text-xs font-semibold leading-4 text-white">
+          <button type="submit" className="rounded-control bg-brand-800 px-3 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors">
             حفظ التعديلات
           </button>
         </div>
@@ -175,31 +175,31 @@ export function AddVisitDialog({
         }}
       >
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">تاريخ الزيارة</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">تاريخ الزيارة</span>
           <input className={fieldClass} value={form.date} onChange={(event) => update('date', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">الطبيب المعالج</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">الطبيب المعالج</span>
           <input className={fieldClass} value={form.physician} onChange={(event) => update('physician', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">التخصص</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">التخصص</span>
           <input className={fieldClass} value={form.specialty} onChange={(event) => update('specialty', event.target.value)} />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">العيادة</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">العيادة</span>
           <input className={fieldClass} value={form.clinic} onChange={(event) => update('clinic', event.target.value)} />
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">سبب الزيارة</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">سبب الزيارة</span>
           <input className={fieldClass} value={form.reason} onChange={(event) => update('reason', event.target.value)} placeholder="مثال: مراجعة ضغط الدم" />
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">التشخيص الأولي</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">التشخيص الأولي</span>
           <input className={fieldClass} value={form.diagnosis} onChange={(event) => update('diagnosis', event.target.value)} placeholder="مثال: ارتفاع ضغط الدم" />
         </label>
         <label className={labelClass}>
-          <span className="text-xs font-semibold leading-4 text-zinc-700">حالة الزيارة</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">حالة الزيارة</span>
           <select
             className={fieldClass}
             value={form.status}
@@ -211,10 +211,10 @@ export function AddVisitDialog({
           </select>
         </label>
         <div className="flex items-end justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-sm bg-blue-50 px-3 py-1.5 text-xs font-semibold leading-4 text-zinc-700">
+          <button type="button" onClick={onClose} className="rounded-control bg-slate-50 px-3 py-1.5 text-xs font-semibold leading-4 text-slate-700">
             إلغاء
           </button>
-          <button type="submit" className="rounded-sm bg-sky-950 px-3 py-1.5 text-xs font-semibold leading-4 text-white">
+          <button type="submit" className="rounded-control bg-brand-800 px-3 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors">
             إضافة الزيارة
           </button>
         </div>
@@ -225,8 +225,8 @@ export function AddVisitDialog({
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-sm bg-blue-50 p-2">
-      <p className="text-right text-[10px] font-semibold leading-4 text-zinc-500">{label}</p>
+    <div className="rounded-control bg-slate-50 p-2">
+      <p className="text-right text-xs font-semibold leading-4 text-slate-600">{label}</p>
       <p className="mt-0.5 text-right text-xs font-medium leading-4 text-slate-900">{value}</p>
     </div>
   )
@@ -259,7 +259,7 @@ export function VisitDetailDialog({ visit, onClose }: { visit: PatientVisit; onC
         <DetailRow label="خطة العلاج" value={visit.treatment} />
         <DetailRow label="ملاحظات الطبيب" value={visit.notes} />
         <div className="flex justify-end">
-          <button type="button" onClick={onClose} className="rounded-sm bg-sky-950 px-3 py-1.5 text-xs font-semibold leading-4 text-white">
+          <button type="button" onClick={onClose} className="rounded-control bg-brand-800 px-3 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors">
             إغلاق
           </button>
         </div>
@@ -277,12 +277,12 @@ export function LabReportDialog({ lab, onClose }: { lab: PatientLab; onClose: ()
           <DetailRow label="النتيجة" value={lab.result} />
           <DetailRow label="الحالة" value={lab.status} />
         </div>
-        <div className="rounded-sm border border-blue-100 p-3">
-          <h3 className="text-right text-xs font-semibold leading-4 text-zinc-700">تقرير المختبر</h3>
-          <p className="mt-1 text-right text-xs font-normal leading-5 text-zinc-700">{lab.report}</p>
+        <div className="rounded-control border border-line p-3">
+          <h3 className="text-right text-xs font-semibold leading-4 text-slate-700">تقرير المختبر</h3>
+          <p className="mt-1 text-right text-xs font-normal leading-5 text-slate-700">{lab.report}</p>
         </div>
         <div className="flex justify-end">
-          <button type="button" onClick={onClose} className="rounded-sm bg-sky-950 px-3 py-1.5 text-xs font-semibold leading-4 text-white">
+          <button type="button" onClick={onClose} className="rounded-control bg-brand-800 px-3 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors">
             إغلاق
           </button>
         </div>

@@ -29,7 +29,8 @@ type PanelProps = {
   onSendMessage?: (input: { subject: string; body: string }) => Promise<void>
 }
 
-const emptyStateClass = 'flex flex-col items-center gap-2 px-4 py-12 text-center'
+const emptyStateClass =
+  'flex flex-col items-center justify-center gap-2 rounded-card border border-dashed border-line bg-white px-4 py-12 text-center'
 
 function statusBadgeClass(status: PortalPrescription['status']): string {
   if (status === 'active') return 'bg-teal-200 text-emerald-700'
@@ -98,15 +99,15 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
       </div>
 
       {instruction ? (
-        <section className="overflow-hidden rounded-lg bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-blue-50 px-4 py-3">
+        <section className="overflow-hidden rounded-control bg-white shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
             <div className="text-right">
               <h3 className="text-base font-bold leading-6 text-slate-900">{instruction.title}</h3>
-              <p className="mt-0.5 text-[11px] leading-4 text-zinc-600">
+              <p className="mt-0.5 text-xs leading-4 text-zinc-600">
                 {instruction.physician} • {instruction.date}
               </p>
             </div>
-            <span className="rounded-sm bg-white px-2 py-0.5 text-[10px] font-semibold leading-4 text-emerald-700">
+            <span className="rounded-control bg-white px-2 py-0.5 text-xs font-semibold leading-4 text-emerald-700">
               صادرة عن زيارة موقعة
             </span>
           </div>
@@ -115,7 +116,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
               {instruction.text}
             </p>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-              <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-emerald-700">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-emerald-700">
                 {instruction.protocol && (
                   <span className="inline-flex items-center gap-1">
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -130,7 +131,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
               <button
                 type="button"
                 onClick={() => onAction('سيتم طباعة تعليمات الطبيب.')}
-                className="inline-flex items-center gap-1 rounded-sm bg-blue-50 px-3 py-1.5 text-xs font-semibold text-slate-900"
+                className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900"
               >
                 طباعة التوجيه
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -167,19 +168,19 @@ function SummaryCard({
 }) {
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-lg p-3 ${
-        warning ? 'bg-rose-200/40' : 'bg-blue-50'
+      className={`flex items-center justify-between gap-3 rounded-control p-3 ${
+        warning ? 'bg-rose-200/40' : 'bg-slate-50'
       }`}
     >
-      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>
+      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-card ${iconClass}`}>
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
       <div className="min-w-0 text-right">
-        <p className={`text-[10px] font-semibold leading-4 ${warning ? 'text-red-800' : 'text-zinc-700'}`}>
+        <p className={`text-xs font-semibold leading-4 ${warning ? 'text-red-800' : 'text-slate-700'}`}>
           {label}
         </p>
         <p className={`mt-0.5 font-semibold leading-6 ${valueClass}`}>{value}</p>
-        {detail && <p className="mt-0.5 text-[10px] font-medium leading-4 text-zinc-600">{detail}</p>}
+        {detail && <p className="mt-0.5 text-xs font-medium leading-4 text-zinc-600">{detail}</p>}
       </div>
     </div>
   )
@@ -189,15 +190,15 @@ export function PrescriptionsPanel({ data }: PanelProps) {
   const [expanded, setExpanded] = useState<string | null>(null)
 
   return (
-    <section className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-blue-50 px-4 py-3">
+    <section className="overflow-hidden rounded-control bg-white shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
         <div className="text-right">
           <h3 className="text-base font-semibold leading-6 text-slate-900">الوصفات الطبية (موقعة)</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-zinc-600">
+          <p className="mt-0.5 text-xs leading-4 text-zinc-600">
             للقراءة والطباعة فقط — لا يمكن تعديل الوصفات من بوابة المريض.
           </p>
         </div>
-        <span className="rounded-sm bg-white px-2 py-0.5 text-xs font-semibold text-zinc-700">
+        <span className="rounded-control bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
           {data.prescriptions.length} وصفة
         </span>
       </div>
@@ -211,15 +212,15 @@ export function PrescriptionsPanel({ data }: PanelProps) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-right text-xs">
             <thead>
-              <tr className="bg-blue-50/60 text-zinc-700">
-                <th className="px-3 py-2 font-semibold">الدواء</th>
-                <th className="px-3 py-2 font-semibold">الجرعة</th>
-                <th className="px-3 py-2 font-semibold">التكرار</th>
-                <th className="px-3 py-2 font-semibold">المدة</th>
-                <th className="px-3 py-2 font-semibold">الطبيب المعالج</th>
-                <th className="px-3 py-2 font-semibold">التاريخ</th>
-                <th className="px-3 py-2 font-semibold">الحالة</th>
-                <th className="px-3 py-2 font-semibold">إجراءات</th>
+              <tr className="bg-slate-50/60 text-slate-700">
+                <th scope="col" className="px-3 py-2 font-semibold">الدواء</th>
+                <th scope="col" className="px-3 py-2 font-semibold">الجرعة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">التكرار</th>
+                <th scope="col" className="px-3 py-2 font-semibold">المدة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">الطبيب المعالج</th>
+                <th scope="col" className="px-3 py-2 font-semibold">التاريخ</th>
+                <th scope="col" className="px-3 py-2 font-semibold">الحالة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">إجراءات</th>
               </tr>
             </thead>
             <tbody>
@@ -252,13 +253,13 @@ function PrescriptionRow({
     <>
       <tr className="border-t border-slate-100 align-middle">
         <td className="px-3 py-2.5 font-semibold text-slate-900">{item.name}</td>
-        <td className="px-3 py-2.5 text-zinc-700">{item.dosage}</td>
-        <td className="px-3 py-2.5 text-zinc-700">{item.frequency}</td>
-        <td className="px-3 py-2.5 font-mono text-zinc-700" dir="rtl">{item.duration}</td>
-        <td className="px-3 py-2.5 text-zinc-700">{item.physician}</td>
-        <td className="px-3 py-2.5 font-mono text-zinc-700" dir="ltr">{item.prescribedAt}</td>
+        <td className="px-3 py-2.5 text-slate-700">{item.dosage}</td>
+        <td className="px-3 py-2.5 text-slate-700">{item.frequency}</td>
+        <td className="px-3 py-2.5 font-mono text-slate-700" dir="rtl">{item.duration}</td>
+        <td className="px-3 py-2.5 text-slate-700">{item.physician}</td>
+        <td className="px-3 py-2.5 font-mono text-slate-700" dir="ltr">{item.prescribedAt}</td>
         <td className="px-3 py-2.5">
-          <span className={`rounded-xl px-2 py-0.5 text-[11px] font-semibold leading-4 ${statusBadgeClass(item.status)}`}>
+          <span className={`rounded-card px-2 py-0.5 text-xs font-semibold leading-4 ${statusBadgeClass(item.status)}`}>
             {item.statusLabel}
           </span>
         </td>
@@ -268,7 +269,7 @@ function PrescriptionRow({
               type="button"
               onClick={onToggle}
               aria-expanded={expanded}
-              className="inline-flex items-center gap-1 rounded-sm bg-blue-50 px-2 py-1 text-[11px] font-semibold text-slate-900"
+              className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-900"
             >
               تفاصيل
               <ChevronDown className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -277,7 +278,7 @@ function PrescriptionRow({
               type="button"
               onClick={() => window.print()}
               aria-label={`طباعة وصفة ${item.name}`}
-              className="rounded-sm bg-slate-100 p-1.5 text-slate-900 hover:bg-slate-200"
+              className="rounded-control bg-slate-100 p-1.5 text-slate-900 hover:bg-slate-200"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -285,11 +286,11 @@ function PrescriptionRow({
         </td>
       </tr>
       {expanded && (
-        <tr className="border-t border-slate-100 bg-blue-50/40">
-          <td colSpan={8} className="px-4 py-3 text-right text-xs leading-5 text-zinc-700">
+        <tr className="border-t border-slate-100 bg-slate-50/40">
+          <td colSpan={8} className="px-4 py-3 text-right text-xs leading-5 text-slate-700">
             <span className="font-semibold text-slate-900">حالة الوصفة: </span>
             {item.approved ? `موقعة من ${item.physician} بتاريخ ${item.prescribedAt}` : 'غير معتمدة'}
-            <span className="mt-1 block font-mono text-[10px] text-zinc-500" dir="ltr">{item.id}</span>
+            <span className="mt-1 block font-mono text-xs text-slate-600" dir="ltr">{item.id}</span>
           </td>
         </tr>
       )}
@@ -301,15 +302,15 @@ export function LabsPanel({ data }: PanelProps) {
   const [expanded, setExpanded] = useState<string | null>(null)
 
   return (
-    <section className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-blue-50 px-4 py-3">
+    <section className="overflow-hidden rounded-control bg-white shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
         <div className="text-right">
           <h3 className="text-base font-semibold leading-6 text-slate-900">نتائج التحاليل</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-zinc-600">
+          <p className="mt-0.5 text-xs leading-4 text-zinc-600">
             تُعرض النتائج الموثقة فقط؛ النتائج الأولية والتصحيحات غير الموثقة لا تظهر هنا.
           </p>
         </div>
-        <span className="rounded-sm bg-white px-2 py-0.5 text-xs font-semibold text-zinc-700">
+        <span className="rounded-control bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
           {data.labs.length} نتيجة
         </span>
       </div>
@@ -323,14 +324,14 @@ export function LabsPanel({ data }: PanelProps) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] border-collapse text-right text-xs">
             <thead>
-              <tr className="bg-blue-50/60 text-zinc-700">
-                <th className="px-3 py-2 font-semibold">الفحص</th>
-                <th className="px-3 py-2 font-semibold">النتيجة</th>
-                <th className="px-3 py-2 font-semibold">الوحدة</th>
-                <th className="px-3 py-2 font-semibold">المدى المرجعي</th>
-                <th className="px-3 py-2 font-semibold">التاريخ</th>
-                <th className="px-3 py-2 font-semibold">الحالة</th>
-                <th className="px-3 py-2 font-semibold">تفاصيل</th>
+              <tr className="bg-slate-50/60 text-slate-700">
+                <th scope="col" className="px-3 py-2 font-semibold">الفحص</th>
+                <th scope="col" className="px-3 py-2 font-semibold">النتيجة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">الوحدة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">المدى المرجعي</th>
+                <th scope="col" className="px-3 py-2 font-semibold">التاريخ</th>
+                <th scope="col" className="px-3 py-2 font-semibold">الحالة</th>
+                <th scope="col" className="px-3 py-2 font-semibold">تفاصيل</th>
               </tr>
             </thead>
             <tbody>
@@ -363,12 +364,12 @@ function LabRow({
     <>
       <tr className="border-t border-slate-100 align-middle">
         <td className="px-3 py-2.5 font-semibold text-slate-900">{lab.name}</td>
-        <td className="px-3 py-2.5 font-mono text-zinc-700" dir="ltr">{lab.result}</td>
-        <td className="px-3 py-2.5 font-mono text-zinc-700" dir="ltr">{lab.unit}</td>
-        <td className="px-3 py-2.5 text-zinc-700">{lab.referenceRange}</td>
-        <td className="px-3 py-2.5 font-mono text-zinc-700" dir="ltr">{lab.date}</td>
+        <td className="px-3 py-2.5 font-mono text-slate-700" dir="ltr">{lab.result}</td>
+        <td className="px-3 py-2.5 font-mono text-slate-700" dir="ltr">{lab.unit}</td>
+        <td className="px-3 py-2.5 text-slate-700">{lab.referenceRange}</td>
+        <td className="px-3 py-2.5 font-mono text-slate-700" dir="ltr">{lab.date}</td>
         <td className="px-3 py-2.5">
-          <span className={`rounded-xl px-2 py-0.5 text-[11px] font-semibold leading-4 ${labBadgeClass(lab.statusKey)}`}>
+          <span className={`rounded-card px-2 py-0.5 text-xs font-semibold leading-4 ${labBadgeClass(lab.statusKey)}`}>
             {lab.status}
           </span>
         </td>
@@ -377,7 +378,7 @@ function LabRow({
             type="button"
             onClick={onToggle}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1 rounded-sm bg-blue-50 px-2 py-1 text-[11px] font-semibold text-slate-900"
+            className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-900"
           >
             تقرير
             <ChevronDown className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -385,10 +386,10 @@ function LabRow({
         </td>
       </tr>
       {expanded && (
-        <tr className="border-t border-slate-100 bg-blue-50/40">
-          <td colSpan={7} className="px-4 py-3 text-right text-xs leading-5 text-zinc-700">
+        <tr className="border-t border-slate-100 bg-slate-50/40">
+          <td colSpan={7} className="px-4 py-3 text-right text-xs leading-5 text-slate-700">
             {lab.report}
-            <span className="mt-1 block font-mono text-[10px] text-zinc-500" dir="ltr">{lab.id}</span>
+            <span className="mt-1 block font-mono text-xs text-slate-600" dir="ltr">{lab.id}</span>
           </td>
         </tr>
       )}
@@ -427,13 +428,13 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
   }
 
   return (
-    <section className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <div className="flex items-center gap-2 bg-blue-50 px-4 py-3">
+    <section className="overflow-hidden rounded-control bg-white shadow-card">
+      <div className="flex items-center gap-2 bg-slate-50 px-4 py-3">
         <MessageCircle className="h-4 w-4 text-slate-900" aria-hidden="true" />
         <h3 className="text-base font-semibold leading-6 text-slate-900">اسأل طبيبك</h3>
       </div>
       <div className="space-y-4 p-4">
-        <div className="flex items-start gap-2 rounded-lg bg-rose-200/40 px-3 py-2.5">
+        <div className="flex items-start gap-2 rounded-control bg-rose-200/40 px-3 py-2.5">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-800" aria-hidden="true" />
           <p className="text-right text-xs leading-5 text-red-800">
             هذه القناة ليست خدمة طارئة. إذا كنت تعاني من أعراض حادة، توجه إلى أقرب طوارئ أو اتصل برقم الإسعاف.
@@ -450,7 +451,7 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
             onChange={(event) => setSubject(event.target.value)}
             maxLength={120}
             placeholder="مثال: استفسار عن جرعة دواء"
-            className="w-full rounded-lg bg-blue-50 px-3 py-2.5 text-right text-xs leading-5 text-slate-900 outline-none placeholder:text-zinc-500 focus:ring-1 focus:ring-sky-950"
+            className="w-full rounded-control bg-slate-50 px-3 py-2.5 text-right text-xs leading-5 text-slate-900 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <label htmlFor="portal-question" className="block text-right text-xs font-medium text-slate-900">
             سؤالك للطبيب المعالج
@@ -464,16 +465,16 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
             }}
             rows={5}
             placeholder="اكتب سؤالك هنا..."
-            className="w-full resize-y rounded-lg bg-blue-50 px-3 py-2.5 text-right text-xs leading-5 text-slate-900 outline-none placeholder:text-zinc-500 focus:ring-1 focus:ring-sky-950"
+            className="w-full resize-y rounded-control bg-slate-50 px-3 py-2.5 text-right text-xs leading-5 text-slate-900 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] leading-4 text-zinc-600">
+            <p className="text-xs leading-4 text-zinc-600">
               تُحفظ الرسالة في ملفك الطبي وتظهر هنا؛ لا تُستخدم هذه القناة للحالات الطارئة.
             </p>
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center gap-1 rounded-sm bg-sky-950 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1 rounded-control bg-brand-800 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-900 transition-colors"
             >
               {sending ? 'جارٍ الإرسال...' : 'إرسال الرسالة'}
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
@@ -492,10 +493,10 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
           ) : (
             <ul className="mt-2 space-y-2">
               {data.messages.map((message) => (
-                <li key={message.id} className="rounded-lg bg-slate-50 p-3 text-right">
+                <li key={message.id} className="rounded-control bg-slate-50 p-3 text-right">
                   <p className="text-xs font-semibold text-slate-900">{message.subject}</p>
-                  <p className="mt-1 text-xs leading-5 text-zinc-700">{message.body}</p>
-                  <p className="mt-1 text-[10px] font-semibold text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-slate-700">{message.body}</p>
+                  <p className="mt-1 text-xs font-semibold text-slate-500">
                     {message.sender} • {message.sentAt}
                   </p>
                 </li>
@@ -511,8 +512,8 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
 export function AppointmentsPanel({ data }: PanelProps) {
   return (
     <section className="space-y-4">
-      <div className="overflow-hidden rounded-lg bg-white shadow-sm">
-        <div className="flex items-center gap-2 bg-blue-50 px-4 py-3">
+      <div className="overflow-hidden rounded-control bg-white shadow-card">
+        <div className="flex items-center gap-2 bg-slate-50 px-4 py-3">
           <CalendarDays className="h-4 w-4 text-slate-900" aria-hidden="true" />
           <h3 className="text-base font-semibold leading-6 text-slate-900">الموعد القادم</h3>
         </div>
@@ -522,7 +523,7 @@ export function AppointmentsPanel({ data }: PanelProps) {
               <p className="text-sm font-bold leading-6 text-slate-900">{data.appointment.dateLabel}</p>
               <p className="mt-1 text-xs font-medium leading-4 text-emerald-700">العيادة: {data.appointment.clinicLabel}</p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-sm bg-teal-200 px-2 py-1 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1 rounded-control bg-brand-200 px-2 py-1 text-xs font-semibold text-emerald-700">
               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
               موعد مجدول
             </span>
@@ -535,8 +536,8 @@ export function AppointmentsPanel({ data }: PanelProps) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg bg-white shadow-sm">
-        <div className="flex items-center gap-2 bg-blue-50 px-4 py-3">
+      <div className="overflow-hidden rounded-control bg-white shadow-card">
+        <div className="flex items-center gap-2 bg-slate-50 px-4 py-3">
           <Stethoscope className="h-4 w-4 text-slate-900" aria-hidden="true" />
           <h3 className="text-base font-semibold leading-6 text-slate-900">الزيارات السابقة</h3>
         </div>
@@ -551,13 +552,13 @@ export function AppointmentsPanel({ data }: PanelProps) {
               <li key={visit.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                 <div className="text-right">
                   <p className="text-xs font-semibold text-slate-900">{visit.reason}</p>
-                  <p className="mt-0.5 text-[11px] text-zinc-600">
+                  <p className="mt-0.5 text-xs text-zinc-600">
                     {visit.physician} • {visit.clinic}
                   </p>
                 </div>
                 <div className="text-left">
-                  <p className="font-mono text-[11px] text-zinc-700" dir="ltr">{visit.date}</p>
-                  <p className="mt-0.5 text-[10px] font-semibold text-emerald-700">{visit.status}</p>
+                  <p className="font-mono text-xs text-slate-700" dir="ltr">{visit.date}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-emerald-700">{visit.status}</p>
                 </div>
               </li>
             ))}
@@ -570,8 +571,8 @@ export function AppointmentsPanel({ data }: PanelProps) {
 
 export function BillingPanel({ data }: PanelProps) {
   return (
-    <section className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <div className="flex items-center gap-2 bg-blue-50 px-4 py-3">
+    <section className="overflow-hidden rounded-control bg-white shadow-card">
+      <div className="flex items-center gap-2 bg-slate-50 px-4 py-3">
         <FileText className="h-4 w-4 text-slate-900" aria-hidden="true" />
         <h3 className="text-base font-semibold leading-6 text-slate-900">الفواتير والتأمين</h3>
       </div>

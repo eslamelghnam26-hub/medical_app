@@ -198,24 +198,24 @@ export function ReceptionAppointments({
   }, [query, statusFilter, doctorFilter])
 
   return (
-    <section className="w-full overflow-hidden rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-      <div className="flex w-full flex-wrap items-center justify-between gap-3 bg-blue-50 p-3">
+    <section className="w-full overflow-hidden rounded-control bg-white shadow-card">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 bg-slate-50 p-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="خيارات تصفية إضافية"
             onClick={() => onAction('سيتم فتح خيارات التصفية.')}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-zinc-700 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+            className="flex h-8 w-8 items-center justify-center rounded-control bg-white text-slate-700 shadow-card"
           >
             <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <div className="flex items-center gap-1 rounded-lg bg-white px-3 py-1">
-            <span className="text-[10px] font-semibold leading-4 text-zinc-500">الطبيب:</span>
+          <div className="flex items-center gap-1 rounded-control bg-white px-3 py-1">
+            <span className="text-xs font-semibold leading-4 text-slate-600">الطبيب:</span>
             <select
               aria-label="تصفية حسب الطبيب"
               value={doctorFilter}
               onChange={(event) => setDoctorFilter(event.target.value as DoctorKey)}
-              className="max-w-[190px] bg-transparent text-right text-xs font-semibold leading-4 text-slate-900 outline-none"
+              className="max-w-[190px] bg-transparent text-right text-xs font-semibold leading-4 text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
             >
               {doctorOptions.map((option) => (
                 <option key={option.key} value={option.key}>
@@ -234,13 +234,13 @@ export function ReceptionAppointments({
                 key={chip.key}
                 type="button"
                 onClick={() => setStatusFilter(chip.key)}
-                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1 text-xs font-semibold leading-4 ${
-                  active ? 'bg-slate-900 text-white' : 'text-zinc-700 hover:bg-white'
+                className={`inline-flex items-center gap-1 rounded-control px-3 py-1 text-xs font-semibold leading-4 ${
+                  active ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
                 }`}
               >
                 <span
-                  className={`rounded-xl px-1 py-0.5 font-mono text-[10px] font-semibold leading-4 ${
-                    active ? 'bg-white/20 text-white' : 'bg-sky-100 text-zinc-700'
+                  className={`rounded-card px-1 py-0.5 font-mono text-xs font-semibold leading-4 ${
+                    active ? 'bg-white/20 text-white' : 'bg-sky-100 text-slate-700'
                   }`}
                 >
                   {chip.count}
@@ -264,7 +264,7 @@ export function ReceptionAppointments({
             <col className="w-[170px]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-sky-100 bg-white text-xs font-semibold leading-4 text-zinc-700">
+            <tr className="border-b border-sky-100 bg-white text-xs font-semibold leading-4 text-slate-700">
               <th scope="col" className="p-3 text-right">خيارات</th>
               <th scope="col" className="p-3 text-center">الإجراء السريع والتحكم</th>
               <th scope="col" className="p-3 text-right">حالة الموعد</th>
@@ -277,7 +277,7 @@ export function ReceptionAppointments({
           <tbody>
             {visible.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center text-xs font-medium leading-4 text-zinc-500">
+                <td colSpan={7} className="p-8 text-center text-xs font-medium leading-4 text-slate-600">
                   لا توجد مواعيد مطابقة للبحث أو التصفية.
                 </td>
               </tr>
@@ -293,7 +293,7 @@ export function ReceptionAppointments({
                         type="button"
                         aria-label="خيارات إضافية للموعد"
                         onClick={() => onAction(`خيارات الموعد: ${appointment.patient}`)}
-                        className="flex h-7 w-7 items-center justify-center rounded-sm text-zinc-700 hover:bg-blue-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-control text-slate-700 hover:bg-slate-50"
                       >
                         <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -301,7 +301,7 @@ export function ReceptionAppointments({
                         type="button"
                         aria-label="تفاصيل الملف"
                         onClick={() => onAction(`ملف المريض: ${appointment.patient}`)}
-                        className="flex h-7 w-7 items-center justify-center rounded-sm text-zinc-700 hover:bg-blue-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-control text-slate-700 hover:bg-slate-50"
                       >
                         <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -312,7 +312,7 @@ export function ReceptionAppointments({
                     <button
                       type="button"
                       onClick={() => onAction(`${appointment.action}: ${appointment.patient}`)}
-                      className={`inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1 text-xs font-semibold leading-4 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] ${appointment.actionClass}`}
+                      className={`inline-flex w-full items-center justify-center gap-1 rounded-control px-3 py-1 text-xs font-semibold leading-4 shadow-card ${appointment.actionClass}`}
                     >
                       <span>{appointment.action}</span>
                       {appointment.actionIcon}
@@ -321,15 +321,15 @@ export function ReceptionAppointments({
 
                   <td className="px-3 py-3">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-2 py-0.5 text-xs font-semibold leading-4 ${appointment.statusClass}`}
+                      className={`inline-flex items-center gap-1.5 rounded-card px-2 py-0.5 text-xs font-semibold leading-4 ${appointment.statusClass}`}
                     >
                       <span>{appointment.status}</span>
-                      <span className={`h-2 w-2 rounded-xl ${appointment.dotClass}`} aria-hidden="true" />
+                      <span className={`h-2 w-2 rounded-card ${appointment.dotClass}`} aria-hidden="true" />
                     </span>
                   </td>
 
                   <td className="px-3 py-3">
-                    <span className="rounded-xs bg-sky-100 px-1 py-0.5 text-[10px] font-semibold leading-4 text-slate-900">
+                    <span className="rounded-control bg-sky-100 px-1 py-0.5 text-xs font-semibold leading-4 text-slate-900">
                       {appointment.kind}
                     </span>
                   </td>
@@ -337,7 +337,7 @@ export function ReceptionAppointments({
                   <td className="px-3 py-3">
                     <div className="flex flex-col items-end gap-0.5">
                       <span className="text-xs font-medium leading-4 text-slate-900">{appointment.doctor}</span>
-                      <span className="text-right text-[10px] font-semibold leading-4 text-emerald-700">
+                      <span className="text-right text-xs font-semibold leading-4 text-emerald-700">
                         {appointment.clinic}
                       </span>
                     </div>
@@ -345,7 +345,7 @@ export function ReceptionAppointments({
 
                   <td className="px-3 py-3">
                     <div className="flex items-center justify-end gap-1">
-                      <span className="rounded-xs bg-sky-100 px-1 py-0.5 font-mono text-[10px] font-semibold leading-4 text-zinc-700">
+                      <span className="rounded-control bg-sky-100 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-slate-700">
                         {appointment.mrn}
                       </span>
                       <span
@@ -356,7 +356,7 @@ export function ReceptionAppointments({
                         {appointment.patient}
                       </span>
                     </div>
-                    <p className="text-right text-[10px] font-semibold leading-4 text-zinc-500">
+                    <p className="text-right text-xs font-semibold leading-4 text-slate-600">
                       {appointment.contact}
                     </p>
                   </td>
@@ -365,17 +365,17 @@ export function ReceptionAppointments({
                     <div className="flex flex-wrap items-center justify-end gap-1">
                       {appointment.timeNote ? (
                         <span
-                          className={`rounded-xs px-1 py-0.5 text-[10px] font-semibold leading-4 ${appointment.timeNoteClass ?? 'text-zinc-500'}`}
+                          className={`rounded-control px-1 py-0.5 text-xs font-semibold leading-4 ${appointment.timeNoteClass ?? 'text-slate-600'}`}
                         >
                           {appointment.timeNote}
                         </span>
                       ) : null}
                       {appointment.statusKey === 'waiting' ? (
-                        <span className="h-1.5 w-1.5 rounded-xl bg-emerald-700" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-card bg-emerald-700" aria-hidden="true" />
                       ) : null}
                       <span
                         className={`font-mono text-xs font-bold leading-4 ${
-                          appointment.timeMuted ? 'text-zinc-500 line-through' : 'text-slate-900'
+                          appointment.timeMuted ? 'text-slate-600 line-through' : 'text-slate-900'
                         }`}
                       >
                         {appointment.time}
@@ -389,23 +389,23 @@ export function ReceptionAppointments({
         </table>
       </div>
 
-      <div className="flex w-full flex-wrap items-center justify-between gap-3 bg-blue-50 p-3">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 bg-slate-50 p-3">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => onAction('سيتم عرض الصفحة التالية.')}
-            className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1 text-xs font-semibold leading-4 text-zinc-700 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+            className="inline-flex items-center gap-1 rounded-control bg-white px-3 py-1 text-xs font-semibold leading-4 text-slate-700 shadow-card"
           >
             التالي
             <ArrowLeft className="h-2 w-2" aria-hidden="true" />
           </button>
-          <span className="rounded-lg bg-slate-900 px-3 py-1 font-mono text-xs font-semibold leading-4 text-white">
+          <span className="rounded-control bg-slate-900 px-3 py-1 font-mono text-xs font-semibold leading-4 text-white">
             1 / 4
           </span>
           <button
             type="button"
             onClick={() => onAction('سيتم عرض الصفحة السابقة.')}
-            className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1 text-xs font-semibold leading-4 text-zinc-700 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+            className="inline-flex items-center gap-1 rounded-control bg-white px-3 py-1 text-xs font-semibold leading-4 text-slate-700 shadow-card"
           >
             <span>السابق</span>
             <ArrowLeft className="h-2 w-2 rotate-180" aria-hidden="true" />
@@ -413,11 +413,11 @@ export function ReceptionAppointments({
         </div>
 
         <div className="flex flex-wrap items-center gap-1 text-xs font-semibold leading-4">
-          <span className="text-zinc-700">عرض</span>
+          <span className="text-slate-700">عرض</span>
           <span className="font-mono font-bold text-slate-900">{visible.length}</span>
-          <span className="text-zinc-700">من أصل</span>
+          <span className="text-slate-700">من أصل</span>
           <span className="font-mono font-bold text-slate-900">24</span>
-          <span className="text-zinc-700">موعداً مجدولاً لليوم</span>
+          <span className="text-slate-700">موعداً مجدولاً لليوم</span>
         </div>
       </div>
     </section>

@@ -101,13 +101,13 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   if (activeStep === 'mfa') {
     return (
       <form noValidate onSubmit={handleMfa} className="flex w-full flex-col gap-3">
-        <div className="rounded-md bg-sky-50 p-3 text-right text-xs font-medium leading-5 text-sky-950">
+        <div className="rounded-control bg-sky-50 p-3 text-right text-xs font-medium leading-5 text-brand-800">
           أدخل رمز التحقق المكوّن من 6 أرقام من تطبيق المصادقة، أو أحد رموز الاستعادة.
         </div>
         <FormField
           id="mfa-secret"
           label="رمز التحقق أو رمز الاستعادة"
-          icon={<KeyRound className="h-3 w-2.5 text-zinc-700" aria-hidden="true" />}
+          icon={<KeyRound className="h-3 w-2.5 text-slate-700" aria-hidden="true" />}
           error={errors.secret}
         >
           <input
@@ -124,14 +124,14 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             aria-invalid={Boolean(errors.secret)}
             aria-describedby={errors.secret ? 'mfa-secret-error' : undefined}
             placeholder="••••••"
-            className="h-11 w-full rounded-sm border border-slate-200 bg-white px-3 text-center font-mono text-sm tracking-widest text-slate-900 outline-none transition-colors placeholder:text-neutral-300 focus:border-sky-950"
+            className="h-11 w-full rounded-control border border-line bg-white px-3 text-center font-mono text-sm tracking-widest text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
         </FormField>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-0.5 flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-sky-950 text-base font-semibold leading-6 text-white transition-colors hover:bg-sky-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-0.5 flex h-11 w-full items-center justify-center gap-2 rounded-control bg-brand-800 text-base font-semibold leading-6 text-white transition-colors hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ShieldCheck className="h-4 w-4" aria-hidden="true" />}
           <span>{isSubmitting ? 'جارٍ التحقق...' : 'تأكيد التحقق'}</span>
@@ -148,18 +148,18 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             clearError()
             void logout()
           }}
-          className="text-xs font-semibold text-sky-950 hover:underline disabled:opacity-50"
+          className="text-xs font-semibold text-brand-800 hover:underline disabled:opacity-50"
         >
           العودة إلى تسجيل الدخول
         </button>
 
         {error ? (
-          <p role="alert" className="rounded-md bg-rose-50 p-2 text-center text-[11px] font-medium leading-4 text-rose-700">
+          <p role="alert" className="rounded-control bg-rose-50 p-2 text-center text-xs font-medium leading-4 text-rose-700">
             {error.message}
           </p>
         ) : null}
         {notice ? (
-          <p role="status" aria-live="polite" className="rounded-md bg-emerald-50 p-2 text-center text-[11px] font-medium leading-4 text-emerald-800">
+          <p role="status" aria-live="polite" className="rounded-control bg-emerald-50 p-2 text-center text-xs font-medium leading-4 text-emerald-800">
             {notice}
           </p>
         ) : null}
@@ -172,7 +172,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       <FormField
         id="identifier"
         label="رقم الهاتف أو البريد الإلكتروني"
-        icon={<UserRound className="h-2.5 w-2.5 text-zinc-700" aria-hidden="true" />}
+        icon={<UserRound className="h-2.5 w-2.5 text-slate-700" aria-hidden="true" />}
         error={errors.identifier ?? error?.fieldErrors.identifier?.[0]}
       >
         <input
@@ -189,14 +189,14 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
           aria-invalid={Boolean(errors.identifier || error?.fieldErrors.identifier)}
           aria-describedby={errors.identifier || error?.fieldErrors.identifier ? 'identifier-error' : undefined}
           placeholder="مثال: 05XXXXXXXX أو doctor@clinic.com"
-          className="h-11 w-full rounded-sm border border-slate-200 bg-white px-3 text-right text-xs font-normal leading-5 text-slate-900 outline-none transition-colors placeholder:text-neutral-300 focus:border-sky-950"
+          className="h-11 w-full rounded-control border border-line bg-white px-3 text-right text-xs font-normal leading-5 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
         />
       </FormField>
 
       <FormField
         id="password"
         label="كلمة المرور"
-        icon={<KeyRound className="h-3 w-2.5 text-zinc-700" aria-hidden="true" />}
+        icon={<KeyRound className="h-3 w-2.5 text-slate-700" aria-hidden="true" />}
         error={errors.password ?? error?.fieldErrors.password?.[0]}
         action={
           <button
@@ -205,7 +205,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
               clearError()
               setRecoveryNotice('لا تتوفر استعادة ذاتية لكلمة المرور؛ تواصل مع مالك العيادة أو مالك المنصة لإعادة تعيينها.')
             }}
-            className="text-[10px] font-medium leading-4 text-emerald-700 hover:underline"
+            className="text-xs font-medium leading-4 text-emerald-700 hover:underline"
           >
             نسيت كلمة المرور؟
           </button>
@@ -225,13 +225,13 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             aria-invalid={Boolean(errors.password || error?.fieldErrors.password)}
             aria-describedby={errors.password || error?.fieldErrors.password ? 'password-error' : undefined}
             placeholder="••••••••"
-            className="h-11 w-full rounded-sm border border-slate-200 bg-white pl-10 pr-3 text-right font-mono text-xs font-normal leading-5 text-slate-900 outline-none transition-colors placeholder:text-neutral-300 focus:border-sky-950"
+            className="h-11 w-full rounded-control border border-line bg-white ps-10 pe-3 text-right font-mono text-xs font-normal leading-5 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <button
             type="button"
             onClick={() => setShowPassword((visible) => !visible)}
             aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-            className="absolute left-[10px] top-1/2 flex -translate-y-1/2 p-1 text-zinc-700 hover:text-slate-900"
+            className="absolute left-[10px] top-1/2 flex -translate-y-1/2 p-1 text-slate-700 hover:text-slate-900"
           >
             {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -240,33 +240,33 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
       <div className="flex w-full items-center justify-between gap-2 pt-0.5">
         <div className="flex items-center gap-0.5">
-          <span className="text-[10px] font-semibold leading-4 text-emerald-700">جلسة محفوظة على الخادم</span>
+          <span className="text-xs font-semibold leading-4 text-emerald-700">جلسة محفوظة على الخادم</span>
           <ShieldCheck className="h-3 w-2.5 text-emerald-700" aria-hidden="true" />
         </div>
-        <span className="text-[10px] font-medium leading-4 text-zinc-500">تسجيل دخول آمن حسب الدور</span>
+        <span className="text-xs font-medium leading-4 text-slate-600">تسجيل دخول آمن حسب الدور</span>
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-0.5 flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-sky-950 text-base font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-sky-900 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-0.5 flex h-11 w-full items-center justify-center gap-2 rounded-control bg-brand-800 text-base font-semibold leading-6 text-white shadow-card transition-colors hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <LogIn className="h-3 w-3" aria-hidden="true" />}
         <span>{isSubmitting ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول'}</span>
       </button>
 
       {recoveryNotice ? (
-        <p role="status" aria-live="polite" className="rounded-md bg-blue-50 p-2 text-center text-[11px] font-medium leading-4 text-blue-800">
+        <p role="status" aria-live="polite" className="rounded-control bg-slate-50 p-2 text-center text-xs font-medium leading-4 text-blue-800">
           {recoveryNotice}
         </p>
       ) : null}
       {error ? (
-        <p role="alert" className="rounded-md bg-rose-50 p-2 text-center text-[11px] font-medium leading-4 text-rose-700">
+        <p role="alert" className="rounded-control bg-rose-50 p-2 text-center text-xs font-medium leading-4 text-rose-700">
           {error.message}
         </p>
       ) : null}
       {notice ? (
-        <p role="status" aria-live="polite" className="rounded-md bg-amber-50 p-2 text-center text-[11px] font-medium leading-4 text-amber-800">
+        <p role="status" aria-live="polite" className="rounded-control bg-amber-50 p-2 text-center text-xs font-medium leading-4 text-amber-800">
           {notice}
         </p>
       ) : null}

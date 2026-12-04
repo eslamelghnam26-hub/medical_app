@@ -35,14 +35,14 @@ function OwnerActivationForm() {
   }
 
   return (
-    <details className="mt-4 rounded-lg border border-blue-100 p-3 text-right">
+    <details className="mt-4 rounded-control border border-line p-3 text-right">
       <summary className="cursor-pointer text-xs font-semibold text-sky-900">تفعيل حساب مالك عيادة</summary>
-      <p className="mt-2 text-[11px] leading-5 text-zinc-600">
+      <p className="mt-2 text-xs leading-5 text-zinc-600">
         أدخل رمز التفعيل لمرة واحدة الذي تسلّمته من مالك المنصة، ثم اختر كلمة مرور جديدة.
         لا يُنشأ أي حساب عبر التسجيل العام.
       </p>
       <form onSubmit={submit} className="mt-3 space-y-2">
-        <label htmlFor="owner-activation-token" className="block text-[11px] font-semibold text-slate-900">
+        <label htmlFor="owner-activation-token" className="block text-xs font-semibold text-slate-900">
           رمز التفعيل
         </label>
         <textarea
@@ -51,9 +51,9 @@ function OwnerActivationForm() {
           rows={2}
           value={token}
           onChange={(event) => setToken(event.target.value)}
-          className="h-auto w-full rounded-sm border border-blue-100 bg-white px-3 py-2 text-right font-mono text-[11px] outline-none focus:ring-1 focus:ring-sky-950"
+          className="h-auto w-full rounded-control border border-line bg-white px-3 py-2 text-right font-mono text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
         />
-        <label htmlFor="owner-activation-password" className="block text-[11px] font-semibold text-slate-900">
+        <label htmlFor="owner-activation-password" className="block text-xs font-semibold text-slate-900">
           كلمة المرور الجديدة
         </label>
         <input
@@ -62,17 +62,17 @@ function OwnerActivationForm() {
           dir="ltr"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="h-9 w-full rounded-sm border border-blue-100 bg-white px-3 text-[12px] outline-none focus:ring-1 focus:ring-sky-950"
+          className="h-9 w-full rounded-control border border-line bg-white px-3 text-[12px] outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
         />
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-9 items-center justify-center rounded-sm bg-sky-950 px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-9 items-center justify-center rounded-control bg-brand-800 px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-900 transition-colors"
         >
           {busy ? 'جارٍ التفعيل...' : 'تفعيل الحساب'}
         </button>
-        {notice ? <p role="status" className="text-[11px] font-medium text-emerald-700">{notice}</p> : null}
-        {error ? <p role="alert" className="text-[11px] font-medium text-rose-600">{error}</p> : null}
+        {notice ? <p role="status" className="text-xs font-medium text-emerald-700">{notice}</p> : null}
+        {error ? <p role="alert" className="text-xs font-medium text-rose-600">{error}</p> : null}
       </form>
     </details>
   )
@@ -84,15 +84,15 @@ export function LoginPage({ onLogin }: LoginPageProps) {
   return (
     <main dir="rtl" lang="ar" className="min-h-screen bg-slate-50 font-sans text-slate-900">
       <div className="mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(420px,520px)]">
-        <section className="hidden flex-col justify-between bg-sky-950 p-8 text-white lg:flex xl:p-12">
+        <section className="hidden flex-col justify-between bg-brand-950 p-8 text-white lg:flex xl:p-12">
           <div className="flex items-center justify-between">
             <div className="text-right">
               <p className="text-2xl font-bold leading-8">عيادتي برو</p>
-              <p className="mt-0.5 text-xs font-medium leading-4 text-blue-100">
+              <p className="mt-0.5 text-xs font-medium leading-4 text-brand-100">
                 إدارة المراكز والعيادات
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
+            <div className="flex h-10 w-10 items-center justify-center rounded-control bg-white/10">
               <Building2 className="h-5 w-5 text-white" aria-hidden="true" />
             </div>
           </div>
@@ -101,7 +101,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             <h1 className="text-right text-3xl font-bold leading-tight xl:text-4xl">
               منصة واحدة لإدارة العيادة بالكامل
             </h1>
-            <p className="mt-3 text-right text-sm font-normal leading-7 text-blue-100">
+            <p className="mt-3 text-right text-sm font-normal leading-7 text-brand-100">
               الاستقبال، المواعيد، الملفات الطبية، الروشتات، الفحوصات، والإدارة المالية في واجهة
               عربية واحدة تعمل بسلاسة على سطح المكتب.
             </p>
@@ -111,8 +111,8 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 { icon: Stethoscope, label: 'لوحة الطبيب والمواعيد' },
                 { icon: ShieldCheck, label: 'إدارة العيادة والصلاحيات' },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} className="rounded-lg bg-white/10 p-3">
-                  <Icon className="h-5 w-5 text-teal-200" aria-hidden="true" />
+                <div key={label} className="rounded-control bg-white/10 p-3">
+                  <Icon className="h-5 w-5 text-brand-200" aria-hidden="true" />
                   <p className="mt-2 text-right text-xs font-semibold leading-4 text-white">{label}</p>
                 </div>
               ))}
@@ -121,7 +121,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
             <span className="font-mono text-xs font-bold text-white">#CL-402</span>
-            <span className="text-xs font-medium text-blue-100">
+            <span className="text-xs font-medium text-brand-100">
               بيانات المرضى محفوظة داخل العيادة ومحمية بصلاحيات الدخول
             </span>
           </div>
@@ -129,15 +129,15 @@ export function LoginPage({ onLogin }: LoginPageProps) {
 
         <section className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-10 lg:py-12">
           <div className="w-full max-w-[520px]">
-            <div className="overflow-hidden rounded-xl bg-white p-6 shadow-[0px_1px_3px_0px_rgba(15,43,72,0.04),0px_4px_24px_-4px_rgba(15,43,72,0.08)] sm:p-8">
+            <div className="overflow-hidden rounded-card bg-white p-6 shadow-raised sm:p-8">
               <ClinicLogo />
               <LoginForm onSuccess={onLogin} />
               <OwnerActivationForm />
 
               <div className="pt-4">
-                <div className="rounded-lg bg-blue-50/40 p-3">
+                <div className="rounded-control bg-slate-50/40 p-3">
                   <div className="flex items-center justify-center gap-1">
-                    <p className="text-center text-xs font-normal leading-4 text-zinc-700">
+                    <p className="text-center text-xs font-normal leading-4 text-slate-700">
                       يتعرف النظام تلقائيًا على صلاحيات الحساب ويوجهك للواجهة المناسبة.
                     </p>
                     <ShieldCheck className="h-3.5 w-2.5 shrink-0 text-emerald-700" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                     >
                       تسجيل منشأة طبية جديدة
                     </button>
-                    <span className="text-center text-xs font-semibold leading-4 text-zinc-700">
+                    <span className="text-center text-xs font-semibold leading-4 text-slate-700">
                       ليس لديك حساب لمنشأتك؟
                     </span>
                   </div>
@@ -161,11 +161,11 @@ export function LoginPage({ onLogin }: LoginPageProps) {
 
               <div className="pt-4">
                 <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
-                  <span className="text-[10px] font-semibold leading-4 text-zinc-700">
+                  <span className="text-xs font-semibold leading-4 text-slate-700">
                     المرضى والمواعيد والملفات الطبية تعمل ببيانات العيادة الحقيقية
                   </span>
-                  <span className="text-[10px] font-semibold leading-4 text-neutral-300">|</span>
-                  <span className="text-[10px] font-semibold leading-4 text-zinc-700">
+                  <span className="text-xs font-semibold leading-4 text-slate-400">|</span>
+                  <span className="text-xs font-semibold leading-4 text-slate-700">
                     الدخول محمي بجلسة خادم وصلاحيات حسب الدور
                   </span>
                   <ShieldCheck className="h-3 w-2 text-emerald-700" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="mt-3 rounded-md bg-emerald-50 p-2 text-center text-[11px] font-medium leading-4 text-emerald-800"
+                  className="mt-3 rounded-control bg-emerald-50 p-2 text-center text-xs font-medium leading-4 text-emerald-800"
                 >
                   {registrationNotice}
                 </p>

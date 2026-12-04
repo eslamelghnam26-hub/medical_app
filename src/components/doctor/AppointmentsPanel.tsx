@@ -55,15 +55,15 @@ function StatusBadge({ appointment }: { appointment: Appointment }) {
   return (
     <div className="flex flex-wrap items-center justify-end gap-1">
       {appointment.statusNote ? (
-        <span className="rounded-xs bg-amber-50 px-1 text-[10px] font-medium leading-4 text-amber-800">
+        <span className="rounded-control bg-amber-50 px-1 text-xs font-medium leading-4 text-amber-800">
           {appointment.statusNote}
         </span>
       ) : null}
       <span
-        className={`inline-flex items-center gap-1 rounded-xl px-2 py-0.5 text-[10px] font-semibold leading-4 ${meta.badge}`}
+        className={`inline-flex items-center gap-1 rounded-card px-2 py-0.5 text-xs font-semibold leading-4 ${meta.badge}`}
       >
         {meta.label}
-        <span className={`h-1.5 w-1.5 rounded-xl ${meta.dot}`} aria-hidden="true" />
+        <span className={`h-1.5 w-1.5 rounded-card ${meta.dot}`} aria-hidden="true" />
       </span>
     </div>
   )
@@ -89,14 +89,14 @@ function RowActions({
           type="button"
           aria-label="خيارات إضافية"
           onClick={() => onAction(`تم فتح خيارات كشف ${appointment.patient}.`)}
-          className="flex h-7 w-7 items-center justify-center rounded-xs bg-blue-50 text-zinc-700"
+          className="flex h-7 w-7 items-center justify-center rounded-control bg-slate-50 text-slate-700"
         >
           <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={onSelect}
-          className="inline-flex items-center gap-1 rounded-xs bg-slate-900 px-2 py-1 text-xs font-semibold leading-4 text-white"
+          className="inline-flex items-center gap-1 rounded-control bg-brand-700 px-2 py-1 text-xs font-semibold leading-4 text-white hover:bg-brand-800 transition-colors"
         >
           جلسة الكشف
           <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ function RowActions({
         <button
           type="button"
           onClick={onOpenRecord}
-          className="inline-flex items-center gap-1 rounded-xs bg-blue-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
+          className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
         >
           الملف الطبي
           <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -119,7 +119,7 @@ function RowActions({
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex items-center gap-1 rounded-xs bg-sky-100 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
+          className="inline-flex items-center gap-1 rounded-control bg-sky-100 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
         >
           بدء الكشف
           <Play className="h-3 w-3" aria-hidden="true" />
@@ -132,7 +132,7 @@ function RowActions({
     <button
       type="button"
       onClick={onOpenRecord}
-      className="inline-flex items-center gap-1 rounded-xs bg-blue-50 px-2 py-1 text-xs font-medium leading-4 text-zinc-700"
+      className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-2 py-1 text-xs font-medium leading-4 text-slate-700"
     >
       عرض التقرير
       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -178,9 +178,9 @@ function AppointmentRow({
         <StatusBadge appointment={appointment} />
       </td>
       <td className="px-3 py-3 text-right">
-        <span className="text-xs font-normal leading-4 text-zinc-700">{appointment.reason}</span>
+        <span className="text-xs font-normal leading-4 text-slate-700">{appointment.reason}</span>
       </td>
-      <td className="px-2 py-3 text-right text-xs font-normal leading-4 text-zinc-700">
+      <td className="px-2 py-3 text-right text-xs font-normal leading-4 text-slate-700">
         <span className="font-mono">{appointment.age}</span> سنة / {appointment.gender}
       </td>
       <td className="px-3 py-3">
@@ -193,23 +193,23 @@ function AppointmentRow({
           <span className="min-w-0">
             <span className="block truncate text-xs font-bold leading-5 text-slate-900">{appointment.patient}</span>
             {appointment.allergies.length > 0 ? (
-              <span className="mt-0.5 block text-[10px] font-semibold leading-4 text-red-700">
+              <span className="mt-0.5 block text-xs font-semibold leading-4 text-red-700">
                 {appointment.allergies[0]}
               </span>
             ) : null}
           </span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-950 text-xs font-semibold text-white">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-brand-950 text-xs font-semibold text-white">
             {appointment.patient.charAt(0)}
           </span>
         </button>
       </td>
       <td className="px-2 py-3 text-left">
-        <span className="font-mono text-xs font-medium leading-4 text-zinc-700">#{appointment.mrn}</span>
+        <span className="font-mono text-xs font-medium leading-4 text-slate-700">#{appointment.mrn}</span>
       </td>
       <td className="px-3 py-3 text-right">
         <span
           className={`font-mono text-xs leading-4 ${
-            dimmed ? 'font-medium text-zinc-500' : 'font-bold text-slate-900'
+            dimmed ? 'font-medium text-slate-600' : 'font-bold text-slate-900'
           }`}
         >
           {appointment.time} {appointment.period}
@@ -221,14 +221,14 @@ function AppointmentRow({
 
 function VitalCard({ reading }: { reading: VitalReading }) {
   return (
-    <div className="rounded-sm bg-blue-50 p-2">
-      <p className="text-[10px] font-semibold leading-4 text-zinc-700">{reading.label}</p>
+    <div className="rounded-control bg-slate-50 p-2">
+      <p className="text-xs font-semibold leading-4 text-slate-700">{reading.label}</p>
       <div className="flex items-baseline justify-between gap-1 pt-0.5">
         <span className="font-mono text-base font-bold leading-6 text-slate-900">{reading.value}</span>
-        <span className="font-mono text-[10px] leading-4 text-zinc-500">{reading.unit}</span>
+        <span className="font-mono text-xs leading-4 text-slate-600">{reading.unit}</span>
       </div>
       <p
-        className={`text-[10px] font-medium leading-4 ${
+        className={`text-xs font-medium leading-4 ${
           reading.tone === 'warning' ? 'text-red-700' : 'text-emerald-700'
         }`}
       >
@@ -262,23 +262,23 @@ function ExaminationPanel({
   ]
 
   return (
-    <section className="flex w-full flex-col gap-3 rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full flex-col gap-3 rounded-control bg-white p-3 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-xs bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold leading-4 text-slate-900">
+        <span className="rounded-control bg-slate-50 px-2 py-0.5 font-mono text-xs font-bold leading-4 text-slate-900">
           ملف: #{appointment.mrn}
         </span>
         <div className="flex items-center gap-1">
           <span className="text-xs font-bold uppercase leading-4 tracking-wide text-emerald-700">
             {appointment.status === 'in_progress' ? 'الآن في غرفة الفحص' : meta.label}
           </span>
-          <span className={`h-2.5 w-2.5 rounded-xl ${meta.dot}`} aria-hidden="true" />
+          <span className={`h-2.5 w-2.5 rounded-card ${meta.dot}`} aria-hidden="true" />
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg bg-blue-50 px-3 py-2">
+      <div className="flex items-center justify-between gap-3 rounded-control bg-slate-50 px-3 py-2">
         <div className="min-w-0 text-right">
           <p className="truncate text-base font-bold leading-6 text-slate-900">{appointment.patient}</p>
-          <div className="flex flex-wrap items-center justify-end gap-1.5 pt-0.5 text-[10px] font-semibold leading-4 text-zinc-700">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 pt-0.5 text-xs font-semibold leading-4 text-slate-700">
             <span className="font-mono">فصيلة: {appointment.bloodType}</span>
             <span>•</span>
             <span>{appointment.gender}</span>
@@ -288,7 +288,7 @@ function ExaminationPanel({
             <span className="font-mono">{appointment.queueCode}</span>
           </div>
         </div>
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-950 text-white">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-brand-950 text-white">
           <Stethoscope className="h-5 w-5" aria-hidden="true" />
         </div>
       </div>
@@ -296,7 +296,7 @@ function ExaminationPanel({
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="flex flex-col gap-3 xl:col-span-5">
           {appointment.allergies.length > 0 ? (
-            <div className="rounded-sm bg-rose-200 px-3 py-2">
+            <div className="rounded-control bg-rose-200 px-3 py-2">
               <div className="flex items-start justify-between gap-2">
                 <div className="text-right">
                   <p className="text-xs font-bold leading-4 text-red-700">حساسية دوائية مسجلة حرجة</p>
@@ -309,25 +309,25 @@ function ExaminationPanel({
             </div>
           ) : null}
 
-          <div className="rounded-sm bg-blue-50 px-3 py-2">
-            <p className="text-[10px] font-bold leading-4 text-zinc-700">شكوى المريض المسجلة:</p>
+          <div className="rounded-control bg-slate-50 px-3 py-2">
+            <p className="text-xs font-bold leading-4 text-slate-700">شكوى المريض المسجلة:</p>
             <p className="pt-0.5 text-right text-xs font-normal leading-5 text-slate-900">
               {appointment.complaint}
             </p>
           </div>
 
-          <div className="rounded-sm border border-blue-100 px-3 py-2">
+          <div className="rounded-control border border-line px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-bold leading-4 text-slate-900">سبب الزيارة</p>
               <Activity className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
             </div>
-            <p className="pt-1 text-right text-xs font-normal leading-5 text-zinc-700">{appointment.reason}</p>
+            <p className="pt-1 text-right text-xs font-normal leading-5 text-slate-700">{appointment.reason}</p>
           </div>
 
           <button
             type="button"
             onClick={onOpenRecord}
-            className="inline-flex w-fit items-center gap-1 text-[10px] font-semibold leading-4 text-emerald-700 hover:underline"
+            className="inline-flex w-fit items-center gap-1 text-xs font-semibold leading-4 text-emerald-700 hover:underline"
           >
             الوصول السريع إلى السوابق المرضية
             <ClipboardList className="h-3 w-3" aria-hidden="true" />
@@ -336,7 +336,7 @@ function ExaminationPanel({
 
         <div className="xl:col-span-7">
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold leading-4 text-zinc-500">
+            <span className="font-mono text-xs font-semibold leading-4 text-slate-600">
               قيم تجريبية للعرض فقط — ليست قياسات حقيقية
             </span>
             <div className="flex items-center gap-1">
@@ -357,7 +357,7 @@ function ExaminationPanel({
           <button
             type="button"
             onClick={onOpenRecord}
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg bg-slate-900 px-3 text-xs font-bold leading-4 text-white"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-control bg-brand-700 px-3 text-xs font-bold leading-4 text-white hover:bg-brand-800 transition-colors"
           >
             فتح السجل الطبي وبدء التشخيص
             <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
@@ -366,7 +366,7 @@ function ExaminationPanel({
             <button
               type="button"
               onClick={onStart}
-              className="inline-flex h-10 items-center gap-1 rounded-sm bg-emerald-700 px-4 text-xs font-semibold leading-4 text-white"
+              className="inline-flex h-10 items-center gap-1 rounded-control bg-emerald-700 px-4 text-xs font-semibold leading-4 text-white"
             >
               بدء الكشف
               <Play className="h-3 w-3" aria-hidden="true" />
@@ -377,7 +377,7 @@ function ExaminationPanel({
               <button
                 type="button"
                 onClick={() => onAction(`جلسة الكشف جارية مع ${appointment.patient}.`)}
-                className="inline-flex h-10 items-center gap-1 rounded-sm bg-sky-100 px-4 text-xs font-semibold leading-4 text-slate-900"
+                className="inline-flex h-10 items-center gap-1 rounded-control bg-sky-100 px-4 text-xs font-semibold leading-4 text-slate-900"
               >
                 جلسة الكشف
                 <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
@@ -385,7 +385,7 @@ function ExaminationPanel({
               <button
                 type="button"
                 onClick={onComplete}
-                className="inline-flex h-10 items-center gap-1 rounded-sm bg-emerald-700 px-4 text-xs font-semibold leading-4 text-white"
+                className="inline-flex h-10 items-center gap-1 rounded-control bg-emerald-700 px-4 text-xs font-semibold leading-4 text-white"
               >
                 إكمال الكشف
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -397,7 +397,7 @@ function ExaminationPanel({
           <button
             type="button"
             onClick={() => onOpenModule('labs')}
-            className="inline-flex h-8 items-center gap-1 rounded-sm bg-blue-50 px-6 text-xs font-semibold leading-4 text-emerald-700"
+            className="inline-flex h-8 items-center gap-1 rounded-control bg-slate-50 px-6 text-xs font-semibold leading-4 text-emerald-700"
           >
             طلب فحص مخبري
             <FlaskConical className="h-3 w-3" aria-hidden="true" />
@@ -405,7 +405,7 @@ function ExaminationPanel({
           <button
             type="button"
             onClick={() => onOpenModule('prescriptions')}
-            className="inline-flex h-8 items-center gap-1 rounded-sm bg-blue-50 px-6 text-xs font-semibold leading-4 text-slate-900"
+            className="inline-flex h-8 items-center gap-1 rounded-control bg-slate-50 px-6 text-xs font-semibold leading-4 text-slate-900"
           >
             وصفة سريعة
             <Pill className="h-3.5 w-3.5" aria-hidden="true" />
@@ -418,14 +418,14 @@ function ExaminationPanel({
 
 function LoadingState() {
   return (
-    <section className="rounded-lg bg-white p-4 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-      <div className="h-8 w-64 animate-pulse rounded-sm bg-blue-50" />
+    <section className="rounded-control bg-white p-4 shadow-card">
+      <div className="h-8 w-64 animate-pulse rounded-control bg-slate-50" />
       <div className="mt-4 flex flex-col gap-2">
         {[0, 1, 2, 3, 4].map((row) => (
-          <div key={row} className="h-12 animate-pulse rounded-sm bg-slate-50" />
+          <div key={row} className="h-12 animate-pulse rounded-control bg-slate-50" />
         ))}
       </div>
-      <p className="mt-3 text-right text-xs font-medium text-zinc-500">جارٍ تحميل مواعيد العيادة...</p>
+      <p className="mt-3 text-right text-xs font-medium text-slate-600">جارٍ تحميل مواعيد العيادة...</p>
     </section>
   )
 }
@@ -497,21 +497,21 @@ export function AppointmentsPanel({
 
   if (error) {
     return (
-      <section className="rounded-lg bg-white p-6 text-center shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100">
+      <section className="rounded-control bg-white p-6 text-center shadow-card">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-card bg-rose-100">
           <AlertTriangle className="h-5 w-5 text-red-700" aria-hidden="true" />
         </div>
         <p className="mt-3 text-sm font-bold text-slate-900">تعذّر تحميل مواعيد العيادة</p>
-        <p className="mt-1 text-xs font-medium text-zinc-500">{error}</p>
+        <p className="mt-1 text-xs font-medium text-slate-600">{error}</p>
       </section>
     )
   }
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-white p-2 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-control bg-white p-2 shadow-card">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold leading-4 text-zinc-700">الفرز حسب:</span>
+          <span className="text-xs font-semibold leading-4 text-slate-700">الفرز حسب:</span>
           <label className="sr-only" htmlFor="appointment-sort">
             الفرز حسب
           </label>
@@ -519,7 +519,7 @@ export function AppointmentsPanel({
             id="appointment-sort"
             value={sort}
             onChange={(event) => onSortChange(event.target.value as AppointmentSort)}
-            className="h-8 rounded-sm bg-blue-50 px-2 text-xs font-semibold leading-4 text-zinc-700 outline-none focus:ring-1 focus:ring-sky-950"
+            className="h-8 rounded-control bg-slate-50 px-2 text-xs font-semibold leading-4 text-slate-700 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           >
             <option value="priority">أولوية الحضور</option>
             <option value="time">وقت الموعد</option>
@@ -535,10 +535,10 @@ export function AppointmentsPanel({
             onChange={(event) => onQueryChange(event.target.value)}
             aria-label="البحث بالاسم أو رقم الملف الطبي أو الهاتف"
             placeholder="ابحث بالاسم، رقم الملف الطبي (MRN)، أو الهاتف..."
-            className="h-9 w-full rounded-sm bg-blue-50 py-2 pl-9 pr-3 text-right text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-zinc-500 focus:ring-1 focus:ring-sky-950"
+            className="h-9 w-full rounded-control bg-slate-50 py-2 ps-9 pe-3 text-right text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
-          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
-          <kbd className="absolute right-1 top-1/2 -translate-y-1/2 rounded-xs bg-white px-1 py-0.5 font-serif text-[10px] font-semibold leading-4 text-zinc-500">
+          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-600" aria-hidden="true" />
+          <kbd className="absolute right-1 top-1/2 -translate-y-1/2 rounded-control bg-white px-1 py-0.5 font-serif text-xs font-semibold leading-4 text-slate-600">
             ⌘K
           </kbd>
         </div>
@@ -546,7 +546,7 @@ export function AppointmentsPanel({
         <div
           role="tablist"
           aria-label="تصفية المواعيد حسب الحالة"
-          className="flex flex-wrap items-center gap-0.5 rounded-sm bg-blue-50 p-1"
+          className="flex flex-wrap items-center gap-0.5 rounded-control bg-slate-50 p-1"
         >
           {filterOrder.map((value) => {
             const label =
@@ -560,10 +560,10 @@ export function AppointmentsPanel({
                 role="tab"
                 aria-selected={filter === value}
                 onClick={() => onFilterChange(value)}
-                className={`rounded-sm px-3 py-1 text-xs leading-4 transition-colors ${
+                className={`rounded-control px-3 py-1 text-xs leading-4 transition-colors ${
                   filter === value
                     ? bgWhiteTabClass
-                    : 'font-medium text-zinc-700 hover:bg-white/60'
+                    : 'font-medium text-slate-700 hover:bg-white/60'
                 }`}
               >
                 {label} ({counts[value]})
@@ -573,8 +573,8 @@ export function AppointmentsPanel({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-blue-50 px-3 py-2">
+      <section className="overflow-hidden rounded-control bg-white shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-3 py-2">
           <div className="flex items-center gap-3">
             <LegendDot label="انتظار بالصالة" dot="bg-amber-500" />
             <LegendDot label="بالكشف" dot="bg-emerald-700" />
@@ -598,7 +598,7 @@ export function AppointmentsPanel({
               <col className="w-20" />
             </colgroup>
             <thead>
-              <tr className="bg-white text-xs font-semibold leading-4 text-zinc-700">
+              <tr className="bg-white text-xs font-semibold leading-4 text-slate-700">
                 <th scope="col" className="px-3 py-4 text-right">الإجراء السريع</th>
                 <th scope="col" className="px-2 py-4 text-right">حالة الحضور</th>
                 <th scope="col" className="px-3 py-4 text-right">سبب الزيارة</th>
@@ -614,7 +614,7 @@ export function AppointmentsPanel({
                   <td colSpan={7} className="px-3 py-10 text-center">
                     <Search className="mx-auto h-5 w-5 text-zinc-400" aria-hidden="true" />
                     <p className="mt-2 text-xs font-semibold text-slate-900">لا توجد مواعيد مطابقة للبحث أو التصفية الحالية.</p>
-                    <p className="mt-1 text-[10px] font-medium text-zinc-500">جرّب تغيير كلمة البحث أو حالة الموعد.</p>
+                    <p className="mt-1 text-xs font-medium text-slate-600">جرّب تغيير كلمة البحث أو حالة الموعد.</p>
                   </td>
                 </tr>
               ) : (
@@ -634,17 +634,17 @@ export function AppointmentsPanel({
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-blue-50 px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-3 py-2">
           <button
             type="button"
             onClick={() => onAction('سيتم عرض أرشيف كامل المواعيد.')}
-            className="text-[10px] font-semibold leading-4 text-emerald-700 hover:underline"
+            className="text-xs font-semibold leading-4 text-emerald-700 hover:underline"
           >
             عرض أرشيف كامل المواعيد
           </button>
-          <div className="flex flex-wrap items-center gap-3 text-[10px] font-semibold leading-4 text-zinc-700">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold leading-4 text-slate-700">
             <span className="text-slate-900">متوسط زمن الكشف الفعلي: 14 دقيقة / مريض</span>
-            <span className="h-1 w-1 rounded-xl bg-zinc-500" aria-hidden="true" />
+            <span className="h-1 w-1 rounded-card bg-zinc-500" aria-hidden="true" />
             <span>المتبقي اليوم: {counts.waiting} مواعيد</span>
           </div>
         </div>
@@ -664,13 +664,13 @@ export function AppointmentsPanel({
   )
 }
 
-const bgWhiteTabClass = 'bg-white font-bold text-slate-900 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]'
+const bgWhiteTabClass = 'bg-white font-bold text-slate-900 shadow-card'
 
 function LegendDot({ label, dot }: { label: string; dot: string }) {
   return (
     <div className="flex items-center gap-1">
-      <span className="text-[10px] font-semibold leading-4 text-zinc-700">{label}</span>
-      <span className={`h-2 w-2 rounded-xl ${dot}`} aria-hidden="true" />
+      <span className="text-xs font-semibold leading-4 text-slate-700">{label}</span>
+      <span className={`h-2 w-2 rounded-card ${dot}`} aria-hidden="true" />
     </div>
   )
 }

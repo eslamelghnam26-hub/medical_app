@@ -671,7 +671,7 @@ function PatientFilePageInner({
 
         {patient ? (
           <>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-panel border border-line bg-white p-5 shadow-card">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h1 className="text-xl font-bold text-slate-900">{patientName ?? patient.fullName}</h1>
@@ -682,19 +682,19 @@ function PatientFilePageInner({
                 <StatusBadge status={patient.status} />
               </div>
               {appointmentCode || appointmentId || examinationContext ? (
-                <p className="mt-3 rounded-lg bg-teal-50 px-3 py-2 text-xs text-teal-800">
+                <p className="mt-3 rounded-control bg-brand-50 px-3 py-2 text-xs text-brand-800">
                   سياق الموعد: {appointmentCode ?? appointmentId ?? '—'} {examinationContext ?? ''}
                 </p>
               ) : null}
             </div>
 
-            {submitError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{submitError}</p> : null}
+            {submitError ? <p role="alert" className="rounded-control border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{submitError}</p> : null}
             {recordResource.state.status === 'loading' ? <LoadingState label="جارٍ تحميل الملف الطبي..." /> : null}
             {recordResource.state.status === 'error' ? <ErrorState message={recordResource.state.error} onRetry={recordResource.reload} /> : null}
 
             {recordResource.state.status === 'ready' && record ? (
               <section className="flex w-full flex-col gap-4" aria-label="أقسام الملف الطبي">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-2">
                   <div role="tablist" aria-label="أقسام الملف الطبي" className="flex flex-wrap gap-1">
                     {recordTabs.map((tab, index) => (
                       <button
@@ -707,8 +707,8 @@ function PatientFilePageInner({
                         tabIndex={activeTab === tab.id ? 0 : -1}
                         onKeyDown={(event) => tabKeyboard(event, index)}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                          activeTab === tab.id ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-slate-100'
+                        className={`rounded-control px-3 py-2 text-xs font-semibold transition ${
+                          activeTab === tab.id ? 'bg-brand-700 text-white' : 'text-slate-600 hover:bg-slate-100'
                         }`}
                       >
                         {tab.label}
@@ -718,7 +718,7 @@ function PatientFilePageInner({
                   <button
                     type="button"
                     onClick={printRecord}
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="rounded-control border border-line-strong px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
                   >
                     طباعة الملف
                   </button>
@@ -730,14 +730,14 @@ function PatientFilePageInner({
                   {record.timeline.length === 0 ? <EmptyState message="لا توجد أحداث سريرية بعد." /> : (
                     <ul className="flex max-h-64 flex-col gap-2 overflow-y-auto text-xs text-slate-700">
                       {record.timeline.map((item) => (
-                        <li key={`${item.kind}:${item.id}`} className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
+                        <li key={`${item.kind}:${item.id}`} className="flex items-center justify-between gap-3 rounded-control bg-slate-50 px-3 py-2">
                           <span className="flex min-w-0 flex-col gap-1">
                             <span className="font-semibold text-slate-800">{item.label}</span>
-                            <span className="truncate text-[10px] text-slate-500">
+                            <span className="truncate text-xs text-slate-500">
                               {item.kind} · <span dir="ltr">{item.id}</span>
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[11px] text-slate-500" dir="ltr">{formatLocal(item.at)}</span>
+                          <span className="shrink-0 font-mono text-xs text-slate-500" dir="ltr">{formatLocal(item.at)}</span>
                         </li>
                       ))}
                     </ul>
@@ -751,7 +751,7 @@ function PatientFilePageInner({
                       <button
                         type="button"
                         disabled={submitting}
-                        className="rounded-md border border-slate-300 px-2 py-1 text-[11px] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-control border border-line-strong px-2 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-60 transition-colors"
                         onClick={() => openDialog('note')}
                       >
                         إضافة ملاحظة
@@ -760,12 +760,12 @@ function PatientFilePageInner({
                   }
                 >
                   {targetNotice ? (
-                    <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+                    <p role="alert" className="rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
                       {targetNotice}
                     </p>
                   ) : null}
                   {activeEncounter ? (
-                    <p className="rounded-lg bg-teal-50 px-3 py-2 text-[11px] text-teal-800">
+                    <p className="rounded-control bg-brand-50 px-3 py-2 text-xs text-brand-800">
                       الزيارة المحددة للعمل: <span dir="ltr">{activeEncounter.id}</span>
                     </p>
                   ) : null}
@@ -775,7 +775,7 @@ function PatientFilePageInner({
                         const isSelected = encounter.id === selectedEncounterId
                         const isReadOnly = encounter.status === 'signed'
                         return (
-                          <li key={encounter.id} className={`rounded-lg border px-3 py-2 text-xs ${isSelected ? 'border-teal-500 bg-teal-50/40' : 'border-slate-200'}`}>
+                          <li key={encounter.id} className={`rounded-control border px-3 py-2 text-xs ${isSelected ? 'border-brand-500 bg-brand-50/40' : 'border-line'}`}>
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="font-semibold text-slate-800">{formatLocal(encounter.startedAt)}</span>
                               <StatusBadge status={encounter.status} />
@@ -784,13 +784,13 @@ function PatientFilePageInner({
                               <button
                                 type="button"
                                 aria-pressed={isSelected}
-                                className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                                className="rounded-control border border-line-strong px-2 py-1 text-xs transition-colors"
                                 onClick={() => switchEncounter(encounter.id)}
                               >
                                 {isSelected ? 'الزيارة المحددة' : 'تحديد للعمل'}
                               </button>
                               {canManageDiagnosis && !isReadOnly && encounter.id === activeEncounterId ? (
-                                <button type="button" className="rounded-md bg-sky-700 px-2 py-1 text-[11px] text-white" onClick={() => openDialog('diagnosis', encounter.id)}>
+                                <button type="button" className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white" onClick={() => openDialog('diagnosis', encounter.id)}>
                                   تشخيص
                                 </button>
                               ) : null}
@@ -798,16 +798,16 @@ function PatientFilePageInner({
                                 <button
                                   type="button"
                                   disabled={submitting}
-                                  className="rounded-md bg-emerald-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                                  className="rounded-control bg-emerald-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                                   onClick={() => openDialog('signEncounter', encounter.id)}
                                 >
                                   توقيع الزيارة
                                 </button>
                               ) : null}
                             </div>
-                            {isReadOnly ? <p className="mt-2 text-[11px] text-slate-500">سجل موقّع للقراءة فقط.</p> : null}
+                            {isReadOnly ? <p className="mt-2 text-xs text-slate-500">سجل موقّع للقراءة فقط.</p> : null}
                             {encounter.notes?.length ? (
-                              <ul className="mt-2 list-disc pr-5 text-[11px] text-slate-600">
+                              <ul className="mt-2 list-disc pe-5 text-xs text-slate-600">
                                 {encounter.notes.map((note) => (
                                   <li key={note.id}>{note.noteType}: {note.body}</li>
                                 ))}
@@ -824,12 +824,12 @@ function PatientFilePageInner({
                   {(record.sections.diagnoses ?? []).length === 0 ? <EmptyState message="لا توجد تشخيصات مسجلة." /> : (
                     <ul className="flex flex-col gap-2 text-xs text-slate-700">
                       {(record.sections.diagnoses ?? []).map((diagnosis) => (
-                        <li key={diagnosis.id} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
+                        <li key={diagnosis.id} className="flex items-center justify-between gap-2 rounded-control bg-slate-50 px-3 py-2">
                           <span>
                             {diagnosis.code ? <span className="font-mono" dir="ltr">{diagnosis.code}</span> : null} {diagnosis.description}
                             {diagnosis.isPrimary ? ' (رئيسي)' : ''}
                           </span>
-                          {diagnosis.supersededById ? <span className="text-[10px] text-slate-500">تم تصحيحه</span> : null}
+                          {diagnosis.supersededById ? <span className="text-xs text-slate-500">تم تصحيحه</span> : null}
                         </li>
                       ))}
                     </ul>
@@ -843,7 +843,7 @@ function PatientFilePageInner({
                       <button
                         type="button"
                         disabled={submitting}
-                        className="rounded-md bg-teal-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors"
                         onClick={() => openDialog('prescription')}
                       >
                         وصفة جديدة
@@ -854,24 +854,24 @@ function PatientFilePageInner({
                   {prescriptions.length === 0 ? <EmptyState message="لا توجد وصفات مسجلة." /> : (
                     <ul className="flex flex-col gap-2 text-xs">
                       {prescriptions.map((prescription) => (
-                        <li key={prescription.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                        <li key={prescription.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2">
                           <span className="text-slate-700">{formatLocal(prescription.prescribedAt)}</span>
                           <StatusBadge status={prescription.status} />
                           <div className="flex flex-wrap gap-2">
                             {canCreatePrescription && prescription.status === 'draft' ? (
-                              <button type="button" className="rounded-md border border-slate-300 px-2 py-1 text-[11px]" onClick={() => openDialog('item', prescription.id)}>إضافة دواء</button>
+                              <button type="button" className="rounded-control border border-line-strong px-2 py-1 text-xs transition-colors" onClick={() => openDialog('item', prescription.id)}>إضافة دواء</button>
                             ) : null}
                             {canSignPrescription && prescription.status === 'draft' ? (
                               <button
                                 type="button"
-                                className="rounded-md bg-emerald-700 px-2 py-1 text-[11px] text-white"
+                                className="rounded-control bg-emerald-700 px-2 py-1 text-xs text-white"
                                 onClick={() => openDialog('signPrescription', prescription.id)}
                               >
                                 توقيع
                               </button>
                             ) : null}
                             {canCreatePrescription && prescription.status !== 'draft' && !prescription.amendsPrescriptionId ? (
-                              <button type="button" className="rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white" onClick={() => openDialog('amend', prescription.id)}>تصحيح / إلغاء</button>
+                              <button type="button" className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white hover:bg-brand-800 transition-colors" onClick={() => openDialog('amend', prescription.id)}>تصحيح / إلغاء</button>
                             ) : null}
                           </div>
                         </li>
@@ -887,7 +887,7 @@ function PatientFilePageInner({
                       <button
                         type="button"
                         disabled={submitting}
-                        className="rounded-md bg-sky-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                         onClick={() => openDialog('lab')}
                       >
                         طلب جديد
@@ -898,11 +898,11 @@ function PatientFilePageInner({
                   {labOrders.length === 0 ? <EmptyState message="لا توجد طلبات تحليل." /> : (
                     <ul className="flex flex-col gap-2 text-xs">
                       {labOrders.map((order) => (
-                        <li key={order.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                        <li key={order.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2">
                           <span className="font-semibold text-slate-800">{order.testName}</span>
                           <StatusBadge status={order.status} />
                           {canOrderLab && ['ordered', 'in_progress'].includes(order.status) ? (
-                            <button type="button" className="rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white" onClick={() => openDialog('labStatus', order.id)}>
+                            <button type="button" className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white hover:bg-brand-800 transition-colors" onClick={() => openDialog('labStatus', order.id)}>
                               تحديث الحالة
                             </button>
                           ) : null}
@@ -923,7 +923,7 @@ function PatientFilePageInner({
                           <button
                             type="button"
                             disabled={submitting}
-                            className="rounded-md bg-teal-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors"
                             onClick={() => openDialog('allergy')}
                           >
                             تسجيل حساسية
@@ -931,24 +931,24 @@ function PatientFilePageInner({
                         ) : null
                       }
                     >
-                      <p className="mb-3 rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                      <p className="mb-3 rounded-control bg-slate-50 px-3 py-2 text-xs text-slate-600">
                         الحساسية لا تُعتبر موثّقة إلا إذا كان لها وقت توثيق وموثّق مسجّلان على الخادم.
                       </p>
                       {(record.sections.allergies ?? []).length === 0 ? <EmptyState message="لا توجد حساسيات مسجلة." /> : (
                         <ul className="flex flex-col gap-2 text-xs">
                           {(record.sections.allergies ?? []).map((allergy) => (
-                            <li key={allergy.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                            <li key={allergy.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2">
                               <span className="font-semibold text-slate-800">{allergy.substance}</span>
                               <span className="text-slate-600">{allergy.severityCode}{allergy.criticalFlag ? ' · حرجة' : ''}</span>
                               <span className={allergy.isVerified ? 'text-emerald-700' : 'text-amber-700'}>
                                 {allergy.isVerified ? `موثّقة في ${formatLocal(allergy.verifiedAt)}` : 'غير موثّقة'}
                               </span>
-                              {allergy.supersededById ? <span className="text-[10px] text-slate-500">تم تصحيحها</span> : null}
+                              {allergy.supersededById ? <span className="text-xs text-slate-500">تم تصحيحها</span> : null}
                               <div className="flex flex-wrap gap-2">
                                 {canManageAllergy && !allergy.supersededById ? (
                                   <button
                                     type="button"
-                                    className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                                    className="rounded-control border border-line-strong px-2 py-1 text-xs transition-colors"
                                     onClick={() => openDialog('allergy', allergy.id)}
                                   >
                                     تسجيل تصحيح
@@ -958,7 +958,7 @@ function PatientFilePageInner({
                                   <button
                                     type="button"
                                     disabled={submitting}
-                                    className="rounded-md bg-emerald-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="rounded-control bg-emerald-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                                     onClick={() => openDialog('verifyAllergy', allergy.id)}
                                   >
                                     توثيق الحساسية
@@ -982,7 +982,7 @@ function PatientFilePageInner({
                           <button
                             type="button"
                             disabled={submitting}
-                            className="rounded-md bg-sky-700 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                             onClick={() => openDialog('observation')}
                           >
                             تسجيل قياس
@@ -993,14 +993,14 @@ function PatientFilePageInner({
                       {(record.sections.observations ?? []).length === 0 ? <EmptyState message="لا توجد قياسات مسجلة." /> : (
                         <ul className="flex flex-col gap-2 text-xs">
                           {(record.sections.observations ?? []).map((observation) => (
-                            <li key={observation.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                            <li key={observation.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2">
                               <span className="font-mono" dir="ltr">{observation.code}</span>
                               <span>{observation.value} {observation.unit ?? ''}</span>
                               <span className={observation.isDemo ? 'text-amber-700' : 'text-emerald-700'}>
                                 {observationSourceLabel(observation.sourceCode)}
                               </span>
-                              <span className="text-[10px] text-slate-500" dir="ltr">{formatLocal(observation.recordedAt)}</span>
-                              {observation.supersededById ? <span className="text-[10px] text-slate-500">تم تصحيحه</span> : null}
+                              <span className="text-xs text-slate-500" dir="ltr">{formatLocal(observation.recordedAt)}</span>
+                              {observation.supersededById ? <span className="text-xs text-slate-500">تم تصحيحه</span> : null}
                             </li>
                           ))}
                         </ul>
@@ -1018,7 +1018,7 @@ function PatientFilePageInner({
                           <button
                             type="button"
                             disabled={submitting}
-                            className="rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors"
                             onClick={() => openDialog('document')}
                           >
                             ربط مستند
@@ -1026,17 +1026,17 @@ function PatientFilePageInner({
                         ) : null
                       }
                     >
-                      <p className="mb-3 rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                      <p className="mb-3 rounded-control bg-slate-50 px-3 py-2 text-xs text-slate-600">
                         يتم ربط بيانات وصفية فقط؛ لا يوجد مزوّد تخزين خاص في هذه المرحلة ولا رابط تنزيل متاح.
                       </p>
                       {(record.sections.documents ?? []).length === 0 ? <EmptyState message="لا توجد مستندات مرتبطة." /> : (
                         <ul className="flex flex-col gap-2 text-xs">
                           {(record.sections.documents ?? []).map((document) => (
-                            <li key={document.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                            <li key={document.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2">
                               <span className="font-semibold text-slate-800">{document.title}</span>
                               <span className="text-slate-600">{document.categoryCode} · {document.documentDate ?? '—'}</span>
-                              <span className="text-[10px] text-slate-500">فحص: {document.scanStatus} · رفع: {document.uploadStatus}</span>
-                              <span className="text-[10px] text-slate-500">لا يوجد رابط تنزيل حالياً</span>
+                              <span className="text-xs text-slate-500">فحص: {document.scanStatus} · رفع: {document.uploadStatus}</span>
+                              <span className="text-xs text-slate-500">لا يوجد رابط تنزيل حالياً</span>
                             </li>
                           ))}
                         </ul>
@@ -1103,7 +1103,7 @@ function PatientFilePageInner({
             <input className={inputClass} value={noteDraft.reason} onChange={(event) => setNoteDraft({ ...noteDraft, reason: event.target.value })} />
           </Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitNote} disabled={submitting} className="rounded-lg bg-teal-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitNote} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">حفظ</button></div>
         </FormDialog>
       ) : null}
 
@@ -1123,7 +1123,7 @@ function PatientFilePageInner({
             <input className={inputClass} value={diagnosisDraft.reason} onChange={(event) => setDiagnosisDraft({ ...diagnosisDraft, reason: event.target.value })} />
           </Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitDiagnosis} disabled={submitting} className="rounded-lg bg-teal-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitDiagnosis} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">حفظ</button></div>
         </FormDialog>
       ) : null}
 
@@ -1136,7 +1136,7 @@ function PatientFilePageInner({
             <input className={inputClass} value={prescriptionDraft.reason} onChange={(event) => setPrescriptionDraft({ ...prescriptionDraft, reason: event.target.value })} />
           </Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitPrescription} disabled={submitting} className="rounded-lg bg-teal-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إنشاء</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitPrescription} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">إنشاء</button></div>
         </FormDialog>
       ) : null}
 
@@ -1156,7 +1156,7 @@ function PatientFilePageInner({
                 <input className={inputClass} value={signReason} onChange={(event) => setSignReason(event.target.value)} />
               </Field>
               <FormErrors errors={errors} />
-              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={requestSignEncounter} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button></div>
+              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={requestSignEncounter} className="rounded-control bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button></div>
             </>
           )}
         </FormDialog>
@@ -1178,7 +1178,7 @@ function PatientFilePageInner({
                 <input className={inputClass} value={signReason} onChange={(event) => setSignReason(event.target.value)} />
               </Field>
               {prescriptionChecks.length > 0 ? (
-                <div className="rounded-lg bg-slate-50 p-3 text-[11px] leading-5 text-slate-700">
+                <div className="rounded-control bg-slate-50 p-3 text-xs leading-5 text-slate-700">
                   <p className="font-semibold text-slate-900">نتائج فحص التعارض المسجلة:</p>
                   <ul className="mt-1 space-y-1">
                     {prescriptionChecks.slice(0, 5).map((item) => (
@@ -1193,7 +1193,7 @@ function PatientFilePageInner({
                 </div>
               ) : null}
               <FormErrors errors={errors} />
-              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={requestSignPrescription} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button></div>
+              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={requestSignPrescription} className="rounded-control bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button></div>
             </>
           )}
         </FormDialog>
@@ -1223,8 +1223,8 @@ function PatientFilePageInner({
               ))}
             </select>
           </Field>
-          {medicationCatalog.state.status === 'loading' ? <p className="text-[11px] text-slate-500">جارٍ تحميل الكتالوج...</p> : null}
-          {medicationCatalog.state.status === 'error' ? <p className="text-[11px] text-rose-700">تعذر تحميل الكتالوج؛ يمكن إدخال دواء حر مع تنبيه بعدم حسم فحص التعارض.</p> : null}
+          {medicationCatalog.state.status === 'loading' ? <p className="text-xs text-slate-500">جارٍ تحميل الكتالوج...</p> : null}
+          {medicationCatalog.state.status === 'error' ? <p className="text-xs text-rose-700">تعذر تحميل الكتالوج؛ يمكن إدخال دواء حر مع تنبيه بعدم حسم فحص التعارض.</p> : null}
           <Field label="اسم الدواء" error={errors.medicationName?.[0]}><input className={inputClass} value={itemDraft.medicationName} onChange={(event) => setItemDraft({ ...itemDraft, medicationName: event.target.value })} /></Field>
           <Field label="الجرعة" error={errors.dose?.[0]}><input className={inputClass} value={itemDraft.dose} onChange={(event) => setItemDraft({ ...itemDraft, dose: event.target.value })} /></Field>
           <div className="grid grid-cols-2 gap-2">
@@ -1234,23 +1234,23 @@ function PatientFilePageInner({
           <Field label="المدة بالأيام" error={errors.durationDays?.[0]}><input type="number" min={1} max={3650} className={inputClass} value={itemDraft.durationDays} onChange={(event) => setItemDraft({ ...itemDraft, durationDays: event.target.value })} /></Field>
           <Field label="السبب" error={errors.reason?.[0]}><input className={inputClass} value={itemDraft.reason} onChange={(event) => { setItemDraft({ ...itemDraft, reason: event.target.value }); setCheckResult(null) }} /></Field>
           {canCheckContraindication ? (
-            <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div className="space-y-2 rounded-control border border-line bg-slate-50 p-3">
               <button
                 type="button"
                 onClick={runContraindicationCheck}
                 disabled={submitting || !itemDraft.medicationId}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-control border border-line-strong px-3 py-2 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors"
               >
                 فحص التعارض مع الحساسيات الموثقة
               </button>
               {checkResult ? (
                 <div
-                  className={`rounded-lg px-3 py-2 text-xs leading-5 ${
+                  className={`rounded-control px-3 py-2 text-xs leading-5 ${
                     checkResult.resultCode === 'conflict'
                       ? 'bg-rose-100 text-red-800'
                       : checkResult.resultCode === 'unknown'
                         ? 'bg-amber-100 text-amber-900'
-                        : 'bg-teal-100 text-emerald-800'
+                        : 'bg-brand-100 text-emerald-800'
                   }`}
                   role="status"
                 >
@@ -1268,7 +1268,7 @@ function PatientFilePageInner({
             </div>
           ) : null}
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitItem} disabled={submitting || checkResult?.resultCode === 'conflict'} className="rounded-lg bg-teal-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إضافة</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitItem} disabled={submitting || checkResult?.resultCode === 'conflict'} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">إضافة</button></div>
         </FormDialog>
       ) : null}
 
@@ -1293,9 +1293,9 @@ function PatientFilePageInner({
                 </select>
               </Field>
               <Field label="السبب" error={errors.reason?.[0]}><input className={inputClass} value={amendDraft.reason} onChange={(event) => setAmendDraft({ ...amendDraft, reason: event.target.value })} /></Field>
-              <p className="text-[11px] text-slate-500">الوصفة الأصلية تبقى محفوظة دون تعديل.</p>
+              <p className="text-xs text-slate-500">الوصفة الأصلية تبقى محفوظة دون تعديل.</p>
               <FormErrors errors={errors} />
-              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={requestAmend} className="rounded-lg bg-slate-900 px-4 py-2 text-xs text-white">متابعة</button></div>
+              <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={requestAmend} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white hover:bg-brand-800 transition-colors">متابعة</button></div>
             </>
           )}
         </FormDialog>
@@ -1312,9 +1312,9 @@ function PatientFilePageInner({
             </select>
           </Field>
           <Field label="سبب الطلب" error={errors.reason?.[0]}><input className={inputClass} value={labDraft.reason} onChange={(event) => setLabDraft({ ...labDraft, reason: event.target.value })} /></Field>
-          <p className="text-[11px] text-slate-500">لا تُسجَّل نتائج التحاليل في هذه المرحلة، فقط حالة الطلب.</p>
+          <p className="text-xs text-slate-500">لا تُسجَّل نتائج التحاليل في هذه المرحلة، فقط حالة الطلب.</p>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitLab} disabled={submitting} className="rounded-lg bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إرسال</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitLab} disabled={submitting} className="rounded-control bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إرسال</button></div>
         </FormDialog>
       ) : null}
 
@@ -1329,7 +1329,7 @@ function PatientFilePageInner({
           </Field>
           <Field label="السبب" error={errors.reason?.[0]}><input className={inputClass} value={labStatusDraft.reason} onChange={(event) => setLabStatusDraft({ ...labStatusDraft, reason: event.target.value })} /></Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitLabStatus} disabled={submitting} className="rounded-lg bg-slate-900 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">تحديث</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitLabStatus} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">تحديث</button></div>
         </FormDialog>
       ) : null}
 
@@ -1355,9 +1355,9 @@ function PatientFilePageInner({
           <Field label="السبب" error={errors.reason?.[0]}>
             <input className={inputClass} value={allergyDraft.reason} onChange={(event) => setAllergyDraft({ ...allergyDraft, reason: event.target.value })} />
           </Field>
-          {targetId ? <p className="text-[11px] text-slate-500">سيتم إنشاء نسخة جديدة دون تعديل السجل الأصلي.</p> : null}
+          {targetId ? <p className="text-xs text-slate-500">سيتم إنشاء نسخة جديدة دون تعديل السجل الأصلي.</p> : null}
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitAllergy} disabled={submitting} className="rounded-lg bg-teal-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ الحساسية</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitAllergy} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">حفظ الحساسية</button></div>
         </FormDialog>
       ) : null}
 
@@ -1366,11 +1366,11 @@ function PatientFilePageInner({
           <Field label="سبب التوثيق" error={errors.reason?.[0]}>
             <input className={inputClass} value={signReason} onChange={(event) => setSignReason(event.target.value)} />
           </Field>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             سيُسجَّل الموثّق ووقت التوثيق على الخادم بعد التحقق من الجلسة الحديثة والصلاحية.
           </p>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitAllergyVerification} disabled={submitting} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">توثيق</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitAllergyVerification} disabled={submitting} className="rounded-control bg-emerald-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">توثيق</button></div>
         </FormDialog>
       ) : null}
 
@@ -1394,7 +1394,7 @@ function PatientFilePageInner({
             </select>
           </Field>
           {observationDraft.sourceCode === 'demo' ? (
-            <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+            <p role="alert" className="rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
               سيُعرض هذا السجل بوضوح كقيمة عرض تجريبي ولن يُعامل كقياس حقيقي.
             </p>
           ) : null}
@@ -1402,7 +1402,7 @@ function PatientFilePageInner({
             <input className={inputClass} value={observationDraft.reason} onChange={(event) => setObservationDraft({ ...observationDraft, reason: event.target.value })} />
           </Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitObservation} disabled={submitting} className="rounded-lg bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ القياس</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitObservation} disabled={submitting} className="rounded-control bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ القياس</button></div>
         </FormDialog>
       ) : null}
 
@@ -1452,9 +1452,9 @@ function PatientFilePageInner({
           <Field label="السبب" error={errors.reason?.[0]}>
             <input className={inputClass} value={documentDraft.reason} onChange={(event) => setDocumentDraft({ ...documentDraft, reason: event.target.value })} />
           </Field>
-          <p className="text-[11px] text-slate-500">لا يتم رفع محتوى الملف؛ تُربط البيانات الوصفية فقط ولا يتوفر رابط تنزيل.</p>
+          <p className="text-xs text-slate-500">لا يتم رفع محتوى الملف؛ تُربط البيانات الوصفية فقط ولا يتوفر رابط تنزيل.</p>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button><button type="button" onClick={submitDocument} disabled={submitting} className="rounded-lg bg-slate-900 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">ربط المستند</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitDocument} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60 hover:bg-brand-800 transition-colors">ربط المستند</button></div>
         </FormDialog>
       ) : null}
 

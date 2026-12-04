@@ -1,7 +1,7 @@
 import { Activity, HeartPulse, Ruler, Scale } from 'lucide-react'
 
 const inputClass =
-  'h-8 w-full rounded-xs bg-white px-1 text-center text-xs font-bold text-zinc-500 outline-none placeholder:text-zinc-500 focus:ring-1 focus:ring-sky-950'
+  'h-9 w-full rounded-control border border-line bg-white px-1 text-center text-xs font-bold text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
 
 function VitalBox({
   icon,
@@ -15,22 +15,22 @@ function VitalBox({
   footer: string
 }) {
   return (
-    <div className="rounded-sm bg-blue-50 px-2 py-2">
+    <div className="rounded-control bg-slate-50 px-2 py-2">
       <div className="flex items-center justify-between">
         <span className="text-emerald-700">{icon}</span>
-        <span className="text-right text-[10px] font-medium leading-4 text-zinc-700">{label}</span>
+        <span className="text-right text-xs font-medium leading-4 text-slate-700">{label}</span>
       </div>
       <div className="pt-0.5">{children}</div>
-      <p className="text-right text-[10px] font-semibold leading-4 text-zinc-500">{footer}</p>
+      <p className="text-right text-xs font-semibold leading-4 text-slate-600">{footer}</p>
     </div>
   )
 }
 
 export function VitalsSection() {
   return (
-    <section className="rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <section className="rounded-control bg-white p-3 shadow-card">
       <div className="flex items-center justify-between gap-2 pb-1">
-        <span className="text-right text-[10px] font-semibold leading-4 text-zinc-500">
+        <span className="text-right text-xs font-semibold leading-4 text-slate-600">
           تم القياس 09:15 ص
         </span>
         <div className="flex items-center gap-1">
@@ -49,7 +49,7 @@ export function VitalsSection() {
         >
           <div className="flex items-center gap-0.5">
             <input aria-label="الضغط الانبساطي" placeholder="انبساطي" className={inputClass} />
-            <span className="text-right text-xs font-bold leading-5 text-zinc-500">/</span>
+            <span className="text-right text-xs font-bold leading-5 text-slate-600">/</span>
             <input aria-label="الضغط الانقباضي" placeholder="انقباضي" className={inputClass} />
           </div>
         </VitalBox>
@@ -82,7 +82,7 @@ export function VitalsSection() {
         </VitalBox>
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2 rounded-sm bg-blue-50 p-1">
+      <div className="mt-2 flex items-center justify-between gap-2 rounded-control bg-slate-50 p-1">
         <svg viewBox="0 0 80 24" className="h-6 w-20" aria-hidden="true">
           <polyline
             points="2,18 22,12 42,9 62,6 78,5"
@@ -95,7 +95,7 @@ export function VitalsSection() {
           <circle cx="78" cy="5" r="3" fill="#047857" />
         </svg>
         <div className="text-right">
-          <p className="text-[10px] font-semibold leading-4 text-zinc-500">
+          <p className="text-xs font-semibold leading-4 text-slate-600">
             مخطط الضغط (آخر 3 زيارات)
           </p>
           <p className="font-mono text-xs font-semibold leading-4 text-slate-900">

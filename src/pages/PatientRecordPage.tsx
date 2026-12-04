@@ -120,7 +120,7 @@ export function PatientRecordPage({
           <button
             type="button"
             onClick={() => patch({ addingVisit: true })}
-            className="inline-flex w-fit items-center gap-1 rounded-sm bg-sky-950 px-3 py-1.5 text-xs font-semibold leading-4 text-white"
+            className="inline-flex w-fit items-center gap-1 rounded-control bg-brand-800 px-3 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-brand-900 transition-colors"
           >
             إضافة زيارة جديدة
           </button>
@@ -182,7 +182,7 @@ export function PatientRecordPage({
             {latestVisit ? (
               <LatestVisitSection visit={latestVisit} onAction={announce} />
             ) : (
-              <div className="rounded-lg bg-white p-3 text-right text-xs text-zinc-500">لا توجد زيارات مسجلة.</div>
+              <div className="rounded-control bg-white p-3 text-right text-xs text-slate-600">لا توجد زيارات مسجلة.</div>
             )}
           </div>
           <div className="xl:col-span-4">
@@ -212,7 +212,7 @@ export function PatientRecordPage({
     >
       <div className="flex w-full flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
         {appointmentId ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-emerald-700/10 px-3 py-2 text-[11px] font-semibold leading-4 text-emerald-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-emerald-700/10 px-3 py-2 text-xs font-semibold leading-4 text-emerald-800">
             <span>
               سياق الكشف: الموعد {appointmentCode ?? appointmentId}
               {patientName ? ` — ${patientName}` : ''}

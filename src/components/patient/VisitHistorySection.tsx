@@ -42,9 +42,9 @@ const visits: Visit[] = [
 export function VisitHistorySection({ onAction }: { onAction: Announce }) {
   return (
     <div className="flex flex-col gap-3">
-      <section className="rounded-lg bg-white p-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+      <section className="rounded-control bg-white p-3 shadow-card">
         <div className="flex items-center justify-between gap-2 pb-1">
-          <span className="text-right text-[10px] font-semibold leading-4 text-emerald-700">
+          <span className="text-right text-xs font-semibold leading-4 text-emerald-700">
             3 زيارات مسجلة
           </span>
           <div className="flex items-center gap-1">
@@ -59,7 +59,7 @@ export function VisitHistorySection({ onAction }: { onAction: Announce }) {
           {visits.map((visit) => (
             <article
               key={visit.id}
-              className={`rounded-sm p-1 ${visit.highlighted ? 'bg-blue-50' : 'bg-white'}`}
+              className={`rounded-control p-1 ${visit.highlighted ? 'bg-slate-50' : 'bg-white'}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -67,16 +67,16 @@ export function VisitHistorySection({ onAction }: { onAction: Announce }) {
                 >
                   {visit.date}
                 </span>
-                <span className={`rounded-xs px-1 py-0.5 text-[10px] font-semibold leading-4 ${visit.badgeClass}`}>
+                <span className={`rounded-control px-1 py-0.5 text-xs font-semibold leading-4 ${visit.badgeClass}`}>
                   {visit.badge}
                 </span>
               </div>
               <p className="text-right text-xs font-normal leading-4 text-slate-900">{visit.summary}</p>
               <div className="flex items-center justify-between gap-2 pt-0.5">
-                <span className="text-right text-[10px] font-semibold leading-4 text-zinc-500">
+                <span className="text-right text-xs font-semibold leading-4 text-slate-600">
                   {visit.doctor}
                 </span>
-                <span className="font-mono text-xs font-medium leading-4 text-zinc-500">{visit.id}</span>
+                <span className="font-mono text-xs font-medium leading-4 text-slate-600">{visit.id}</span>
               </div>
             </article>
           ))}
@@ -85,19 +85,19 @@ export function VisitHistorySection({ onAction }: { onAction: Announce }) {
         <button
           type="button"
           onClick={() => onAction('سيتم عرض الأرشيف الطبي بالكامل.')}
-          className="mt-2 w-full rounded-sm bg-sky-100 py-1 text-center text-[10px] font-semibold leading-4 text-slate-900"
+          className="mt-2 w-full rounded-control bg-sky-100 py-1 text-center text-xs font-semibold leading-4 text-slate-900"
         >
           عرض الأرشيف الطبي بالكامل (PDF)
         </button>
       </section>
 
-      <section className="flex items-start gap-1 rounded-lg bg-blue-100 p-2">
+      <section className="flex items-start gap-1 rounded-control bg-slate-100 p-2">
         <div className="min-w-0 flex-1">
           <p className="text-right text-xs font-bold leading-4 text-slate-900">
             توصية الطبيب والملاحظات السريرية للمريض:
           </p>
-          <div className="mt-1 overflow-hidden rounded-sm bg-white p-1">
-            <p className="text-right text-xs font-normal leading-5 text-zinc-500">
+          <div className="mt-1 overflow-hidden rounded-control bg-white p-1">
+            <p className="text-right text-xs font-normal leading-5 text-slate-600">
               أدخل تعليمات المتابعة وتوصيات نمط الحياة للمريض هنا (مثال:
               <br />
               تقليل الأملاح، ممارسة المشي، حمية غذائية)...

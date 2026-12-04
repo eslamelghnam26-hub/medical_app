@@ -155,7 +155,7 @@ export function PrescriptionsPage({ navigate }: { navigate?: Navigate }) {
       userRole={me?.memberships[0]?.roleName}
     >
       <div className="flex w-full flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-4 shadow-card">
           <div>
             <h1 className="text-xl font-bold text-slate-900">الوصفات الطبية</h1>
             <p className="mt-1 text-xs text-slate-500">الوصفات الموقعة غير قابلة للتعديل المباشر؛ التصحيح يتم كنسخة جديدة.</p>
@@ -167,44 +167,44 @@ export function PrescriptionsPage({ navigate }: { navigate?: Navigate }) {
                 <option key={item} value={item}>{item}</option>
               ))}
             </select>
-            <button type="button" onClick={reload} disabled={submitting} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-60">تحديث</button>
+            <button type="button" onClick={reload} disabled={submitting} className="rounded-control border border-line-strong px-3 py-2 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors">تحديث</button>
           </div>
         </div>
 
-        {submitError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{submitError}</p> : null}
+        {submitError ? <p role="alert" className="rounded-control border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{submitError}</p> : null}
         {resource.state.status === 'loading' ? <LoadingState label="جارٍ تحميل الوصفات..." /> : null}
         {resource.state.status === 'error' ? <ErrorState message={resource.state.error} onRetry={resource.reload} /> : null}
         {resource.state.status === 'ready' && rows.length === 0 ? <EmptyState message="لا توجد وصفات مطابقة." /> : null}
 
         {resource.state.status === 'ready' && rows.length > 0 ? (
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-panel border border-line bg-white shadow-card">
             <table className="w-full min-w-[700px] text-right text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-600">
+              <thead className="border-b border-line bg-slate-50 text-xs text-slate-600">
                 <tr>
-                  <th className="px-4 py-3">المريض</th>
-                  <th className="px-4 py-3">التاريخ</th>
-                  <th className="px-4 py-3">الحالة</th>
-                  <th className="px-4 py-3">الأدوية</th>
-                  <th className="px-4 py-3">الإجراءات</th>
+                  <th scope="col" className="px-4 py-3">المريض</th>
+                  <th scope="col" className="px-4 py-3">التاريخ</th>
+                  <th scope="col" className="px-4 py-3">الحالة</th>
+                  <th scope="col" className="px-4 py-3">الأدوية</th>
+                  <th scope="col" className="px-4 py-3">الإجراءات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {rows.map((prescription: ClinicalPrescription) => (
-                  <tr key={prescription.id} className="hover:bg-slate-50/60">
+                  <tr key={prescription.id} className="transition-colors hover:bg-slate-50">
                     <td className="px-4 py-3 text-xs font-semibold text-slate-800">{patientNames.get(prescription.patientId) ?? prescription.patientId}</td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">{formatLocal(prescription.prescribedAt)}</td>
-                    <td className="px-4 py-3"><StatusBadge status={prescription.status} /></td>
+                    <td className="px-4 py-3 text-xs text-slate-600"><StatusBadge status={prescription.status} /></td>
                     <td className="px-4 py-3 text-xs text-slate-600">{prescription.items?.length ?? 0}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-xs text-slate-600">
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" className="rounded-md border border-slate-300 px-2 py-1 text-[11px]" onClick={() => go('record', { patient: prescription.patientId, patientName: patientNames.get(prescription.patientId) ?? '' })}>
+                        <button type="button" className="rounded-control border border-line-strong px-2 py-1 text-xs transition-colors" onClick={() => go('record', { patient: prescription.patientId, patientName: patientNames.get(prescription.patientId) ?? '' })}>
                           الملف
                         </button>
                         {canSign && prescription.status === 'draft' ? (
-                          <button type="button" className="rounded-md bg-emerald-700 px-2 py-1 text-[11px] text-white" onClick={() => open('sign', prescription.id)}>توقيع</button>
+                          <button type="button" className="rounded-control bg-emerald-700 px-2 py-1 text-xs text-white" onClick={() => open('sign', prescription.id)}>توقيع</button>
                         ) : null}
                         {canAmend && prescription.status !== 'draft' && !prescription.amendsPrescriptionId ? (
-                          <button type="button" className="rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white" onClick={() => open('amend', prescription.id)}>تصحيح</button>
+                          <button type="button" className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white hover:bg-brand-800 transition-colors" onClick={() => open('amend', prescription.id)}>تصحيح</button>
                         ) : null}
                       </div>
                     </td>
@@ -237,7 +237,7 @@ export function PrescriptionsPage({ navigate }: { navigate?: Navigate }) {
                 />
               </Field>
               {checks.length > 0 ? (
-                <div className="rounded-lg bg-slate-50 p-3 text-[11px] leading-5 text-slate-700">
+                <div className="rounded-control bg-slate-50 p-3 text-xs leading-5 text-slate-700">
                   <p className="font-semibold text-slate-900">نتائج فحص التعارض المسجلة:</p>
                   <ul className="mt-1 space-y-1">
                     {checks.slice(0, 5).map((item) => (
@@ -253,8 +253,8 @@ export function PrescriptionsPage({ navigate }: { navigate?: Navigate }) {
               ) : null}
               <FormErrors errors={errors} />
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button>
-                <button type="button" onClick={requestSign} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button>
+                <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
+                <button type="button" onClick={requestSign} className="rounded-control bg-emerald-700 px-4 py-2 text-xs text-white">متابعة</button>
               </div>
             </>
           )}
@@ -284,11 +284,11 @@ export function PrescriptionsPage({ navigate }: { navigate?: Navigate }) {
               <Field label="السبب" error={errors.reason?.[0]}>
                 <input className={inputClass} value={amendDraft.reason} onChange={(event) => setAmendDraft({ ...amendDraft, reason: event.target.value })} />
               </Field>
-              <p className="text-[11px] text-slate-500">سيتم حفظ النسخة الأصلية دون تعديل.</p>
+              <p className="text-xs text-slate-500">سيتم حفظ النسخة الأصلية دون تعديل.</p>
               <FormErrors errors={errors} />
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setDialog(null)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs">إلغاء</button>
-                <button type="button" onClick={requestAmend} className="rounded-lg bg-slate-900 px-4 py-2 text-xs text-white">متابعة</button>
+                <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
+                <button type="button" onClick={requestAmend} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white hover:bg-brand-800 transition-colors">متابعة</button>
               </div>
             </>
           )}
