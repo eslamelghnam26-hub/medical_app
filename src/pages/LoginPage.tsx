@@ -166,7 +166,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   </span>
                   <span className="text-[10px] font-semibold leading-4 text-neutral-300">|</span>
                   <span className="text-[10px] font-semibold leading-4 text-zinc-700">
-                    الدخول محمي بجلسة خادم ومصادقة ثنائية
+                    الدخول محمي بجلسة خادم وصلاحيات حسب الدور
                   </span>
                   <ShieldCheck className="h-3 w-2 text-emerald-700" aria-hidden="true" />
                 </div>

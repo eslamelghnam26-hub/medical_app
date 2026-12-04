@@ -243,7 +243,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
           <span className="text-[10px] font-semibold leading-4 text-emerald-700">جلسة محفوظة على الخادم</span>
           <ShieldCheck className="h-3 w-2.5 text-emerald-700" aria-hidden="true" />
         </div>
-        <span className="text-[10px] font-medium leading-4 text-zinc-500">المصادقة الثنائية مطلوبة لإدارة المنصة</span>
+        <span className="text-[10px] font-medium leading-4 text-zinc-500">تسجيل دخول آمن حسب الدور</span>
       </div>
 
       <button
