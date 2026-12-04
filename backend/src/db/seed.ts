@@ -116,6 +116,27 @@ export async function seedFoundationalData(pools: Pools, nodeEnv = 'development'
      VALUES ('synthetic_seed', 'foundational_data', 'phase_2', 'Safe synthetic development seed')`,
   )
 
+  const demoPlan = await platform.query<{ plan_id: string }>(
+    `INSERT INTO subscription_plans (
+       code, name, description, billing_interval, price_minor, currency_code,
+       trial_days, features_json, limits_json, status
+     )
+     VALUES ($1, $2, $3, 'monthly', 0, 'SAR', 365, '[]'::jsonb, $4::jsonb, 'active')
+     ON CONFLICT (lower(code)) DO UPDATE
+       SET name = EXCLUDED.name,
+           description = EXCLUDED.description,
+           limits_json = EXCLUDED.limits_json,
+           status = 'active'
+     RETURNING plan_id`,
+    [
+      'synthetic-demo',
+      'باقة تجريبية للعرض',
+      'Synthetic demo plan for local and hosted demonstrations',
+      JSON.stringify({ branches: 10, staff: 50, doctors: 20, patients: 1000 }),
+    ],
+  )
+  const demoPlanId = demoPlan.rows[0]!.plan_id
+
   let branches = 0
   let memberships = 0
 
@@ -141,6 +162,18 @@ export async function seedFoundationalData(pools: Pools, nodeEnv = 'development'
   ]
 
   for (const seed of tenantSeeds) {
+    await platform.query(
+      `INSERT INTO tenant_subscriptions (tenant_id, plan_id, status, starts_at, expires_at, reason)
+       VALUES ($1, $2, 'active', now(), now() + interval '365 days', $3)
+       ON CONFLICT (tenant_id) WHERE status IN ('trial', 'active', 'grace')
+       DO UPDATE SET
+         plan_id = EXCLUDED.plan_id,
+         status = 'active',
+         expires_at = GREATEST(tenant_subscriptions.expires_at, EXCLUDED.expires_at),
+         updated_at = now()`,
+      [seed.tenantId, demoPlanId, 'Synthetic demo subscription'],
+    )
+
     await withTenantTransaction(pools.tenant, seed.tenantId, async (client) => {
       const branchResult = await client.query<{ branch_id: string }>(
         `INSERT INTO branches (tenant_id, name, is_main, status, created_by)
