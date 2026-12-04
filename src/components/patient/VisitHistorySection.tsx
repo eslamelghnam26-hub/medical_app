@@ -23,7 +23,7 @@ const visits: Visit[] = [
   },
   {
     badge: 'تم الشفاء',
-    badgeClass: 'bg-sky-100 text-zinc-700',
+    badgeClass: 'bg-brand-50 text-slate-700',
     date: '02 يونيو 2024',
     summary: 'وعكة صحية موسمية والتهاب شعبي حاد، تم صرف مضاد وموسع للشعب.',
     id: '#VIS-3902',
@@ -31,7 +31,7 @@ const visits: Visit[] = [
   },
   {
     badge: 'أرشيف',
-    badgeClass: 'bg-sky-100 text-zinc-700',
+    badgeClass: 'bg-brand-50 text-slate-700',
     date: '10 يناير 2024',
     summary: 'فتح ملف جديد، فحوصات شاملة، ورصد أولي لارتفاع ضغط الدم.',
     id: '#VIS-1104',
@@ -42,7 +42,7 @@ const visits: Visit[] = [
 export function VisitHistorySection({ onAction }: { onAction: Announce }) {
   return (
     <div className="flex flex-col gap-3">
-      <section className="rounded-control bg-white p-3 shadow-card">
+      <section className="rounded-card border border-line bg-white p-4 shadow-card">
         <div className="flex items-center justify-between gap-2 pb-1">
           <span className="text-right text-xs font-semibold leading-4 text-emerald-700">
             3 زيارات مسجلة
@@ -85,7 +85,7 @@ export function VisitHistorySection({ onAction }: { onAction: Announce }) {
         <button
           type="button"
           onClick={() => onAction('سيتم عرض الأرشيف الطبي بالكامل.')}
-          className="mt-2 w-full rounded-control bg-sky-100 py-1 text-center text-xs font-semibold leading-4 text-slate-900"
+          className="mt-2 w-full rounded-control bg-brand-50 py-1 text-center text-xs font-semibold leading-4 text-slate-900"
         >
           عرض الأرشيف الطبي بالكامل (PDF)
         </button>

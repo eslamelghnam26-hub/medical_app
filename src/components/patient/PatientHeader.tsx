@@ -9,7 +9,7 @@ import type { Announce } from '../doctor/DashboardChrome'
 
 export function PatientHeader({ onAction }: { onAction: Announce }) {
   return (
-    <section className="rounded-control bg-white p-3 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1">
           <button
@@ -82,14 +82,14 @@ export function PatientHeader({ onAction }: { onAction: Announce }) {
           <Clock3 className="h-2.5 w-3 text-slate-600" aria-hidden="true" />
         </div>
 
-        <span className="inline-flex items-center gap-0.5 rounded-control bg-sky-100 px-2 py-0.5">
+        <span className="inline-flex items-center gap-0.5 rounded-control bg-brand-50 px-2 py-0.5">
           <span className="h-1.5 w-1.5 rounded-card bg-zinc-500" aria-hidden="true" />
           <span className="text-xs font-semibold leading-4 text-slate-900">
             اضطراب دهون الدم (Triglycerides)
           </span>
         </span>
 
-        <span className="inline-flex items-center gap-0.5 rounded-control bg-sky-100 px-2 py-0.5">
+        <span className="inline-flex items-center gap-0.5 rounded-control bg-brand-50 px-2 py-0.5">
           <span className="h-1.5 w-1.5 rounded-card bg-red-700" aria-hidden="true" />
           <span className="text-xs font-semibold leading-4 text-slate-900">
             ارتفاع ضغط الدم (مرحلة 1)

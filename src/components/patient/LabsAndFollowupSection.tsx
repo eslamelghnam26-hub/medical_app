@@ -18,7 +18,7 @@ const labFields = [
 
 export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
   return (
-    <section className="rounded-control bg-white p-3 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-right text-xs font-semibold leading-4 text-slate-600">
           مطلوب إجراؤها قبل المراجعة القادمة
@@ -74,7 +74,7 @@ export function LabsAndFollowupSection({ onAction }: { onAction: Announce }) {
         ))}
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-control bg-sky-100 p-1">
+      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-control bg-brand-50 p-1">
         <button
           type="button"
           onClick={() => onAction('سيتم تأكيد حجز الموعد.')}

@@ -40,7 +40,7 @@ export function ClinicStatusPanels({ settings, branches, doctors, roleCount, onS
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-      <article className="flex min-w-0 flex-col justify-between items-start gap-3 rounded-control bg-white p-4 shadow-card">
+      <article className="flex min-w-0 flex-col justify-between items-start gap-3 rounded-card border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col items-start gap-3 self-stretch">
           <div className="flex items-center justify-between self-stretch">
             <span className="rounded-control bg-brand-200 px-1 py-0.5 text-right text-xs font-semibold leading-4 text-emerald-950">
@@ -76,7 +76,7 @@ export function ClinicStatusPanels({ settings, branches, doctors, roleCount, onS
         </div>
       </article>
 
-      <article className="flex min-w-0 flex-col items-start gap-11 self-stretch rounded-control bg-white p-4 shadow-card">
+      <article className="flex min-w-0 flex-col items-start gap-11 self-stretch rounded-card border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col items-start gap-3 self-stretch">
           <div className="flex items-center justify-between self-stretch">
             <span className="text-right text-xs font-semibold leading-4 text-emerald-700">
@@ -111,10 +111,10 @@ export function ClinicStatusPanels({ settings, branches, doctors, roleCount, onS
         </div>
       </article>
 
-      <article className="flex min-w-0 flex-col items-start gap-4 self-stretch rounded-control bg-white p-4 shadow-card">
+      <article className="flex min-w-0 flex-col items-start gap-4 self-stretch rounded-card border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col items-start gap-3 self-stretch">
           <div className="flex items-center justify-between self-stretch">
-            <span className="rounded-control bg-sky-100 px-1 py-0.5 text-right font-mono text-xs font-semibold leading-4 text-slate-700">
+            <span className="rounded-control bg-brand-50 px-1 py-0.5 text-right font-mono text-xs font-semibold leading-4 text-slate-700">
               {roleCount} دور
             </span>
             <h2 className="text-right text-base font-semibold leading-6 text-slate-900">الأطباء والصلاحيات</h2>

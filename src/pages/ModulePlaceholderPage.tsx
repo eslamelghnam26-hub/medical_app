@@ -46,7 +46,7 @@ export function ModulePlaceholderPage({
             {contextName}
           </div>
         ) : null}
-        <section className="rounded-control bg-white p-4 shadow-card sm:p-6">
+        <section className="rounded-card border border-line bg-white p-4 shadow-card sm:p-6">
           <h1 className="text-right text-2xl font-semibold leading-8 text-slate-900">{title}</h1>
           <p className="mt-1 text-right text-xs font-normal leading-5 text-slate-700">{description}</p>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">

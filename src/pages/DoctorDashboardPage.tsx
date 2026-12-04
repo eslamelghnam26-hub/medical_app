@@ -199,7 +199,7 @@ export function DoctorDashboardPage({ navigate }: DoctorDashboardPageProps) {
         {announcement}
       </div>
       {announcement ? (
-        <div className="fixed bottom-4 left-4 z-40 max-w-sm rounded-control bg-slate-900 px-4 py-2 text-xs font-semibold leading-5 text-white shadow-raised">
+        <div className="fixed bottom-4 left-4 z-40 max-w-sm rounded-control bg-brand-800 px-4 py-2 text-xs font-semibold leading-5 text-white shadow-raised">
           {announcement}
         </div>
       ) : null}

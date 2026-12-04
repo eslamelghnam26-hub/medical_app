@@ -119,7 +119,7 @@ function RowActions({
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex items-center gap-1 rounded-control bg-sky-100 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
+          className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900"
         >
           بدء الكشف
           <Play className="h-3 w-3" aria-hidden="true" />
@@ -161,7 +161,7 @@ function AppointmentRow({
   return (
     <tr
       className={`border-b border-blue-50/70 transition-colors ${
-        selected ? 'bg-sky-50/70' : highlighted ? 'bg-emerald-700/5' : dimmed ? 'bg-white opacity-75' : 'bg-white'
+        selected ? 'bg-brand-50/70' : highlighted ? 'bg-emerald-700/5' : dimmed ? 'bg-white opacity-75' : 'bg-white'
       }`}
       aria-selected={selected}
     >
@@ -262,7 +262,7 @@ function ExaminationPanel({
   ]
 
   return (
-    <section className="flex w-full flex-col gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-col gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-control bg-slate-50 px-2 py-0.5 font-mono text-xs font-bold leading-4 text-slate-900">
           ملف: #{appointment.mrn}
@@ -377,7 +377,7 @@ function ExaminationPanel({
               <button
                 type="button"
                 onClick={() => onAction(`جلسة الكشف جارية مع ${appointment.patient}.`)}
-                className="inline-flex h-10 items-center gap-1 rounded-control bg-sky-100 px-4 text-xs font-semibold leading-4 text-slate-900"
+                className="inline-flex h-10 items-center gap-1 rounded-control bg-brand-50 px-4 text-xs font-semibold leading-4 text-slate-900"
               >
                 جلسة الكشف
                 <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
@@ -418,7 +418,7 @@ function ExaminationPanel({
 
 function LoadingState() {
   return (
-    <section className="rounded-control bg-white p-4 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="h-8 w-64 animate-pulse rounded-control bg-slate-50" />
       <div className="mt-4 flex flex-col gap-2">
         {[0, 1, 2, 3, 4].map((row) => (
@@ -509,7 +509,7 @@ export function AppointmentsPanel({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-control bg-white p-2 shadow-card">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-white p-3 shadow-card">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold leading-4 text-slate-700">الفرز حسب:</span>
           <label className="sr-only" htmlFor="appointment-sort">
@@ -612,7 +612,7 @@ export function AppointmentsPanel({
               {visible.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-3 py-10 text-center">
-                    <Search className="mx-auto h-5 w-5 text-zinc-400" aria-hidden="true" />
+                    <Search className="mx-auto h-5 w-5 text-slate-400" aria-hidden="true" />
                     <p className="mt-2 text-xs font-semibold text-slate-900">لا توجد مواعيد مطابقة للبحث أو التصفية الحالية.</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">جرّب تغيير كلمة البحث أو حالة الموعد.</p>
                   </td>

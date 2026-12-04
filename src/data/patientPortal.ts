@@ -162,7 +162,7 @@ function buildPatient(summary: PortalSummary, instructions: ApiInstruction[]): P
     tableRegistrationDate: formatDate(summary.patient.registeredAt),
     status: 'ملف بوابة آمن',
     avatar: fullName.trim().charAt(0) || 'م',
-    avatarClass: 'bg-blue-100 text-slate-900',
+    avatarClass: 'bg-slate-100 text-slate-900',
     nextAppointment: 'لا توجد مواعيد مجدولة في البوابة',
     appointmentTone: 'muted',
     visitsCount: summary.signedVisitCount,

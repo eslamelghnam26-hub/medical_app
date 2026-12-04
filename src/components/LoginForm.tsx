@@ -101,7 +101,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   if (activeStep === 'mfa') {
     return (
       <form noValidate onSubmit={handleMfa} className="flex w-full flex-col gap-3">
-        <div className="rounded-control bg-sky-50 p-3 text-right text-xs font-medium leading-5 text-brand-800">
+        <div className="rounded-control bg-brand-50 p-3 text-right text-xs font-medium leading-5 text-brand-800">
           أدخل رمز التحقق المكوّن من 6 أرقام من تطبيق المصادقة، أو أحد رموز الاستعادة.
         </div>
         <FormField

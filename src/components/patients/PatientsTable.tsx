@@ -18,13 +18,13 @@ function matchesFilter(patient: Patient, filter: PatientFilter) {
 
 function appointmentClass(tone: Patient['appointmentTone']) {
   if (tone === 'emerald') return 'text-emerald-700'
-  if (tone === 'sky') return 'text-blue-400'
-  return 'text-zinc-500'
+  if (tone === 'sky') return 'text-brand-600'
+  return 'text-slate-600'
 }
 
 function badgeClass(tone: Patient['appointmentTone']) {
   if (tone === 'emerald') return 'bg-teal-200/30 text-emerald-700'
-  return 'bg-sky-100 text-zinc-700'
+  return 'bg-brand-50 text-slate-700'
 }
 
 function statusLabel(patient: Patient) {

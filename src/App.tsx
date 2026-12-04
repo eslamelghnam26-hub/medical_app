@@ -63,7 +63,7 @@ function ForbiddenScreen({ me, navigate }: { me: Me; navigate: Navigate }) {
     <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
       <div className="w-full max-w-md rounded-control bg-white p-6 text-center shadow-card">
         <h1 className="text-lg font-bold">لا تملك صلاحية الوصول إلى هذه الواجهة</h1>
-        <p className="mt-2 text-xs leading-6 text-zinc-600">
+        <p className="mt-2 text-xs leading-6 text-slate-600">
           تم تحديد الصلاحيات من الخادم بناءً على الجلسة وعضوية العيادة النشطة.
         </p>
         <div className="mt-5 flex items-center justify-center gap-2">

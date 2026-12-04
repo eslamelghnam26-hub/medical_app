@@ -790,7 +790,7 @@ function PatientFilePageInner({
                                 {isSelected ? 'الزيارة المحددة' : 'تحديد للعمل'}
                               </button>
                               {canManageDiagnosis && !isReadOnly && encounter.id === activeEncounterId ? (
-                                <button type="button" className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white" onClick={() => openDialog('diagnosis', encounter.id)}>
+                                <button type="button" className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white" onClick={() => openDialog('diagnosis', encounter.id)}>
                                   تشخيص
                                 </button>
                               ) : null}
@@ -887,7 +887,7 @@ function PatientFilePageInner({
                       <button
                         type="button"
                         disabled={submitting}
-                        className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                         onClick={() => openDialog('lab')}
                       >
                         طلب جديد
@@ -982,7 +982,7 @@ function PatientFilePageInner({
                           <button
                             type="button"
                             disabled={submitting}
-                            className="rounded-control bg-sky-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-control bg-brand-700 px-2 py-1 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60"
                             onClick={() => openDialog('observation')}
                           >
                             تسجيل قياس
@@ -1314,7 +1314,7 @@ function PatientFilePageInner({
           <Field label="سبب الطلب" error={errors.reason?.[0]}><input className={inputClass} value={labDraft.reason} onChange={(event) => setLabDraft({ ...labDraft, reason: event.target.value })} /></Field>
           <p className="text-xs text-slate-500">لا تُسجَّل نتائج التحاليل في هذه المرحلة، فقط حالة الطلب.</p>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitLab} disabled={submitting} className="rounded-control bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إرسال</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitLab} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">إرسال</button></div>
         </FormDialog>
       ) : null}
 
@@ -1402,7 +1402,7 @@ function PatientFilePageInner({
             <input className={inputClass} value={observationDraft.reason} onChange={(event) => setObservationDraft({ ...observationDraft, reason: event.target.value })} />
           </Field>
           <FormErrors errors={errors} />
-          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitObservation} disabled={submitting} className="rounded-control bg-sky-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ القياس</button></div>
+          <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button><button type="button" onClick={submitObservation} disabled={submitting} className="rounded-control bg-brand-700 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-60">حفظ القياس</button></div>
         </FormDialog>
       ) : null}
 

@@ -4,7 +4,7 @@ const policies = [
   {
     title: 'التواصل الداخلي للطوارئ',
     icon: <Phone className="h-4 w-3.5 text-slate-900" aria-hidden="true" />,
-    iconClass: 'bg-sky-100',
+    iconClass: 'bg-brand-50',
     content: (
       <p className="text-right text-xs font-normal leading-4 text-slate-700">
         تحويلة تمريض الطوارئ: <span className="font-mono font-bold text-slate-900">400</span> | غرفة الفرز الأولي:{' '}
@@ -25,7 +25,7 @@ const policies = [
   {
     title: 'سياسة التحقق من الهوية',
     icon: <ShieldCheck className="h-4 w-4 text-slate-900" aria-hidden="true" />,
-    iconClass: 'bg-blue-100',
+    iconClass: 'bg-slate-100',
     content: (
       <p className="text-right text-xs font-normal leading-4 text-slate-700">
         يجب مطابقة بطاقة الهوية الوطنية أو الإقامة عند أول زيارة للمريض وتحديث العنوان الوطني.
@@ -40,7 +40,7 @@ export function ReceptionPolicyCards() {
       {policies.map((policy) => (
         <article
           key={policy.title}
-          className="flex items-start justify-between gap-2 rounded-control bg-white p-3 shadow-card"
+          className="flex items-start justify-between gap-2 rounded-card border border-line bg-white p-4 shadow-card"
         >
           <div className="min-w-0 flex-1 text-right">
             <h2 className="text-base font-semibold leading-6 text-slate-900">{policy.title}</h2>

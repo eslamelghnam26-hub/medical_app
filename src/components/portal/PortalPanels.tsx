@@ -34,7 +34,7 @@ const emptyStateClass =
 
 function statusBadgeClass(status: PortalPrescription['status']): string {
   if (status === 'active') return 'bg-teal-200 text-emerald-700'
-  if (status === 'completed') return 'bg-blue-100 text-zinc-700'
+  if (status === 'completed') return 'bg-slate-100 text-slate-700'
   return 'bg-rose-200 text-red-800'
 }
 
@@ -70,7 +70,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           value={patient.bloodType || 'غير مسجل'}
           valueClass="text-slate-900 text-2xl"
           icon={Droplets}
-          iconClass="bg-sky-100 text-emerald-700"
+          iconClass="bg-brand-50 text-emerald-700"
         />
         <SummaryCard
           label="الحساسية المسجلة في الملف"
@@ -86,7 +86,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           valueClass="text-slate-900 text-base"
           detail={appointment ? appointment.clinicLabel : 'لا يوجد موعد مسجل'}
           icon={CalendarDays}
-          iconClass="bg-sky-100 text-emerald-700"
+          iconClass="bg-brand-50 text-emerald-700"
         />
         <SummaryCard
           label="حالة الخطة العلاجية"
@@ -103,7 +103,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
             <div className="text-right">
               <h3 className="text-base font-bold leading-6 text-slate-900">{instruction.title}</h3>
-              <p className="mt-0.5 text-xs leading-4 text-zinc-600">
+              <p className="mt-0.5 text-xs leading-4 text-slate-600">
                 {instruction.physician} • {instruction.date}
               </p>
             </div>
@@ -141,8 +141,8 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
         </section>
       ) : (
         <div className={emptyStateClass}>
-          <FileSearch className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-          <p className="text-xs font-medium text-zinc-600">لا توجد تعليمات موقعة في ملفك الطبي.</p>
+          <FileSearch className="h-6 w-6 text-slate-400" aria-hidden="true" />
+          <p className="text-xs font-medium text-slate-600">لا توجد تعليمات موقعة في ملفك الطبي.</p>
         </div>
       )}
     </div>
@@ -180,7 +180,7 @@ function SummaryCard({
           {label}
         </p>
         <p className={`mt-0.5 font-semibold leading-6 ${valueClass}`}>{value}</p>
-        {detail && <p className="mt-0.5 text-xs font-medium leading-4 text-zinc-600">{detail}</p>}
+        {detail && <p className="mt-0.5 text-xs font-medium leading-4 text-slate-600">{detail}</p>}
       </div>
     </div>
   )
@@ -194,7 +194,7 @@ export function PrescriptionsPanel({ data }: PanelProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
         <div className="text-right">
           <h3 className="text-base font-semibold leading-6 text-slate-900">الوصفات الطبية (موقعة)</h3>
-          <p className="mt-0.5 text-xs leading-4 text-zinc-600">
+          <p className="mt-0.5 text-xs leading-4 text-slate-600">
             للقراءة والطباعة فقط — لا يمكن تعديل الوصفات من بوابة المريض.
           </p>
         </div>
@@ -205,8 +205,8 @@ export function PrescriptionsPanel({ data }: PanelProps) {
 
       {data.prescriptions.length === 0 ? (
         <div className={emptyStateClass}>
-          <Pill className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-          <p className="text-xs font-medium text-zinc-600">لا توجد وصفات موقعة في ملفك.</p>
+          <Pill className="h-6 w-6 text-slate-400" aria-hidden="true" />
+          <p className="text-xs font-medium text-slate-600">لا توجد وصفات موقعة في ملفك.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
@@ -306,7 +306,7 @@ export function LabsPanel({ data }: PanelProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3">
         <div className="text-right">
           <h3 className="text-base font-semibold leading-6 text-slate-900">نتائج التحاليل</h3>
-          <p className="mt-0.5 text-xs leading-4 text-zinc-600">
+          <p className="mt-0.5 text-xs leading-4 text-slate-600">
             تُعرض النتائج الموثقة فقط؛ النتائج الأولية والتصحيحات غير الموثقة لا تظهر هنا.
           </p>
         </div>
@@ -317,8 +317,8 @@ export function LabsPanel({ data }: PanelProps) {
 
       {data.labs.length === 0 ? (
         <div className={emptyStateClass}>
-          <FlaskConical className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-          <p className="text-xs font-medium text-zinc-600">لا توجد نتائج تحاليل مسجلة في ملفك.</p>
+          <FlaskConical className="h-6 w-6 text-slate-400" aria-hidden="true" />
+          <p className="text-xs font-medium text-slate-600">لا توجد نتائج تحاليل مسجلة في ملفك.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
@@ -468,7 +468,7 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
             className="w-full resize-y rounded-control bg-slate-50 px-3 py-2.5 text-right text-xs leading-5 text-slate-900 outline-none placeholder:text-slate-600 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs leading-4 text-zinc-600">
+            <p className="text-xs leading-4 text-slate-600">
               تُحفظ الرسالة في ملفك الطبي وتظهر هنا؛ لا تُستخدم هذه القناة للحالات الطارئة.
             </p>
             <button
@@ -487,8 +487,8 @@ export function AskDoctorPanel({ data, onAction, onSendMessage }: PanelProps) {
           <h4 className="text-right text-xs font-semibold text-slate-900">الرسائل السابقة</h4>
           {data.messages.length === 0 ? (
             <div className={emptyStateClass}>
-              <SearchX className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-              <p className="text-xs font-medium text-zinc-600">لا توجد رسائل مسجلة بعد.</p>
+              <SearchX className="h-6 w-6 text-slate-400" aria-hidden="true" />
+              <p className="text-xs font-medium text-slate-600">لا توجد رسائل مسجلة بعد.</p>
             </div>
           ) : (
             <ul className="mt-2 space-y-2">
@@ -530,8 +530,8 @@ export function AppointmentsPanel({ data }: PanelProps) {
           </div>
         ) : (
           <div className={emptyStateClass}>
-            <CalendarDays className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-            <p className="text-xs font-medium text-zinc-600">لا توجد مواعيد مجدولة حالياً.</p>
+            <CalendarDays className="h-6 w-6 text-slate-400" aria-hidden="true" />
+            <p className="text-xs font-medium text-slate-600">لا توجد مواعيد مجدولة حالياً.</p>
           </div>
         )}
       </div>
@@ -543,8 +543,8 @@ export function AppointmentsPanel({ data }: PanelProps) {
         </div>
         {data.patient.visits.length === 0 ? (
           <div className={emptyStateClass}>
-            <SearchX className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-            <p className="text-xs font-medium text-zinc-600">لا توجد زيارات مسجلة في ملفك.</p>
+            <SearchX className="h-6 w-6 text-slate-400" aria-hidden="true" />
+            <p className="text-xs font-medium text-slate-600">لا توجد زيارات مسجلة في ملفك.</p>
           </div>
         ) : (
           <ul className="divide-y divide-slate-100">
@@ -552,7 +552,7 @@ export function AppointmentsPanel({ data }: PanelProps) {
               <li key={visit.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                 <div className="text-right">
                   <p className="text-xs font-semibold text-slate-900">{visit.reason}</p>
-                  <p className="mt-0.5 text-xs text-zinc-600">
+                  <p className="mt-0.5 text-xs text-slate-600">
                     {visit.physician} • {visit.clinic}
                   </p>
                 </div>
@@ -577,8 +577,8 @@ export function BillingPanel({ data }: PanelProps) {
         <h3 className="text-base font-semibold leading-6 text-slate-900">الفواتير والتأمين</h3>
       </div>
       <div className={emptyStateClass}>
-        <SearchX className="h-6 w-6 text-zinc-400" aria-hidden="true" />
-        <p className="text-xs font-medium text-zinc-600">
+        <SearchX className="h-6 w-6 text-slate-400" aria-hidden="true" />
+        <p className="text-xs font-medium text-slate-600">
           {data.billingMessage}
         </p>
       </div>

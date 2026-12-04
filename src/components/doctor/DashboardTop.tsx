@@ -53,7 +53,7 @@ export function QueueOverview({
   onRefresh: () => void
 }) {
   return (
-    <section className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex items-center gap-2">
         <button
           type="button"

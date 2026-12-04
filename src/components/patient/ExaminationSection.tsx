@@ -6,7 +6,7 @@ const textareaClass =
 
 export function ExaminationSection({ onAction }: { onAction: Announce }) {
   return (
-    <section className="rounded-control bg-white p-3 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-control bg-brand-200 px-1 py-0.5 text-xs font-semibold leading-4 text-emerald-700">
           جلسة قيد التحرير

@@ -44,7 +44,7 @@ const appointments: Appointment[] = [
     clinic: 'عيادة الباطنة والقلب (غرفة 102)',
     kind: 'كشف جديد',
     status: 'في الانتظار (لم يحضر)',
-    statusClass: 'bg-sky-100 text-zinc-700',
+    statusClass: 'bg-brand-50 text-slate-700',
     dotClass: 'bg-zinc-500',
     statusKey: 'waiting',
     action: 'تسجيل الحضور',
@@ -67,14 +67,14 @@ const appointments: Appointment[] = [
     dotClass: 'bg-emerald-700',
     statusKey: 'arrived',
     action: 'توجيه للعيادة',
-    actionClass: 'bg-slate-900 text-white',
+    actionClass: 'bg-brand-800 text-white',
     actionIcon: <ArrowLeft className="h-2.5 w-2.5" aria-hidden="true" />,
     doctorKey: 'sara',
   },
   {
     time: '09:45 ص',
     timeNote: 'بدأ منذ 20د',
-    timeNoteClass: 'bg-blue-100 text-slate-900',
+    timeNoteClass: 'bg-slate-100 text-slate-900',
     patient: 'عبدالله بن خالد العتيبي',
     mrn: '#MRN-7719',
     contact: '0568840291 • هوية: 104471****',
@@ -82,18 +82,18 @@ const appointments: Appointment[] = [
     clinic: 'عيادة الجلدية والتجميل (غرفة 105)',
     kind: 'جلسة علاجية',
     status: 'داخل الكشف الآن',
-    statusClass: 'bg-slate-900 text-white',
+    statusClass: 'bg-brand-800 text-white',
     dotClass: 'bg-teal-200',
     statusKey: 'inside',
     action: 'الجلسة جارية',
-    actionClass: 'bg-sky-100 text-zinc-700',
+    actionClass: 'bg-brand-50 text-slate-700',
     actionIcon: <Activity className="h-2.5 w-3" aria-hidden="true" />,
     doctorKey: 'sara',
   },
   {
     time: '09:15 ص',
     timeNote: 'انتهى 09:40',
-    timeNoteClass: 'text-zinc-500',
+    timeNoteClass: 'text-slate-600',
     timeMuted: true,
     patient: 'ريان محمد الدوسري',
     mrn: '#MRN-6590',
@@ -102,11 +102,11 @@ const appointments: Appointment[] = [
     clinic: 'عيادة طب الأطفال (غرفة 108)',
     kind: 'تطعيم دوري',
     status: 'مكتمل ومغادر',
-    statusClass: 'bg-sky-100 text-zinc-700',
+    statusClass: 'bg-brand-50 text-slate-700',
     dotClass: 'bg-emerald-700',
     statusKey: 'done',
     action: 'الفاتورة / المراجعة',
-    actionClass: 'bg-blue-50 text-slate-900',
+    actionClass: 'bg-slate-50 text-slate-900',
     actionIcon: <FileText className="h-3 w-3" aria-hidden="true" />,
     doctorKey: 'walid',
   },
@@ -125,7 +125,7 @@ const appointments: Appointment[] = [
     dotClass: 'bg-emerald-700',
     statusKey: 'arrived',
     action: 'توجيه للعيادة',
-    actionClass: 'bg-slate-900 text-white',
+    actionClass: 'bg-brand-800 text-white',
     actionIcon: <ArrowLeft className="h-2.5 w-2.5" aria-hidden="true" />,
     doctorKey: 'ahmad',
   },
@@ -143,7 +143,7 @@ const appointments: Appointment[] = [
     dotClass: 'bg-red-800',
     statusKey: 'cancelled',
     action: 'إعادة جدولة',
-    actionClass: 'bg-sky-100 text-slate-900',
+    actionClass: 'bg-brand-50 text-slate-900',
     actionIcon: <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />,
     doctorKey: 'walid',
     rowClass: 'opacity-60',
@@ -235,12 +235,12 @@ export function ReceptionAppointments({
                 type="button"
                 onClick={() => setStatusFilter(chip.key)}
                 className={`inline-flex items-center gap-1 rounded-control px-3 py-1 text-xs font-semibold leading-4 ${
-                  active ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
+                  active ? 'bg-brand-800 text-white' : 'text-slate-700 hover:bg-white'
                 }`}
               >
                 <span
                   className={`rounded-card px-1 py-0.5 font-mono text-xs font-semibold leading-4 ${
-                    active ? 'bg-white/20 text-white' : 'bg-sky-100 text-slate-700'
+                    active ? 'bg-white/20 text-white' : 'bg-brand-50 text-slate-700'
                   }`}
                 >
                   {chip.count}
@@ -264,7 +264,7 @@ export function ReceptionAppointments({
             <col className="w-[170px]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-sky-100 bg-white text-xs font-semibold leading-4 text-slate-700">
+            <tr className="border-b border-line bg-white text-xs font-semibold leading-4 text-slate-700">
               <th scope="col" className="p-3 text-right">خيارات</th>
               <th scope="col" className="p-3 text-center">الإجراء السريع والتحكم</th>
               <th scope="col" className="p-3 text-right">حالة الموعد</th>
@@ -285,7 +285,7 @@ export function ReceptionAppointments({
               visible.map((appointment) => (
                 <tr
                   key={appointment.mrn}
-                  className={`border-b border-sky-100 last:border-b-0 ${appointment.rowClass ?? ''}`}
+                  className={`border-b border-line last:border-b-0 ${appointment.rowClass ?? ''}`}
                 >
                   <td className="px-2 py-3">
                     <div className="flex items-center justify-end gap-0.5">
@@ -329,7 +329,7 @@ export function ReceptionAppointments({
                   </td>
 
                   <td className="px-3 py-3">
-                    <span className="rounded-control bg-sky-100 px-1 py-0.5 text-xs font-semibold leading-4 text-slate-900">
+                    <span className="rounded-control bg-brand-50 px-1 py-0.5 text-xs font-semibold leading-4 text-slate-900">
                       {appointment.kind}
                     </span>
                   </td>
@@ -345,7 +345,7 @@ export function ReceptionAppointments({
 
                   <td className="px-3 py-3">
                     <div className="flex items-center justify-end gap-1">
-                      <span className="rounded-control bg-sky-100 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-slate-700">
+                      <span className="rounded-control bg-brand-50 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-slate-700">
                         {appointment.mrn}
                       </span>
                       <span
@@ -399,7 +399,7 @@ export function ReceptionAppointments({
             التالي
             <ArrowLeft className="h-2 w-2" aria-hidden="true" />
           </button>
-          <span className="rounded-control bg-slate-900 px-3 py-1 font-mono text-xs font-semibold leading-4 text-white">
+          <span className="rounded-control bg-brand-800 px-3 py-1 font-mono text-xs font-semibold leading-4 text-white">
             1 / 4
           </span>
           <button

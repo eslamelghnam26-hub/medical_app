@@ -9,7 +9,7 @@ export function DocumentsPanel({
   onAction: (message: string) => void
 }) {
   return (
-    <section className="flex w-full flex-col gap-2 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-50 pb-2">
         <div className="flex items-center gap-1">
           <span className="h-4 w-4 rounded-control bg-brand-950" aria-hidden="true" />

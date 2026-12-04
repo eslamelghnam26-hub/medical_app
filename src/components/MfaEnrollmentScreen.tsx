@@ -65,12 +65,12 @@ export function MfaEnrollmentScreen() {
 
   return (
     <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
-      <div className="w-full max-w-lg rounded-control bg-white p-6 shadow-card">
+      <div className="w-full max-w-lg rounded-card border border-line bg-white p-6 shadow-card">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-brand-800" aria-hidden="true" />
           <h1 className="text-lg font-bold">تفعيل المصادقة الثنائية</h1>
         </div>
-        <p className="mt-2 text-xs leading-6 text-zinc-600">
+        <p className="mt-2 text-xs leading-6 text-slate-600">
           حساب مالك العيادة يتطلب المصادقة الثنائية قبل فتح لوحة الإدارة. هذا الإجراء يحمي بيانات
           العيادة حتى لو تسربت كلمة المرور.
         </p>
@@ -89,7 +89,7 @@ export function MfaEnrollmentScreen() {
 
         {stage === 'code' ? (
           <form noValidate onSubmit={activate} className="mt-5 flex flex-col gap-4">
-            <div className="rounded-control bg-sky-50 p-3 text-xs leading-6 text-brand-800">
+            <div className="rounded-control bg-brand-50 p-3 text-xs leading-6 text-brand-800">
               أضف المفتاح التالي إلى تطبيق المصادقة (Google Authenticator أو ما يعادله)، ثم أدخل
               الرمز المكوّن من 6 أرقام.
             </div>

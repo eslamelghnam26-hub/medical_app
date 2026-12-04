@@ -37,7 +37,7 @@ function OwnerActivationForm() {
   return (
     <details className="mt-4 rounded-control border border-line p-3 text-right">
       <summary className="cursor-pointer text-xs font-semibold text-sky-900">تفعيل حساب مالك عيادة</summary>
-      <p className="mt-2 text-xs leading-5 text-zinc-600">
+      <p className="mt-2 text-xs leading-5 text-slate-600">
         أدخل رمز التفعيل لمرة واحدة الذي تسلّمته من مالك المنصة، ثم اختر كلمة مرور جديدة.
         لا يُنشأ أي حساب عبر التسجيل العام.
       </p>
@@ -62,7 +62,7 @@ function OwnerActivationForm() {
           dir="ltr"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="h-9 w-full rounded-control border border-line bg-white px-3 text-[12px] outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          className="h-9 w-full rounded-control border border-line bg-white px-3 text-xs outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
         />
         <button
           type="submit"

@@ -4,7 +4,7 @@ import type { PatientLab } from '../../data/patients'
 function resultClass(status: PatientLab['status']) {
   if (status === 'طبيعي') return 'bg-emerald-50 text-emerald-700'
   if (status === 'غير طبيعي') return 'bg-rose-50 text-red-700'
-  return 'bg-blue-50 text-zinc-700'
+  return 'bg-slate-50 text-slate-700'
 }
 
 export function LabResultsTable({

@@ -1,5 +1,11 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ReactNode,
+} from 'react'
 import { Inbox, Loader2, TriangleAlert, X } from 'lucide-react'
+import { withControlProps } from '../ui/controlProps'
 import { buttonClass, cardClass, iconButtonClass, sectionTitleClass, statusBadgeClass } from '../ui/tokens'
 
 export function LoadingState({ label = 'جارٍ تحميل البيانات...' }: { label?: string }) {
@@ -162,12 +168,18 @@ export function ConfirmAction({
 }
 
 export function Field({ label, children, error }: { label: string; children: ReactNode; error?: string }) {
+  const errorId = useId()
+  const control = withControlProps(children, {
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': error ? errorId : undefined,
+  })
+
   return (
-    <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700">
+    <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-700">
       {label}
-      {children}
+      {control}
       {error ? (
-        <span role="alert" className="text-xs font-medium text-rose-700">
+        <span id={errorId} role="alert" className="text-xs font-medium text-rose-700">
           {error}
         </span>
       ) : null}

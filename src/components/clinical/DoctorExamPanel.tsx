@@ -162,7 +162,7 @@ export function DoctorExamPanel({ onAction }: { onAction?: (message: string) => 
               type="button"
               disabled={submitting}
               onClick={submit}
-              className="rounded-control bg-sky-700 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               حفظ القياس
             </button>

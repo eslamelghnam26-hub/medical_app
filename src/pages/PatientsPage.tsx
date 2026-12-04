@@ -169,14 +169,14 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
       <div className="flex w-full flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">المرضى</h1>
-            <p className="mt-1 text-xs text-slate-500">بيانات حقيقية محصورة داخل العيادة الحالية.</p>
+            <h1 className="text-xl font-bold leading-8 text-ink">المرضى</h1>
+            <p className="mt-1 text-sm leading-6 text-slate-600">بيانات حقيقية محصورة داخل العيادة الحالية.</p>
           </div>
           {canCreate ? (
             <button
               type="button"
               onClick={() => setDialog('patient')}
-              className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
+              className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-control bg-brand-700 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-800"
             >
               تسجيل مريض جديد
             </button>
@@ -190,9 +190,9 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
         {resource.state.status === 'ready' && rows.length === 0 ? <EmptyStateCompat message="لا يوجد مرضى مطابقون للبحث." /> : null}
 
         {resource.state.status === 'ready' && rows.length > 0 ? (
-          <div className="overflow-x-auto rounded-panel border border-line bg-white shadow-card">
+          <div className="overflow-x-auto rounded-card border border-line bg-white shadow-card">
             <table className="w-full min-w-[640px] text-right text-sm">
-              <thead className="border-b border-line bg-slate-50 text-xs text-slate-600">
+              <thead className="border-b border-line bg-slate-50 text-xs font-semibold text-slate-600">
                 <tr>
                   <th scope="col" className="px-4 py-3">المريض</th>
                   <th scope="col" className="px-4 py-3">الملف</th>
@@ -221,7 +221,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                         <button
                           type="button"
                           onClick={() => go('record', { patient: patient.id, patientName: patient.fullName })}
-                          className="rounded-control border border-line-strong px-2 py-1 text-xs font-semibold text-slate-700 transition-colors"
+                          className="inline-flex h-8 items-center whitespace-nowrap rounded-control border border-line-strong bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
                         >
                           الملف الطبي
                         </button>
@@ -232,7 +232,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                               setBookingDraft((current) => ({ ...current, patientId: patient.id }))
                               setDialog('booking')
                             }}
-                            className="rounded-control bg-brand-700 px-2 py-1 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
+                            className="inline-flex h-8 items-center whitespace-nowrap rounded-control bg-brand-700 px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-800"
                           >
                             حجز موعد
                           </button>
@@ -254,7 +254,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                 type="button"
                 disabled={page === 1}
                 onClick={() => setPage((value) => Math.max(1, value - 1))}
-                className="rounded-control border border-line-strong px-3 py-1 disabled:opacity-40 transition-colors"
+                className="inline-flex h-9 items-center whitespace-nowrap rounded-control border border-line-strong bg-white px-3 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 السابق
               </button>
@@ -262,7 +262,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
                 type="button"
                 disabled={page * 10 >= (resource.state.data?.total ?? 0)}
                 onClick={() => setPage((value) => value + 1)}
-                className="rounded-control border border-line-strong px-3 py-1 disabled:opacity-40 transition-colors"
+                className="inline-flex h-9 items-center whitespace-nowrap rounded-control border border-line-strong bg-white px-3 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 التالي
               </button>
@@ -302,8 +302,8 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
           <FormErrors errors={formErrors} />
           {submitError ? <p role="alert" className="text-xs text-rose-700">{submitError}</p> : null}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
-            <button type="button" onClick={submitPatient} className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors">حفظ</button>
+            <button type="button" onClick={() => setDialog(null)} className="inline-flex h-9 items-center whitespace-nowrap rounded-control border border-line-strong bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50">إلغاء</button>
+            <button type="button" onClick={submitPatient} className="inline-flex h-9 items-center whitespace-nowrap rounded-control bg-brand-700 px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-800">حفظ</button>
           </div>
         </FormDialog>
       ) : null}
@@ -342,8 +342,8 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
           <FormErrors errors={formErrors} />
           {submitError ? <p role="alert" className="text-xs text-rose-700">{submitError}</p> : null}
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setDialog(null)} className="rounded-control border border-line-strong px-3 py-2 text-xs transition-colors">إلغاء</button>
-            <button type="button" onClick={submitBooking} className="rounded-control bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors">حجز</button>
+            <button type="button" onClick={() => setDialog(null)} className="inline-flex h-9 items-center whitespace-nowrap rounded-control border border-line-strong bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50">إلغاء</button>
+            <button type="button" onClick={submitBooking} className="inline-flex h-9 items-center whitespace-nowrap rounded-control bg-brand-700 px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-800">حجز</button>
           </div>
         </FormDialog>
       ) : null}

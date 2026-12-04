@@ -16,7 +16,7 @@ function KpiCard({
   note: string
 }) {
   return (
-    <article className="flex min-w-0 flex-col items-start gap-0.5 rounded-control bg-white p-3 shadow-card">
+    <article className="flex min-w-0 flex-col items-start gap-0.5 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex w-full items-center justify-between gap-2">
         <span className={`flex h-7 w-7 items-center justify-center rounded-control ${iconClass}`}>{icon}</span>
         <h2 className="text-right text-xs font-semibold leading-4 text-slate-700">{title}</h2>
@@ -47,7 +47,7 @@ export function ClinicKpis({ branches, activeBranches, departments, staff, docto
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <KpiCard
         icon={<Building2 className="h-3.5 w-3.5 text-slate-900" aria-hidden="true" />}
-        iconClass="bg-blue-50"
+        iconClass="bg-slate-50"
         title="الفروع المسجلة"
         value={shown(branches)}
         unit="فرع"
@@ -55,7 +55,7 @@ export function ClinicKpis({ branches, activeBranches, departments, staff, docto
       />
       <KpiCard
         icon={<Layers className="h-3.5 w-3.5 text-slate-900" aria-hidden="true" />}
-        iconClass="bg-blue-50"
+        iconClass="bg-slate-50"
         title="الأقسام"
         value={shown(departments)}
         unit="قسم"
@@ -63,7 +63,7 @@ export function ClinicKpis({ branches, activeBranches, departments, staff, docto
       />
       <KpiCard
         icon={<Users className="h-3.5 w-3.5 text-slate-900" aria-hidden="true" />}
-        iconClass="bg-blue-50"
+        iconClass="bg-slate-50"
         title="الكوادر المسجلة"
         value={shown(staff)}
         unit="موظف"

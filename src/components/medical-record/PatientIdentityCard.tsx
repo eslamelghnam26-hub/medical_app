@@ -32,7 +32,7 @@ function Detail({
 
 export function PatientIdentityCard({ patient }: { patient: Patient }) {
   return (
-    <section className="flex w-full flex-col gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-col gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-50 pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className={`flex h-12 w-12 items-center justify-center rounded-card text-lg font-semibold leading-6 ${patient.avatarClass}`}>

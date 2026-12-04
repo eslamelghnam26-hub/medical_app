@@ -231,7 +231,15 @@ export function PatientRecordPage({
           navigate={go}
         />
         <MedicalRecordTabs active={activeTab} onChange={(tab) => patch({ activeTab: tab })} />
-        {renderTab()}
+        <div
+          id={`record-panel-${activeTab}`}
+          role="tabpanel"
+          aria-labelledby={`record-tab-${activeTab}`}
+          tabIndex={0}
+          className="flex w-full flex-col gap-4"
+        >
+          {renderTab()}
+        </div>
       </div>
 
       <RecordActionBar onAction={announce} />

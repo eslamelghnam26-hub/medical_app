@@ -53,7 +53,7 @@ function settledValue<T>(result: PromiseSettledResult<T>): T | null {
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-control bg-white p-4 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="mb-3 flex flex-col gap-1">
         <h2 className="text-right text-sm font-semibold leading-5 text-slate-900">{title}</h2>
         {description ? <p className="text-right text-xs leading-5 text-slate-700">{description}</p> : null}
@@ -81,7 +81,7 @@ function Field({
   textarea?: boolean
 }) {
   const shared =
-    'w-full rounded-sm border border-blue-100 bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-sky-950'
+    'w-full rounded-sm border border-line bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-sky-950'
   return (
     <label className="flex min-w-0 flex-col gap-1">
       <span className="text-right text-xs font-semibold leading-4 text-slate-700">{label}</span>
@@ -1202,7 +1202,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
       </div>
 
       {confirmation ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
           <div role="dialog" aria-modal="true" aria-label={confirmation.title} className="w-full max-w-md rounded-control bg-white p-4 shadow-overlay">
             <h2 className="text-right text-sm font-semibold text-slate-900">{confirmation.title}</h2>
             <p className="mt-2 text-right text-xs leading-5 text-slate-700">{confirmation.description}</p>

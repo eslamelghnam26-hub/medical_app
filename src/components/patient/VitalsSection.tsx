@@ -28,7 +28,7 @@ function VitalBox({
 
 export function VitalsSection() {
   return (
-    <section className="rounded-control bg-white p-3 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex items-center justify-between gap-2 pb-1">
         <span className="text-right text-xs font-semibold leading-4 text-slate-600">
           تم القياس 09:15 ص

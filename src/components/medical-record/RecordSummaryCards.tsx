@@ -26,10 +26,10 @@ function SummaryCard({
       ? 'border-rose-200 bg-rose-50'
       : tone === 'success'
         ? 'border-emerald-200 bg-emerald-50'
-        : 'border-blue-100 bg-white'
+        : 'border-line bg-white'
 
   const iconClass =
-    tone === 'danger' ? 'text-red-700' : tone === 'success' ? 'text-emerald-700' : 'text-sky-950'
+    tone === 'danger' ? 'text-red-700' : tone === 'success' ? 'text-emerald-700' : 'text-brand-800'
 
   return (
     <article className={`flex min-w-0 flex-col gap-1 rounded-control border p-3 shadow-card ${toneClass}`}>
@@ -38,7 +38,7 @@ function SummaryCard({
         <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden="true" />
       </div>
       <p className={`text-right text-lg font-bold leading-6 ${iconClass}`}>{value}</p>
-      {hint ? <p className="truncate text-right text-xs font-medium leading-4 text-zinc-600">{hint}</p> : null}
+      {hint ? <p className="truncate text-right text-xs font-medium leading-4 text-slate-600">{hint}</p> : null}
     </article>
   )
 }

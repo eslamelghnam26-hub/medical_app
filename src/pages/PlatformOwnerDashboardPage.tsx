@@ -140,12 +140,12 @@ function statusLabel(value: string | null | undefined): string {
 
 function statusClass(value: string | null | undefined): string {
   if (value === 'active' || value === 'paid') return 'bg-teal-200 text-emerald-700'
-  if (value === 'trial' || value === 'open' || value === 'draft') return 'bg-blue-100 text-sky-950'
+  if (value === 'trial' || value === 'open' || value === 'draft') return 'bg-slate-100 text-brand-800'
   if (value === 'refunded' || value === 'partially_refunded') return 'bg-amber-100 text-amber-800'
   if (value === 'suspended' || value === 'expired' || value === 'cancelled' || value === 'closed' || value === 'failed') {
     return 'bg-rose-200 text-red-800'
   }
-  return 'bg-blue-50 text-zinc-600'
+  return 'bg-slate-50 text-slate-600'
 }
 
 function formatDate(value: string | null | undefined): string {
@@ -179,7 +179,7 @@ function Header({ title, subtitle, action }: { title: string; subtitle: string; 
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div className="text-right">
         <h1 className="text-xl font-semibold leading-7 text-slate-900">{title}</h1>
-        <p className="mt-1 text-xs leading-5 text-zinc-600">{subtitle}</p>
+        <p className="mt-1 text-xs leading-5 text-slate-600">{subtitle}</p>
       </div>
       {action}
     </div>
@@ -200,7 +200,7 @@ function Panel({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="text-right">
           <h2 className="text-sm font-semibold leading-5 text-slate-900">{title}</h2>
-          {subtitle ? <p className="mt-0.5 text-xs leading-4 text-zinc-600">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-0.5 text-xs leading-4 text-slate-600">{subtitle}</p> : null}
         </div>
       </div>
       {children}
@@ -220,7 +220,7 @@ function StatCard({
   tone: 'sky' | 'teal' | 'amber' | 'rose'
 }) {
   const toneClass = {
-    sky: 'bg-blue-50 text-sky-950',
+    sky: 'bg-slate-50 text-brand-800',
     teal: 'bg-teal-100 text-emerald-800',
     amber: 'bg-amber-100 text-amber-800',
     rose: 'bg-rose-100 text-red-800',
@@ -228,7 +228,7 @@ function StatCard({
   return (
     <div className="flex items-center justify-between gap-3 rounded-control bg-white p-4 shadow-[0px_1px_3px_0px_rgba(15,43,72,0.04)]">
       <div className="text-right">
-        <p className="text-xs font-medium leading-4 text-zinc-600">{label}</p>
+        <p className="text-xs font-medium leading-4 text-slate-600">{label}</p>
         <p className="mt-1 text-2xl font-semibold leading-8 text-slate-900">{value.toLocaleString('en-US')}</p>
       </div>
       <div className={`flex h-9 w-9 items-center justify-center rounded-control ${toneClass}`}>
@@ -249,7 +249,7 @@ function ResourceView<T>({
 }) {
   if (state.status === 'loading') {
     return (
-      <div className="flex min-h-24 items-center justify-center gap-2 text-xs text-zinc-600" role="status">
+      <div className="flex min-h-24 items-center justify-center gap-2 text-xs text-slate-600" role="status">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         جارٍ تحميل البيانات من الخادم...
       </div>
@@ -265,8 +265,8 @@ function ResourceView<T>({
   }
   if (state.data === null || (Array.isArray(state.data) && state.data.length === 0)) {
     return (
-      <div className="flex min-h-24 flex-col items-center justify-center gap-2 text-center text-xs text-zinc-600">
-        <SearchX className="h-5 w-5 text-zinc-400" aria-hidden="true" />
+      <div className="flex min-h-24 flex-col items-center justify-center gap-2 text-center text-xs text-slate-600">
+        <SearchX className="h-5 w-5 text-slate-400" aria-hidden="true" />
         {empty}
       </div>
     )
@@ -287,7 +287,7 @@ function Pagination({
 }) {
   const pages = Math.max(1, Math.ceil(total / pageSize))
   return (
-    <div className="mt-3 flex items-center justify-between gap-2 text-xs text-zinc-600">
+    <div className="mt-3 flex items-center justify-between gap-2 text-xs text-slate-600">
       <span>
         صفحة {page} من {pages} — {total.toLocaleString('en-US')} نتيجة
       </span>
@@ -316,7 +316,7 @@ function BillingInvoiceTable({ items }: { items: BillingInvoice[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[760px] text-right text-xs">
-        <thead className="bg-slate-50 text-xs font-semibold text-zinc-600">
+        <thead className="bg-slate-50 text-xs font-semibold text-slate-600">
           <tr>
             <th scope="col" className="px-3 py-2">رقم الفاتورة</th>
             <th scope="col" className="px-3 py-2">العيادة</th>
@@ -328,7 +328,7 @@ function BillingInvoiceTable({ items }: { items: BillingInvoice[] }) {
         </thead>
         <tbody className="divide-y divide-line">
           {items.map((invoice) => (
-            <tr key={invoice.id} className="text-zinc-800">
+            <tr key={invoice.id} className="text-slate-800">
               <td className="px-3 py-2 font-mono text-xs" dir="ltr">{invoice.invoiceNo}</td>
               <td className="px-3 py-2">{invoice.tenantName ?? '—'}</td>
               <td className="px-3 py-2" dir="ltr">{formatMoney(invoice.amountMinor, invoice.currencyCode)}</td>
@@ -348,7 +348,7 @@ function BillingRevenueTable({ rows }: { rows: BillingRevenueRow[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-right text-xs">
-        <thead className="bg-slate-50 text-xs font-semibold text-zinc-600">
+        <thead className="bg-slate-50 text-xs font-semibold text-slate-600">
           <tr>
             <th scope="col" className="px-3 py-2">العملة</th>
             <th scope="col" className="px-3 py-2">الإجمالي</th>
@@ -359,7 +359,7 @@ function BillingRevenueTable({ rows }: { rows: BillingRevenueRow[] }) {
         </thead>
         <tbody className="divide-y divide-line">
           {rows.map((row) => (
-            <tr key={row.currencyCode} className="text-zinc-800">
+            <tr key={row.currencyCode} className="text-slate-800">
               <td className="px-3 py-2" dir="ltr">{row.currencyCode}</td>
               <td className="px-3 py-2" dir="ltr">{formatMoney(row.grossMinor, row.currencyCode)}</td>
               <td className="px-3 py-2" dir="ltr">{formatMoney(row.refundedMinor, row.currencyCode)}</td>
@@ -375,8 +375,8 @@ function BillingRevenueTable({ rows }: { rows: BillingRevenueRow[] }) {
 
 function EmptyTable({ message }: { message: string }) {
   return (
-    <div className="flex min-h-24 flex-col items-center justify-center gap-2 text-center text-xs text-zinc-600">
-      <SearchX className="h-5 w-5 text-zinc-400" aria-hidden="true" />
+    <div className="flex min-h-24 flex-col items-center justify-center gap-2 text-center text-xs text-slate-600">
+      <SearchX className="h-5 w-5 text-slate-400" aria-hidden="true" />
       {message}
     </div>
   )
@@ -1079,7 +1079,7 @@ export function PlatformOwnerDashboardPage({
                           <span className="text-xs font-semibold text-slate-900">{entry.action}</span>
                           <span className="text-xs text-slate-600">{formatDate(entry.createdAt)}</span>
                         </div>
-                        <p className="mt-1 text-xs text-zinc-600">{entry.actorName} — {entry.targetType}</p>
+                        <p className="mt-1 text-xs text-slate-600">{entry.actorName} — {entry.targetType}</p>
                       </div>
                     ))}
                   </div>
@@ -1117,7 +1117,7 @@ export function PlatformOwnerDashboardPage({
               {(data) => data.items.length === 0 ? <EmptyTable message="لا توجد عيادات مطابقة للبحث." /> : (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px] text-right text-xs">
-                    <thead className="border-b border-line text-xs text-zinc-600">
+                    <thead className="border-b border-line text-xs text-slate-600">
                       <tr><th scope="col" className="p-2">العيادة</th><th scope="col" className="p-2">الحالة</th><th scope="col" className="p-2">الاشتراك</th><th scope="col" className="p-2">الانتهاء</th><th scope="col" className="p-2">الإجراءات</th></tr>
                     </thead>
                     <tbody>
@@ -1129,7 +1129,7 @@ export function PlatformOwnerDashboardPage({
                           </td>
                           <td className="p-2"><StatusBadge value={tenant.status} /></td>
                           <td className="p-2"><StatusBadge value={tenant.subscriptionStatus} /></td>
-                          <td className="p-2 text-zinc-600">{formatDate(tenant.subscriptionExpiresAt)}</td>
+                          <td className="p-2 text-slate-600">{formatDate(tenant.subscriptionExpiresAt)}</td>
                           <td className="p-2">
                             <div className="flex flex-wrap gap-1">
                               <button type="button" className={secondaryButtonClass} onClick={() => setSelectedTenantId(tenant.id)}>تفاصيل</button>
@@ -1178,7 +1178,7 @@ export function PlatformOwnerDashboardPage({
                     </div>
                     <div className="sm:col-span-2 xl:col-span-4">
                       <p className="text-xs text-slate-600">مالكو العيادة</p>
-                      {detail.owners.length === 0 ? <p className="text-xs text-zinc-600">لا يوجد مالك بعد.</p> : (
+                      {detail.owners.length === 0 ? <p className="text-xs text-slate-600">لا يوجد مالك بعد.</p> : (
                         <div className="mt-1 flex flex-wrap gap-2">
                           {detail.owners.map((owner) => (
                             <span key={owner.id} className="rounded-control bg-slate-50 px-2 py-1 text-xs">{owner.fullName} — {statusLabel(owner.membershipStatus)}</span>
@@ -1208,7 +1208,7 @@ export function PlatformOwnerDashboardPage({
                 {(data) => data.items.length === 0 ? <EmptyTable message="لا توجد باقات مطابقة للبحث." /> : (
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[720px] text-right text-xs">
-                      <thead className="border-b border-line text-xs text-zinc-600">
+                      <thead className="border-b border-line text-xs text-slate-600">
                         <tr><th scope="col" className="p-2">الباقة</th><th scope="col" className="p-2">الدورة</th><th scope="col" className="p-2">السعر</th><th scope="col" className="p-2">الميزات والحدود</th><th scope="col" className="p-2">الحالة</th><th scope="col" className="p-2">إجراء</th></tr>
                       </thead>
                       <tbody>
@@ -1217,7 +1217,7 @@ export function PlatformOwnerDashboardPage({
                             <td className="p-2 font-semibold">{plan.name}<p dir="ltr" className="text-xs text-slate-600">{plan.code}</p></td>
                             <td className="p-2">{plan.billingInterval === 'monthly' ? 'شهري' : 'سنوي'}</td>
                             <td className="p-2">{formatMoney(plan.priceMinor, plan.currencyCode)}</td>
-                            <td className="p-2 text-xs text-zinc-600">
+                            <td className="p-2 text-xs text-slate-600">
                               {plan.features.join('، ') || '—'}
                               {Object.keys(plan.limits).length ? ` — ${Object.entries(plan.limits).map(([key, value]) => `${key}: ${value}`).join('، ')}` : ''}
                             </td>
@@ -1236,7 +1236,7 @@ export function PlatformOwnerDashboardPage({
               </ResourceView>
                 <Pagination page={planPage} total={plans.state.data?.total ?? 0} pageSize={10} onChange={setPlanPage} />
               </>
-            ) : <p className="text-xs text-zinc-600">لا تملك صلاحية عرض الباقات.</p>}
+            ) : <p className="text-xs text-slate-600">لا تملك صلاحية عرض الباقات.</p>}
             {canManagePlans ? <button type="button" className={buttonClass + ' mt-3'} onClick={() => openDialog({ kind: 'planCreate' })}><Plus className="h-3.5 w-3.5" aria-hidden="true" /> باقة جديدة</button> : null}
           </Panel>
 
@@ -1258,13 +1258,13 @@ export function PlatformOwnerDashboardPage({
                   {(data) => data.items.length === 0 ? <EmptyTable message="لا توجد اشتراكات مطابقة للبحث." /> : (
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[760px] text-right text-xs">
-                        <thead className="border-b border-line text-xs text-zinc-600">
+                        <thead className="border-b border-line text-xs text-slate-600">
                           <tr><th scope="col" className="p-2">العيادة</th><th scope="col" className="p-2">الباقة</th><th scope="col" className="p-2">الحالة</th><th scope="col" className="p-2">البداية</th><th scope="col" className="p-2">الانتهاء</th><th scope="col" className="p-2">الإجراءات</th></tr>
                         </thead>
                         <tbody>
                           {data.items.map((subscription) => (
                             <tr key={subscription.id} className="border-b border-blue-50">
-                              <td className="p-2 text-right text-zinc-600">{subscription.tenantId.slice(0, 8)}</td>
+                              <td className="p-2 text-right text-slate-600">{subscription.tenantId.slice(0, 8)}</td>
                               <td className="p-2 font-semibold">{subscription.planName ?? '—'}</td>
                               <td className="p-2"><StatusBadge value={subscription.status} /></td>
                               <td className="p-2">{formatDate(subscription.startsAt)}</td>
@@ -1289,7 +1289,7 @@ export function PlatformOwnerDashboardPage({
                 </ResourceView>
                 <Pagination page={subscriptionPage} total={subscriptions.state.data?.total ?? 0} pageSize={10} onChange={setSubscriptionPage} />
               </>
-            ) : <p className="text-xs text-zinc-600">لا تملك صلاحية عرض الاشتراكات.</p>}
+            ) : <p className="text-xs text-slate-600">لا تملك صلاحية عرض الاشتراكات.</p>}
           </Panel>
 
           {historyTenantId ? (
@@ -1303,7 +1303,7 @@ export function PlatformOwnerDashboardPage({
                           <span className="font-semibold">{item.action}</span>
                           <span className="text-xs text-slate-600">{formatDate(item.createdAt)}</span>
                         </div>
-                        <p className="mt-1 text-xs text-zinc-600">{statusLabel(item.fromStatus)} ← {statusLabel(item.toStatus)} — {item.reason}</p>
+                        <p className="mt-1 text-xs text-slate-600">{statusLabel(item.fromStatus)} ← {statusLabel(item.toStatus)} — {item.reason}</p>
                       </div>
                     ))}
                   </div>
@@ -1336,14 +1336,14 @@ export function PlatformOwnerDashboardPage({
                 {(data) => data.items.length === 0 ? <EmptyTable message="لا توجد حسابات مطابقة للبحث." /> : (
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-right text-xs">
-                      <thead className="border-b border-line text-xs text-zinc-600">
+                      <thead className="border-b border-line text-xs text-slate-600">
                         <tr><th scope="col" className="p-2">الاسم</th><th scope="col" className="p-2">الهوية</th><th scope="col" className="p-2">النطاق</th><th scope="col" className="p-2">الحالة</th><th scope="col" className="p-2">MFA</th><th scope="col" className="p-2">الإجراء</th></tr>
                       </thead>
                       <tbody>
                         {data.items.map((user) => (
                           <tr key={user.id} className="border-b border-blue-50">
                             <td className="p-2 font-semibold">{user.fullName}</td>
-                            <td className="p-2 text-zinc-600" dir="ltr">{user.email ?? user.phone ?? '—'}</td>
+                            <td className="p-2 text-slate-600" dir="ltr">{user.email ?? user.phone ?? '—'}</td>
                             <td className="p-2">{user.scope === 'platform' ? `منصة (${user.roleName ?? '—'})` : user.scope === 'tenant_staff' ? `عيادة (${user.tenantCount})` : 'غير معيّن'}</td>
                             <td className="p-2"><StatusBadge value={user.status} /></td>
                             <td className="p-2">{user.mfaEnabled ? 'مفعّل' : 'غير مفعّل'}</td>
@@ -1365,7 +1365,7 @@ export function PlatformOwnerDashboardPage({
               </ResourceView>
                 <Pagination page={usersPage} total={users.state.data?.total ?? 0} pageSize={10} onChange={setUsersPage} />
               </>
-            ) : <p className="text-xs text-zinc-600">لا تملك صلاحية عرض الحسابات.</p>}
+            ) : <p className="text-xs text-slate-600">لا تملك صلاحية عرض الحسابات.</p>}
           </Panel>
         </div>
       ) : null}
@@ -1378,7 +1378,7 @@ export function PlatformOwnerDashboardPage({
           />
           {!canViewBilling ? (
             <Panel title="الوصول">
-              <p className="text-xs text-zinc-600">لا تملك صلاحية عرض بيانات الفوترة.</p>
+              <p className="text-xs text-slate-600">لا تملك صلاحية عرض بيانات الفوترة.</p>
             </Panel>
           ) : (
             <>
@@ -1564,17 +1564,17 @@ export function PlatformOwnerDashboardPage({
                 {(data) => data.items.length === 0 ? <EmptyTable message="لا توجد عمليات مطابقة للبحث." /> : (
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[720px] text-right text-xs">
-                      <thead className="border-b border-line text-xs text-zinc-600">
+                      <thead className="border-b border-line text-xs text-slate-600">
                         <tr><th scope="col" className="p-2">العملية</th><th scope="col" className="p-2">الهدف</th><th scope="col" className="p-2">المنفّذ</th><th scope="col" className="p-2">السبب</th><th scope="col" className="p-2">الوقت</th></tr>
                       </thead>
                       <tbody>
                         {data.items.map((entry: AuditEntry) => (
                           <tr key={entry.id} className="border-b border-blue-50">
                             <td className="p-2 font-semibold">{entry.action}</td>
-                            <td className="p-2 text-zinc-600">{entry.targetType}{entry.targetId ? ` — ${entry.targetId.slice(0, 8)}` : ''}</td>
+                            <td className="p-2 text-slate-600">{entry.targetType}{entry.targetId ? ` — ${entry.targetId.slice(0, 8)}` : ''}</td>
                             <td className="p-2">{entry.actorName}</td>
-                            <td className="p-2 text-xs text-zinc-600">{entry.reason ?? '—'}</td>
-                            <td className="p-2 text-xs text-zinc-600">{formatDate(entry.createdAt)}</td>
+                            <td className="p-2 text-xs text-slate-600">{entry.reason ?? '—'}</td>
+                            <td className="p-2 text-xs text-slate-600">{formatDate(entry.createdAt)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1584,7 +1584,7 @@ export function PlatformOwnerDashboardPage({
               </ResourceView>
                 <Pagination page={auditPage} total={audit.state.data?.total ?? 0} pageSize={10} onChange={setAuditPage} />
               </>
-            ) : <p className="text-xs text-zinc-600">لا تملك صلاحية عرض سجل العمليات.</p>}
+            ) : <p className="text-xs text-slate-600">لا تملك صلاحية عرض سجل العمليات.</p>}
           </Panel>
         </div>
       ) : null}

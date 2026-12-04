@@ -23,7 +23,7 @@ export function ReceptionActions({
   onQueryChange: (value: string) => void
 }) {
   return (
-    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center gap-1">
         <button
           type="button"
@@ -96,7 +96,7 @@ type StatCardProps = {
 
 function StatCard({ label, value, valueClass, caption, footer, icon, iconClass, dotClass }: StatCardProps) {
   return (
-    <article className="flex items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <article className="flex items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-control ${iconClass}`}>
         {icon}
       </div>
@@ -125,7 +125,7 @@ export function ReceptionStats() {
         caption="فحوصات منجزة"
         footer="تم الكشف والمغادرة بنجاح"
         dotClass="bg-emerald-700"
-        iconClass="bg-sky-100"
+        iconClass="bg-brand-50"
         icon={<CheckCircle2 className="h-5 w-5 text-slate-900" aria-hidden="true" />}
       />
       <StatCard
@@ -134,8 +134,8 @@ export function ReceptionStats() {
         valueClass="text-blue-950"
         caption="بانتظار الدخول"
         footer="متوسط الانتظار: ~15 دقيقة"
-        dotClass="bg-blue-950"
-        iconClass="bg-blue-50"
+        dotClass="bg-brand-950"
+        iconClass="bg-slate-50"
         icon={<Clock3 className="h-5 w-4 text-slate-900" aria-hidden="true" />}
       />
       <StatCard
@@ -160,7 +160,7 @@ export function ReceptionStats() {
             <span className="text-slate-700">6 غير مؤكد</span>
           </span>
         }
-        iconClass="bg-blue-100"
+        iconClass="bg-slate-100"
         icon={<CalendarDays className="h-5 w-5 text-slate-900" aria-hidden="true" />}
       />
     </section>
@@ -177,8 +177,8 @@ const clinics = [
   {
     clinic: 'عيادة 2: د. سارة الشهري',
     state: 'داخل كشف',
-    stateClass: 'bg-slate-900 text-white',
-    dotClass: 'bg-sky-950',
+    stateClass: 'bg-brand-800 text-white',
+    dotClass: 'bg-brand-950',
   },
   {
     clinic: 'عيادة 1: د. أحمد المنصور',
@@ -190,7 +190,7 @@ const clinics = [
 
 export function ClinicStatusStrip({ onAction }: { onAction: Announce }) {
   return (
-    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex items-center gap-1">
         <span className="text-base font-semibold leading-6 text-slate-900">
           حالة العيادات المباشرة:

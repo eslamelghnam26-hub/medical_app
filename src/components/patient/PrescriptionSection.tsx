@@ -22,7 +22,7 @@ function ActionIcons() {
 
 export function PrescriptionSection({ onAction }: { onAction: Announce }) {
   return (
-    <section className="rounded-control bg-white p-3 shadow-card">
+    <section className="rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"

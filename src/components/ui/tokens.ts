@@ -65,7 +65,7 @@ export const iconButtonClass =
   'inline-flex h-9 w-9 items-center justify-center rounded-control text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600'
 
 export const statusBadgeClass: Record<string, string> = {
-  scheduled: 'bg-sky-100 text-sky-800',
+  scheduled: 'bg-brand-50 text-brand-800',
   waiting: 'bg-amber-100 text-amber-900',
   in_examination: 'bg-emerald-100 text-emerald-800',
   completed: 'bg-slate-100 text-slate-700',
@@ -75,6 +75,6 @@ export const statusBadgeClass: Record<string, string> = {
   signed: 'bg-emerald-100 text-emerald-800',
   active: 'bg-emerald-100 text-emerald-800',
   void: 'bg-rose-100 text-rose-800',
-  ordered: 'bg-sky-100 text-sky-800',
+  ordered: 'bg-brand-50 text-brand-800',
   in_progress: 'bg-amber-100 text-amber-900',
 }

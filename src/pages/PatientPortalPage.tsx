@@ -239,7 +239,7 @@ export function PatientPortalPage({
         <div className="flex flex-1 items-center justify-center px-4 py-10">
           <section className="w-full max-w-md rounded-panel border border-line bg-white p-6 shadow-card">
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-card bg-slate-900 text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-card bg-brand-800 text-white">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="text-right">
@@ -383,7 +383,13 @@ export function PatientPortalPage({
         />
       ) : null}
 
-      <main className="flex-1">
+      <main
+        className="flex-1"
+        id={isTabSection(section) ? `portal-panel-${section}` : undefined}
+        role={isTabSection(section) ? 'tabpanel' : undefined}
+        aria-labelledby={isTabSection(section) ? `portal-tab-${section}` : undefined}
+        tabIndex={isTabSection(section) ? 0 : undefined}
+      >
         {loadStatus === 'loading' ? (
           <PanelFrame>
             <div role="status" className="flex items-center gap-2 rounded-control bg-white p-5 text-xs text-slate-700 shadow-card">
@@ -419,7 +425,7 @@ export function PatientPortalPage({
       </main>
 
       {accountOpen ? (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/60 p-4">
           <div ref={accountDialogRef} role="dialog" aria-modal="true" aria-label="حساب البوابة" className="w-full max-w-md rounded-panel bg-white p-5 shadow-overlay">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900">الحسابات المرتبطة بالجلسة</h2>

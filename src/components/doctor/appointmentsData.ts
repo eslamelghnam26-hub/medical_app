@@ -84,7 +84,7 @@ export const statusMeta: Record<
   completed: {
     label: 'تم الفحص والمغادرة',
     tabLabel: 'المكتملة',
-    badge: 'bg-blue-50 text-slate-700',
+    badge: 'bg-slate-50 text-slate-700',
     dot: 'bg-slate-300',
   },
 }

@@ -69,7 +69,7 @@ export function PortalHeader({
             type="button"
             onClick={onAccount}
             aria-label="حساب البوابة"
-            className="inline-flex items-center gap-1 rounded-control bg-sky-100 px-2 py-1 text-xs font-semibold leading-4 text-slate-900 transition-colors hover:bg-sky-200 sm:px-3"
+            className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900 transition-colors hover:bg-sky-200 sm:px-3"
           >
             <span className="hidden sm:inline">حساب البوابة</span>
             <KeyRound className="h-3.5 w-2.5" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function PortalHeader({
                 }}
                 className={`inline-flex shrink-0 items-center gap-1 rounded-control px-2 py-1 text-xs font-medium leading-4 transition-colors sm:px-3 ${
                   isActive
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-brand-800 text-white'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
@@ -113,7 +113,7 @@ export function PortalHeader({
             <p className="text-base font-semibold leading-6 text-slate-900">{clinicName}</p>
             <p className="text-xs font-semibold leading-4 text-emerald-700">بوابة المريض الرقمية</p>
           </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-control bg-slate-900 shadow-card">
+          <div className="flex h-10 w-10 items-center justify-center rounded-control bg-brand-800 shadow-card">
             <Building2 className="h-4 w-4 text-white" aria-hidden="true" />
           </div>
         </div>

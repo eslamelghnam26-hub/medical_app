@@ -24,7 +24,7 @@ export function MedicalRecordHeader({
   }
 
   return (
-    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center gap-1">
         <button
           type="button"

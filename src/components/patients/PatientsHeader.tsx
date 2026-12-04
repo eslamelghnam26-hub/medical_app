@@ -10,7 +10,7 @@ export function PatientsHeader({
   navigate: Navigate
 }) {
   return (
-    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -23,7 +23,7 @@ export function PatientsHeader({
         <button
           type="button"
           onClick={() => onAction('سيتم فتح نموذج حجز موعد جديد.')}
-          className="inline-flex items-center gap-1 rounded-control bg-sky-100 px-3 py-2 text-xs font-semibold leading-4 text-slate-900 shadow-card"
+          className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-3 py-2 text-xs font-semibold leading-4 text-slate-900 shadow-card"
         >
           حجز موعد جديد
           <CalendarPlus className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />

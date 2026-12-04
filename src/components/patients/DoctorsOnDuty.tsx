@@ -6,7 +6,7 @@ const doctors = [
     name: 'د. وليد الزهراني',
     clinic: 'عيادة الأطفال',
     appointments: '7 مواعيد',
-    avatarClass: 'bg-blue-950',
+    avatarClass: 'bg-brand-950',
   },
   {
     initials: 'د.س',
@@ -20,13 +20,13 @@ const doctors = [
     name: 'د. أحمد المنصور',
     clinic: 'عيادة الباطنة (مكتمل 85%)',
     appointments: '12 موعد',
-    avatarClass: 'bg-slate-900',
+    avatarClass: 'bg-brand-800',
   },
 ]
 
 export function DoctorsOnDuty({ onAction }: { onAction: Announce }) {
   return (
-    <section className="flex w-full flex-col gap-2 rounded-control bg-white p-3 shadow-card">
+    <section className="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-50 pb-2">
         <div className="text-right">
           <h2 className="text-base font-semibold leading-6 text-slate-900">

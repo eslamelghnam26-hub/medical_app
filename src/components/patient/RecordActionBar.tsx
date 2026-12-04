@@ -16,7 +16,7 @@ export function RecordActionBar({ onAction }: { onAction: Announce }) {
         <button
           type="button"
           onClick={() => onAction('سيتم إرسال SMS للمريض.')}
-          className="inline-flex items-center gap-1 rounded-control bg-sky-100 px-3 py-1 text-xs font-semibold leading-4 text-emerald-700"
+          className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-3 py-1 text-xs font-semibold leading-4 text-emerald-700"
         >
           إرسال SMS للمريض
           <MessageSquare className="h-4 w-3 text-emerald-700" aria-hidden="true" />
