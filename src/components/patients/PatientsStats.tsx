@@ -17,14 +17,14 @@ export function PatientsStats({ onAction }: { onAction: Announce }) {
             <span className="text-base font-semibold leading-6 text-slate-900">14</span>
             <span className="text-xs font-semibold leading-4 text-slate-700">المواعيد المكتملة: </span>
           </span>
-          <span className="h-2 w-2 rounded-card bg-blue-400" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
         </div>
         <div className="inline-flex items-center gap-1 rounded-control bg-slate-50 px-2 py-0.5">
           <span className="flex items-baseline gap-1">
             <span className="text-base font-semibold leading-6 text-slate-900">4</span>
             <span className="text-xs font-semibold leading-4 text-slate-700">العيادات النشطة: </span>
           </span>
-          <span className="h-2 w-2 rounded-card bg-emerald-700" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true" />
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export function PatientsStats({ onAction }: { onAction: Announce }) {
           onClick={() => onAction('تم فتح سجل المرضى المسجلين.')}
           className="inline-flex items-center gap-2 rounded-control bg-brand-800 px-3 py-2 text-white hover:bg-brand-900 transition-colors"
         >
-          <span className="rounded-card bg-emerald-700 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-white">
+          <span className="rounded-full bg-brand-500 px-1 py-0.5 font-mono text-xs font-semibold leading-4 text-white">
             1,420
           </span>
           <span className="text-xs font-medium leading-4 text-white">سجل المرضى</span>

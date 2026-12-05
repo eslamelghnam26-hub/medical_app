@@ -131,7 +131,7 @@ export function ReceptionStats() {
       <StatCard
         label="المرضى المنتظرون"
         value="5"
-        valueClass="text-blue-950"
+        valueClass="text-slate-900"
         caption="بانتظار الدخول"
         footer="متوسط الانتظار: ~15 دقيقة"
         dotClass="bg-brand-950"
@@ -145,7 +145,7 @@ export function ReceptionStats() {
         caption="مريضاً وصلوا"
         footer="في صالة الانتظار والعيادات"
         dotClass="bg-emerald-700"
-        iconClass="bg-teal-200"
+        iconClass="bg-emerald-100"
         icon={<Users className="h-5 w-4 text-emerald-700" aria-hidden="true" />}
       />
       <StatCard

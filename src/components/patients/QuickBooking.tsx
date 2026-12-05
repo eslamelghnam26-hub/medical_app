@@ -21,7 +21,7 @@ export function QuickBooking({
 
   return (
     <section className="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 shadow-card">
-      <div className="flex items-center justify-between gap-2 border-b border-blue-50 pb-2">
+      <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
         <div className="flex items-center gap-1">
           <span className="h-4 w-4 rounded-control bg-emerald-700" aria-hidden="true" />
           <h2 className="text-base font-semibold leading-6 text-slate-900">حجز موعد سريع</h2>

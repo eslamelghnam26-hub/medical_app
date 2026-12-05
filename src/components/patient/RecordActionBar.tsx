@@ -40,7 +40,7 @@ export function RecordActionBar({ onAction }: { onAction: Announce }) {
             قيد التوثيق المباشر بواسطة د. أحمد المنصور
           </span>
           <span className="text-right text-xs font-bold leading-4 text-slate-900">حالة الزيارة:</span>
-          <span className="h-2.5 w-2.5 rounded-card bg-emerald-700" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-500" aria-hidden="true" />
         </div>
       </div>
     </div>

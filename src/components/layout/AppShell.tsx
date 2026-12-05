@@ -147,14 +147,14 @@ export function AppShell({
                     <ChevronRight className="h-3.5 w-1.5 text-slate-700" aria-hidden="true" />
                     <span className="flex flex-col items-end pe-1">
                       {name ? <span className="text-xs font-semibold leading-4 text-slate-900">{name}</span> : null}
-                      {branch ? <span className="text-xs font-semibold leading-4 text-emerald-700">{branch}</span> : null}
+                      {branch ? <span className="text-xs font-semibold leading-4 text-slate-700">{branch}</span> : null}
                     </span>
                   </button>
                 ) : (
                   <div className="flex items-center justify-between rounded-control border border-line bg-white px-3 py-2 text-right">
                     <span className="flex flex-col items-end pe-1">
                       {name ? <span className="text-xs font-semibold leading-4 text-slate-900">{name}</span> : null}
-                      {branch ? <span className="text-xs font-semibold leading-4 text-emerald-700">{branch}</span> : null}
+                      {branch ? <span className="text-xs font-semibold leading-4 text-slate-700">{branch}</span> : null}
                     </span>
                   </div>
                 )
@@ -201,7 +201,7 @@ export function AppShell({
                   </div>
                   <div className="relative flex h-8 w-8 items-center justify-center rounded-control bg-brand-800 text-white">
                     <UserRound className="h-3 w-3" aria-hidden="true" />
-                    <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-card bg-brand-400 shadow-[0_0_0_2px_white]" />
+                    <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-full bg-brand-400 shadow-[0_0_0_2px_white]" />
                   </div>
                 </div>
               </div>

@@ -14,8 +14,8 @@ const policies = [
   },
   {
     title: 'فترة السماح بالانتظار',
-    icon: <AlertTriangle className="h-4 w-3.5 text-emerald-700" aria-hidden="true" />,
-    iconClass: 'bg-teal-200',
+    icon: <AlertTriangle className="h-4 w-3.5 text-amber-700" aria-hidden="true" />,
+    iconClass: 'bg-amber-100',
     content: (
       <p className="text-right text-xs font-normal leading-4 text-slate-700">
         في حال تأخر المريض أكثر من 15 دقيقة عن موعده، يرجى التنسيق مع العيادة قبل تسجيل الدخول.

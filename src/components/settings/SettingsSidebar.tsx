@@ -64,7 +64,7 @@ export function SettingsSidebar({
             <ChevronDown className="h-3.5 w-1.5 text-slate-700" aria-hidden="true" />
             <span className="flex flex-col items-end overflow-hidden pe-1 text-right">
               <span className="text-xs font-semibold leading-4 text-slate-900">{clinicName}</span>
-              <span className="text-xs font-semibold leading-4 text-emerald-700">{branchLabel}</span>
+              <span className="text-xs font-semibold leading-4 text-slate-700">{branchLabel}</span>
             </span>
           </button>
         </div>
@@ -116,7 +116,7 @@ export function SettingsSidebar({
               <div className="inline-flex h-8 w-8 items-center justify-center rounded-control bg-brand-800">
                 <UserRound className="h-3 w-3 text-white" aria-hidden="true" />
               </div>
-              <span className="absolute right-[22px] top-[22px] h-2.5 w-2.5 rounded-card bg-brand-400 shadow-[0_0_0_2px_white]" />
+              <span className="absolute right-[22px] top-[22px] h-2.5 w-2.5 rounded-full bg-brand-400 shadow-[0_0_0_2px_white]" />
             </div>
           </div>
         </div>

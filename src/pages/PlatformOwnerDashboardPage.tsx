@@ -139,7 +139,7 @@ function statusLabel(value: string | null | undefined): string {
 }
 
 function statusClass(value: string | null | undefined): string {
-  if (value === 'active' || value === 'paid') return 'bg-teal-200 text-emerald-700'
+  if (value === 'active' || value === 'paid') return 'bg-emerald-100 text-emerald-800'
   if (value === 'trial' || value === 'open' || value === 'draft') return 'bg-slate-100 text-brand-800'
   if (value === 'refunded' || value === 'partially_refunded') return 'bg-amber-100 text-amber-800'
   if (value === 'suspended' || value === 'expired' || value === 'cancelled' || value === 'closed' || value === 'failed') {
@@ -221,7 +221,7 @@ function StatCard({
 }) {
   const toneClass = {
     sky: 'bg-slate-50 text-brand-800',
-    teal: 'bg-teal-100 text-emerald-800',
+    teal: 'bg-brand-50 text-brand-800',
     amber: 'bg-amber-100 text-amber-800',
     rose: 'bg-rose-100 text-red-800',
   }[tone]
@@ -1122,7 +1122,7 @@ export function PlatformOwnerDashboardPage({
                     </thead>
                     <tbody>
                       {data.items.map((tenant) => (
-                        <tr key={tenant.id} className="border-b border-blue-50">
+                        <tr key={tenant.id} className="border-b border-line">
                           <td className="p-2">
                             <button type="button" className="font-semibold text-sky-900 hover:underline" onClick={() => setSelectedTenantId(tenant.id)}>{tenant.name}</button>
                             <p dir="ltr" className="mt-0.5 text-xs text-slate-600">{tenant.slug}</p>
@@ -1213,7 +1213,7 @@ export function PlatformOwnerDashboardPage({
                       </thead>
                       <tbody>
                         {data.items.map((plan) => (
-                          <tr key={plan.id} className="border-b border-blue-50">
+                          <tr key={plan.id} className="border-b border-line">
                             <td className="p-2 font-semibold">{plan.name}<p dir="ltr" className="text-xs text-slate-600">{plan.code}</p></td>
                             <td className="p-2">{plan.billingInterval === 'monthly' ? 'شهري' : 'سنوي'}</td>
                             <td className="p-2">{formatMoney(plan.priceMinor, plan.currencyCode)}</td>
@@ -1263,7 +1263,7 @@ export function PlatformOwnerDashboardPage({
                         </thead>
                         <tbody>
                           {data.items.map((subscription) => (
-                            <tr key={subscription.id} className="border-b border-blue-50">
+                            <tr key={subscription.id} className="border-b border-line">
                               <td className="p-2 text-right text-slate-600">{subscription.tenantId.slice(0, 8)}</td>
                               <td className="p-2 font-semibold">{subscription.planName ?? '—'}</td>
                               <td className="p-2"><StatusBadge value={subscription.status} /></td>
@@ -1341,7 +1341,7 @@ export function PlatformOwnerDashboardPage({
                       </thead>
                       <tbody>
                         {data.items.map((user) => (
-                          <tr key={user.id} className="border-b border-blue-50">
+                          <tr key={user.id} className="border-b border-line">
                             <td className="p-2 font-semibold">{user.fullName}</td>
                             <td className="p-2 text-slate-600" dir="ltr">{user.email ?? user.phone ?? '—'}</td>
                             <td className="p-2">{user.scope === 'platform' ? `منصة (${user.roleName ?? '—'})` : user.scope === 'tenant_staff' ? `عيادة (${user.tenantCount})` : 'غير معيّن'}</td>
@@ -1569,7 +1569,7 @@ export function PlatformOwnerDashboardPage({
                       </thead>
                       <tbody>
                         {data.items.map((entry: AuditEntry) => (
-                          <tr key={entry.id} className="border-b border-blue-50">
+                          <tr key={entry.id} className="border-b border-line">
                             <td className="p-2 font-semibold">{entry.action}</td>
                             <td className="p-2 text-slate-600">{entry.targetType}{entry.targetId ? ` — ${entry.targetId.slice(0, 8)}` : ''}</td>
                             <td className="p-2">{entry.actorName}</td>

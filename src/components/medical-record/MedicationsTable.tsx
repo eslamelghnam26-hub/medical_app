@@ -30,7 +30,7 @@ export function MedicationsTable({
           </thead>
           <tbody>
             {medications.map((medication) => (
-              <tr key={`${medication.name}-${medication.prescribedAt}`} className="border-t border-blue-50 hover:bg-slate-50/40">
+              <tr key={`${medication.name}-${medication.prescribedAt}`} className="border-t border-line hover:bg-slate-50/40">
                 <td className="px-3 py-3 text-xs font-semibold leading-4 text-slate-900">{medication.name}</td>
                 <td className="px-3 py-3 text-xs font-medium leading-4 text-slate-700">{medication.dosage}</td>
                 <td className="px-3 py-3 text-xs font-medium leading-4 text-slate-700">{medication.frequency}</td>

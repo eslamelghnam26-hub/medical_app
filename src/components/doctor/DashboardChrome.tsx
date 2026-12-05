@@ -168,14 +168,14 @@ export function DoctorSidebar({
                 <ChevronRight className="h-3.5 w-1.5 text-slate-700" aria-hidden="true" />
                 <span className="flex flex-col items-end pe-1">
                   {clinicName ? <span className="text-xs font-semibold leading-4 text-slate-900">{clinicName}</span> : null}
-                  {branchLabel ? <span className="text-xs font-semibold leading-4 text-emerald-700">{branchLabel}</span> : null}
+                  {branchLabel ? <span className="text-xs font-semibold leading-4 text-slate-700">{branchLabel}</span> : null}
                 </span>
               </button>
             ) : (
               <div className="flex items-center justify-between rounded-control border border-line bg-white px-3 py-2 text-right">
                 <span className="flex flex-col items-end pe-1">
                   {clinicName ? <span className="text-xs font-semibold leading-4 text-slate-900">{clinicName}</span> : null}
-                  {branchLabel ? <span className="text-xs font-semibold leading-4 text-emerald-700">{branchLabel}</span> : null}
+                  {branchLabel ? <span className="text-xs font-semibold leading-4 text-slate-700">{branchLabel}</span> : null}
                 </span>
               </div>
             )

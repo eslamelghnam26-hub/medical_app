@@ -45,7 +45,7 @@ const appointments: Appointment[] = [
     kind: 'كشف جديد',
     status: 'في الانتظار (لم يحضر)',
     statusClass: 'bg-brand-50 text-slate-700',
-    dotClass: 'bg-zinc-500',
+    dotClass: 'bg-slate-400',
     statusKey: 'waiting',
     action: 'تسجيل الحضور',
     actionClass: 'bg-emerald-700 text-white',
@@ -55,7 +55,7 @@ const appointments: Appointment[] = [
   {
     time: '10:15 ص',
     timeNote: 'وصل 10:08',
-    timeNoteClass: 'bg-teal-200/40 text-emerald-700',
+    timeNoteClass: 'bg-emerald-50 text-emerald-800',
     patient: 'سارة إبراهيم القحطاني',
     mrn: '#MRN-8432',
     contact: '0552390114 • هوية: 103948****',
@@ -63,7 +63,7 @@ const appointments: Appointment[] = [
     clinic: 'عيادة الجلدية والتجميل (غرفة 105)',
     kind: 'مراجعة دورية',
     status: 'حضر بالصالة (انتظار 8د)',
-    statusClass: 'bg-teal-200 text-emerald-700',
+    statusClass: 'bg-emerald-100 text-emerald-800',
     dotClass: 'bg-emerald-700',
     statusKey: 'arrived',
     action: 'توجيه للعيادة',
@@ -83,7 +83,7 @@ const appointments: Appointment[] = [
     kind: 'جلسة علاجية',
     status: 'داخل الكشف الآن',
     statusClass: 'bg-brand-800 text-white',
-    dotClass: 'bg-teal-200',
+    dotClass: 'bg-brand-400',
     statusKey: 'inside',
     action: 'الجلسة جارية',
     actionClass: 'bg-brand-50 text-slate-700',
@@ -113,7 +113,7 @@ const appointments: Appointment[] = [
   {
     time: '10:30 ص',
     timeNote: 'وصل 10:12',
-    timeNoteClass: 'bg-teal-200/40 text-emerald-700',
+    timeNoteClass: 'bg-emerald-50 text-emerald-800',
     patient: 'فاطمة علي السبيعي',
     mrn: '#MRN-9411',
     contact: '0541109923 • هوية: 109283****',
@@ -121,7 +121,7 @@ const appointments: Appointment[] = [
     clinic: 'عيادة الباطنة والقلب (غرفة 102)',
     kind: 'استشارة متابعة',
     status: 'حضر بالصالة (التالي بالدور)',
-    statusClass: 'bg-teal-200 text-emerald-700',
+    statusClass: 'bg-emerald-100 text-emerald-800',
     dotClass: 'bg-emerald-700',
     statusKey: 'arrived',
     action: 'توجيه للعيادة',
@@ -371,7 +371,7 @@ export function ReceptionAppointments({
                         </span>
                       ) : null}
                       {appointment.statusKey === 'waiting' ? (
-                        <span className="h-1.5 w-1.5 rounded-card bg-emerald-700" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
                       ) : null}
                       <span
                         className={`font-mono text-xs font-bold leading-4 ${

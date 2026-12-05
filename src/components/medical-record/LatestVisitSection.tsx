@@ -27,7 +27,7 @@ export function LatestVisitSection({
 
   return (
     <section className="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 shadow-card">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-50 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
         <div className="flex items-center gap-1">
           <span className="rounded-control bg-brand-200 px-1 py-0.5 text-xs font-semibold leading-4 text-emerald-700">
             {visit.status}

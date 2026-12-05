@@ -81,7 +81,7 @@ function Field({
   textarea?: boolean
 }) {
   const shared =
-    'w-full rounded-sm border border-line bg-white px-2 py-1 text-right text-xs leading-5 text-slate-900 outline-none focus:border-sky-950'
+    'w-full rounded-control border border-line bg-white px-2.5 py-2 text-right text-xs leading-5 text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
   return (
     <label className="flex min-w-0 flex-col gap-1">
       <span className="text-right text-xs font-semibold leading-4 text-slate-700">{label}</span>

@@ -69,7 +69,7 @@ export function PatientHeader({ onAction }: { onAction: Announce }) {
 
           <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-card bg-slate-100">
             <UserRound className="h-5 w-5 text-brand-800" aria-hidden="true" />
-            <span className="absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-card bg-emerald-700 shadow-[0_0_0_2px_white]" />
+            <span className="absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-full bg-brand-500 shadow-[0_0_0_2px_white]" />
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@ export function PatientHeader({ onAction }: { onAction: Announce }) {
         </div>
 
         <span className="inline-flex items-center gap-0.5 rounded-control bg-brand-50 px-2 py-0.5">
-          <span className="h-1.5 w-1.5 rounded-card bg-zinc-500" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true" />
           <span className="text-xs font-semibold leading-4 text-slate-900">
             اضطراب دهون الدم (Triglycerides)
           </span>

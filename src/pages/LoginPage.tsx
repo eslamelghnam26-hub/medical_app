@@ -148,7 +148,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                       onClick={() =>
                         setRegistrationNotice('تسجيل المنشآت الطبية متاح فقط عبر مالك المنصة وليس للتسجيل العام.')
                       }
-                      className="text-center text-xs font-bold leading-4 text-emerald-700 hover:underline"
+                      className="text-center text-xs font-bold leading-4 text-brand-700 hover:text-brand-800 hover:underline"
                     >
                       تسجيل منشأة طبية جديدة
                     </button>

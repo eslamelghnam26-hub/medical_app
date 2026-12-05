@@ -20,7 +20,7 @@ export function DiagnosesTable({ diagnoses }: { diagnoses: PatientDiagnosis[] })
           </thead>
           <tbody>
             {diagnoses.map((diagnosis) => (
-              <tr key={`${diagnosis.code}-${diagnosis.diagnosedAt}`} className="border-t border-blue-50 hover:bg-slate-50/40">
+              <tr key={`${diagnosis.code}-${diagnosis.diagnosedAt}`} className="border-t border-line hover:bg-slate-50/40">
                 <td className="px-3 py-3 font-mono text-xs font-bold leading-4 text-brand-800">{diagnosis.code}</td>
                 <td className="px-3 py-3 text-xs font-semibold leading-4 text-slate-900">{diagnosis.name}</td>
                 <td className="px-3 py-3 text-xs font-medium leading-4 text-slate-700">{diagnosis.diagnosedAt}</td>

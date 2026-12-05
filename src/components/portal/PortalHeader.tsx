@@ -69,7 +69,7 @@ export function PortalHeader({
             type="button"
             onClick={onAccount}
             aria-label="حساب البوابة"
-            className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900 transition-colors hover:bg-sky-200 sm:px-3"
+            className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-2 py-1 text-xs font-semibold leading-4 text-slate-900 transition-colors hover:bg-brand-100 sm:px-3"
           >
             <span className="hidden sm:inline">حساب البوابة</span>
             <KeyRound className="h-3.5 w-2.5" aria-hidden="true" />

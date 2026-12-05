@@ -27,7 +27,7 @@ const doctors = [
 export function DoctorsOnDuty({ onAction }: { onAction: Announce }) {
   return (
     <section className="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 shadow-card">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-50 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
         <div className="text-right">
           <h2 className="text-base font-semibold leading-6 text-slate-900">
             الأطباء المناوبون وجداول العيادات اليوم

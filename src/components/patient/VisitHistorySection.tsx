@@ -14,7 +14,7 @@ type Visit = {
 const visits: Visit[] = [
   {
     badge: 'مستقر',
-    badgeClass: 'bg-teal-200 text-emerald-700',
+    badgeClass: 'bg-emerald-100 text-emerald-800',
     date: '15 سبتمبر 2024',
     summary: 'فحص دوري وضبط جرعة خافض الضغط',
     id: '#VIS-4821',

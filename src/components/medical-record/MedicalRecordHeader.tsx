@@ -72,7 +72,7 @@ export function MedicalRecordHeader({
             {patient.mrn}
           </span>
           <span className="inline-flex items-center gap-1 rounded-control bg-brand-200 px-1 py-0.5 text-xs font-semibold leading-4 text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-card bg-emerald-700" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
             {patient.status}
           </span>
         </div>

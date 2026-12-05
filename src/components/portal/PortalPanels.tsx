@@ -33,13 +33,13 @@ const emptyStateClass =
   'flex flex-col items-center justify-center gap-2 rounded-card border border-dashed border-line bg-white px-4 py-12 text-center'
 
 function statusBadgeClass(status: PortalPrescription['status']): string {
-  if (status === 'active') return 'bg-teal-200 text-emerald-700'
+  if (status === 'active') return 'bg-emerald-100 text-emerald-800'
   if (status === 'completed') return 'bg-slate-100 text-slate-700'
   return 'bg-rose-200 text-red-800'
 }
 
 function labBadgeClass(status: PortalLabResult['statusKey']): string {
-  if (status === 'normal') return 'bg-teal-200 text-emerald-700'
+  if (status === 'normal') return 'bg-emerald-100 text-emerald-800'
   if (status === 'abnormal' || status === 'critical') return 'bg-rose-200 text-red-800'
   return 'bg-amber-100 text-amber-800'
 }
@@ -70,14 +70,14 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           value={patient.bloodType || 'غير مسجل'}
           valueClass="text-slate-900 text-2xl"
           icon={Droplets}
-          iconClass="bg-brand-50 text-emerald-700"
+          iconClass="bg-brand-50 text-brand-800"
         />
         <SummaryCard
           label="الحساسية المسجلة في الملف"
           value={hasAllergy ? allergies.join('، ') : 'لا توجد حساسية مسجلة'}
           valueClass={hasAllergy ? 'text-red-700 text-base' : 'text-emerald-700 text-base'}
           icon={AlertTriangle}
-          iconClass={hasAllergy ? 'bg-rose-200 text-red-800' : 'bg-teal-200 text-emerald-700'}
+          iconClass={hasAllergy ? 'bg-rose-200 text-red-800' : 'bg-emerald-100 text-emerald-800'}
           warning={hasAllergy}
         />
         <SummaryCard
@@ -86,7 +86,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           valueClass="text-slate-900 text-base"
           detail={appointment ? appointment.clinicLabel : 'لا يوجد موعد مسجل'}
           icon={CalendarDays}
-          iconClass="bg-brand-50 text-emerald-700"
+          iconClass="bg-brand-50 text-brand-800"
         />
         <SummaryCard
           label="حالة الخطة العلاجية"
@@ -94,7 +94,7 @@ export function OverviewPanel({ data, onAction }: PanelProps) {
           valueClass="text-emerald-700 text-base"
           detail={planDetail}
           icon={CheckCircle2}
-          iconClass="bg-teal-200 text-emerald-700"
+          iconClass="bg-emerald-100 text-emerald-800"
         />
       </div>
 
@@ -523,7 +523,7 @@ export function AppointmentsPanel({ data }: PanelProps) {
               <p className="text-sm font-bold leading-6 text-slate-900">{data.appointment.dateLabel}</p>
               <p className="mt-1 text-xs font-medium leading-4 text-emerald-700">العيادة: {data.appointment.clinicLabel}</p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-control bg-brand-200 px-2 py-1 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1 rounded-control bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-800">
               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
               موعد مجدول
             </span>

@@ -365,7 +365,7 @@ export const patients: Patient[] = [
     tableRegistrationDate: '05 فبراير\n2024',
     status: 'ملف نشط',
     avatar: 'ن',
-    avatarClass: 'bg-teal-200 text-emerald-700',
+    avatarClass: 'bg-emerald-100 text-emerald-800',
     nextAppointment: 'اليوم 01:15 م\n(أطفال)',
     appointmentTone: 'emerald',
     visitsCount: 2,

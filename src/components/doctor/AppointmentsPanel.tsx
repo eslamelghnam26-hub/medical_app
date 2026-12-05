@@ -160,7 +160,7 @@ function AppointmentRow({
 
   return (
     <tr
-      className={`border-b border-blue-50/70 transition-colors ${
+      className={`border-b border-line/70 transition-colors ${
         selected ? 'bg-brand-50/70' : highlighted ? 'bg-emerald-700/5' : dimmed ? 'bg-white opacity-75' : 'bg-white'
       }`}
       aria-selected={selected}
@@ -268,10 +268,10 @@ function ExaminationPanel({
           ملف: #{appointment.mrn}
         </span>
         <div className="flex items-center gap-1">
-          <span className="text-xs font-bold uppercase leading-4 tracking-wide text-emerald-700">
+          <span className="text-xs font-bold uppercase leading-4 tracking-wide text-slate-800">
             {appointment.status === 'in_progress' ? 'الآن في غرفة الفحص' : meta.label}
           </span>
-          <span className={`h-2.5 w-2.5 rounded-card ${meta.dot}`} aria-hidden="true" />
+          <span className={`h-2.5 w-2.5 rounded-full ${meta.dot}`} aria-hidden="true" />
         </div>
       </div>
 
@@ -327,7 +327,7 @@ function ExaminationPanel({
           <button
             type="button"
             onClick={onOpenRecord}
-            className="inline-flex w-fit items-center gap-1 text-xs font-semibold leading-4 text-emerald-700 hover:underline"
+            className="inline-flex w-fit items-center gap-1 text-xs font-semibold leading-4 text-brand-700 hover:text-brand-800 hover:underline"
           >
             الوصول السريع إلى السوابق المرضية
             <ClipboardList className="h-3 w-3" aria-hidden="true" />
@@ -397,7 +397,7 @@ function ExaminationPanel({
           <button
             type="button"
             onClick={() => onOpenModule('labs')}
-            className="inline-flex h-8 items-center gap-1 rounded-control bg-slate-50 px-6 text-xs font-semibold leading-4 text-emerald-700"
+            className="inline-flex h-8 items-center gap-1 rounded-control bg-brand-50 px-6 text-xs font-semibold leading-4 text-brand-800 transition-colors hover:bg-brand-100"
           >
             طلب فحص مخبري
             <FlaskConical className="h-3 w-3" aria-hidden="true" />
@@ -638,13 +638,13 @@ export function AppointmentsPanel({
           <button
             type="button"
             onClick={() => onAction('سيتم عرض أرشيف كامل المواعيد.')}
-            className="text-xs font-semibold leading-4 text-emerald-700 hover:underline"
+            className="text-xs font-semibold leading-4 text-brand-700 hover:text-brand-800 hover:underline"
           >
             عرض أرشيف كامل المواعيد
           </button>
           <div className="flex flex-wrap items-center gap-3 text-xs font-semibold leading-4 text-slate-700">
             <span className="text-slate-900">متوسط زمن الكشف الفعلي: 14 دقيقة / مريض</span>
-            <span className="h-1 w-1 rounded-card bg-zinc-500" aria-hidden="true" />
+            <span className="h-1 w-1 rounded-full bg-slate-400" aria-hidden="true" />
             <span>المتبقي اليوم: {counts.waiting} مواعيد</span>
           </div>
         </div>

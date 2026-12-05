@@ -33,7 +33,7 @@ export function LabResultsTable({
           </thead>
           <tbody>
             {labs.map((lab) => (
-              <tr key={`${lab.name}-${lab.date}`} className="border-t border-blue-50 hover:bg-slate-50/40">
+              <tr key={`${lab.name}-${lab.date}`} className="border-t border-line hover:bg-slate-50/40">
                 <td className="px-3 py-3 text-xs font-semibold leading-4 text-slate-900">{lab.name}</td>
                 <td className="px-3 py-3 text-xs font-medium leading-4 text-slate-700">{lab.date}</td>
                 <td className="px-3 py-3 font-mono text-xs font-medium leading-4 text-slate-700">{lab.result}</td>

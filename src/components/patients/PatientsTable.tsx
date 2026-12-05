@@ -23,7 +23,7 @@ function appointmentClass(tone: Patient['appointmentTone']) {
 }
 
 function badgeClass(tone: Patient['appointmentTone']) {
-  if (tone === 'emerald') return 'bg-teal-200/30 text-emerald-700'
+  if (tone === 'emerald') return 'bg-emerald-50 text-emerald-800'
   return 'bg-brand-50 text-slate-700'
 }
 
@@ -137,7 +137,7 @@ export function PatientsTable({
             {visiblePatients.map((patient) => {
               const label = statusLabel(patient)
               return (
-                <tr key={patient.mrn} className="border-t border-blue-50 hover:bg-slate-50/40">
+                <tr key={patient.mrn} className="border-t border-line hover:bg-slate-50/40">
                   <td className="px-3 py-2">
                     <div className="flex items-center justify-end gap-1">
                       <button
@@ -172,7 +172,7 @@ export function PatientsTable({
                         <span className="whitespace-pre-line text-right">{patient.nextAppointment}</span>
                         {patient.appointmentTone !== 'muted' ? (
                           <span
-                            className={`h-1.5 w-1 rounded-card ${patient.appointmentTone === 'emerald' ? 'bg-emerald-700' : 'bg-blue-400'}`}
+                            className={`h-1.5 w-1 rounded-full ${patient.appointmentTone === 'emerald' ? 'bg-emerald-700' : 'bg-sky-400'}`}
                             aria-hidden="true"
                           />
                         ) : null}

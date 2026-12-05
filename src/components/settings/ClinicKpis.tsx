@@ -26,7 +26,7 @@ function KpiCard({
           <span className="text-2xl font-bold leading-8 text-slate-900">{value}</span>
           <span className="text-right text-xs font-semibold leading-4 text-slate-700">{unit}</span>
         </div>
-        <p className="mt-1 text-right text-xs font-semibold leading-4 text-emerald-700">{note}</p>
+        <p className="mt-1 text-right text-xs font-semibold leading-4 text-slate-500">{note}</p>
       </div>
     </article>
   )
@@ -70,16 +70,16 @@ export function ClinicKpis({ branches, activeBranches, departments, staff, docto
         note="من قاعدة البيانات المصرح بها"
       />
       <KpiCard
-        icon={<Stethoscope className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />}
-        iconClass="bg-teal-200"
+        icon={<Stethoscope className="h-3.5 w-3.5 text-slate-900" aria-hidden="true" />}
+        iconClass="bg-slate-50"
         title="الأطباء"
         value={shown(doctors)}
         unit="طبيب"
         note="سجل الأطباء داخل العيادة"
       />
       <KpiCard
-        icon={<ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />}
-        iconClass="bg-teal-200"
+        icon={<ShieldCheck className="h-3.5 w-3.5 text-slate-900" aria-hidden="true" />}
+        iconClass="bg-slate-50"
         title="الصلاحيات"
         value={shown(staff)}
         unit="عضوية"

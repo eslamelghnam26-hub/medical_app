@@ -59,7 +59,7 @@ export function VisitHistoryTable({
           </thead>
           <tbody>
             {visible.map((visit) => (
-              <tr key={visit.id} className="border-t border-blue-50 hover:bg-slate-50/40">
+              <tr key={visit.id} className="border-t border-line hover:bg-slate-50/40">
                 <td className="px-3 py-3 text-xs font-semibold leading-4 text-slate-900">
                   <span className="block">{visit.date}</span>
                   <span className="font-mono text-xs font-medium text-slate-600">{visit.id}</span>

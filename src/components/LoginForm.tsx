@@ -205,7 +205,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
               clearError()
               setRecoveryNotice('لا تتوفر استعادة ذاتية لكلمة المرور؛ تواصل مع مالك العيادة أو مالك المنصة لإعادة تعيينها.')
             }}
-            className="text-xs font-medium leading-4 text-emerald-700 hover:underline"
+            className="text-xs font-medium leading-4 text-brand-700 hover:text-brand-800 hover:underline"
           >
             نسيت كلمة المرور؟
           </button>
@@ -256,7 +256,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       </button>
 
       {recoveryNotice ? (
-        <p role="status" aria-live="polite" className="rounded-control bg-slate-50 p-2 text-center text-xs font-medium leading-4 text-blue-800">
+        <p role="status" aria-live="polite" className="rounded-control bg-slate-50 p-2 text-center text-xs font-medium leading-4 text-slate-800">
           {recoveryNotice}
         </p>
       ) : null}

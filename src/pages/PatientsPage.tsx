@@ -205,14 +205,14 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
               <tbody className="divide-y divide-line">
                 {rows.map((patient: ClinicalPatient) => (
                   <tr key={patient.id} className="transition-colors hover:bg-slate-50">
-                    <td className="px-4 py-3 font-semibold text-slate-800">{patient.fullName}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">
+                    <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-800">{patient.fullName}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">
                       {patient.mrn}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-600" dir="ltr">
                       {patient.phoneE164 ?? '—'}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{patient.dateOfBirth ?? '—'}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600">{patient.dateOfBirth ?? '—'}</td>
                     <td className="px-4 py-3 text-xs text-slate-600">
                       <StatusBadge status={patient.status} />
                     </td>

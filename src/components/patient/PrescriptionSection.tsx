@@ -84,7 +84,7 @@ export function PrescriptionSection({ onAction }: { onAction: Announce }) {
                 />
               </td>
             </tr>
-            <tr className="border-t border-blue-50">
+            <tr className="border-t border-line">
               <td className="py-2">
                 <ActionIcons />
               </td>
