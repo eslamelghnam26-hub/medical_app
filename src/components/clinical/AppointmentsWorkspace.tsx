@@ -173,9 +173,16 @@ export function AppointmentsWorkspace({
           />
         </label>
         <div className="flex flex-wrap gap-2 text-xs text-slate-600">
-          {['scheduled', 'waiting', 'in_examination', 'completed'].map((status) => (
-            <span key={status} className="rounded-full bg-slate-100 px-2 py-1">
-              {status.replace(/_/g, ' ')}: {counts[status] ?? 0}
+          {(
+            [
+              { key: 'scheduled', tone: 'bg-sky-100 text-sky-800' },
+              { key: 'waiting', tone: 'bg-amber-100 text-amber-900' },
+              { key: 'in_examination', tone: 'bg-emerald-100 text-emerald-800' },
+              { key: 'completed', tone: 'bg-slate-100 text-slate-700' },
+            ] as const
+          ).map(({ key, tone }) => (
+            <span key={key} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold ${tone}`}>
+              {key.replace(/_/g, ' ')}: {counts[key] ?? 0}
             </span>
           ))}
         </div>

@@ -59,7 +59,7 @@ export function DashboardTopNav({
           type="button"
           aria-label="الصفحة الرئيسية"
           onClick={() => goTo('dashboard', 'لوحة الطبيب والمواعيد')}
-          className="flex h-9 w-9 items-center justify-center rounded-control bg-brand-800 text-white transition-colors hover:bg-brand-900"
+          className="hidden h-9 w-9 items-center justify-center rounded-control bg-brand-800 text-white transition-colors hover:bg-brand-900 sm:flex"
         >
           <Users className="h-3 w-3" aria-hidden="true" />
         </button>
@@ -88,7 +88,7 @@ export function DashboardTopNav({
       </div>
 
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-control border border-line bg-slate-50 px-3 py-1.5 transition-colors focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-100 sm:flex-none">
+        <div className="flex w-36 shrink-0 items-center gap-2 rounded-control border border-line bg-slate-50 px-3 py-1.5 transition-colors focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-100 sm:w-56">
           {onSearchChange ? (
             <input
               type="search"
@@ -96,7 +96,7 @@ export function DashboardTopNav({
               onChange={(event) => onSearchChange(event.target.value)}
               aria-label="بحث برقم الملف، الاسم، أو الهاتف"
               placeholder="بحث برقم الملف، الاسم، أو الهاتف..."
-              className="w-full min-w-0 bg-transparent text-right text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 sm:w-56"
+              className="w-full min-w-0 bg-transparent text-right text-xs font-normal leading-4 text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
             />
           ) : (
             <div className="hidden w-56 overflow-hidden pt-px md:block">

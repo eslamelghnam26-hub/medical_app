@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { Loader2, ShieldAlert } from 'lucide-react'
 import {
   hashForRoute,
   patientMrnFromHash,
@@ -14,6 +15,7 @@ import { canAccess, landingRoute } from './auth/access'
 import type { Me } from './auth/types'
 import { LoginPage } from './pages/LoginPage'
 import { MfaEnrollmentScreen } from './components/MfaEnrollmentScreen'
+import { buttonClass } from './components/ui/tokens'
 
 // Route-level chunks: the login shell stays small and clinical/owner surfaces
 // are fetched only after the server confirms the session and permission.
@@ -47,10 +49,11 @@ const ReceptionWorkspacePage = lazy(() =>
 
 function LoadingScreen() {
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 font-sans text-slate-900">
-      <div className="rounded-control bg-white px-6 py-5 text-center shadow-card">
-        <p className="text-sm font-semibold">جارٍ التحقق من الجلسة...</p>
-        <p className="mt-1 text-xs text-slate-600">لا يتم الوصول إلى أي واجهة قبل تأكيد الهوية من الخادم.</p>
+    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 font-sans text-ink">
+      <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-card border border-line bg-white px-6 py-8 text-center shadow-raised">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-600 motion-reduce:animate-none" aria-hidden="true" />
+        <p className="text-sm font-semibold text-ink">جارٍ التحقق من الجلسة...</p>
+        <p className="text-xs leading-6 text-slate-600">لا يتم الوصول إلى أي واجهة قبل تأكيد الهوية من الخادم.</p>
       </div>
     </main>
   )
@@ -60,24 +63,27 @@ function ForbiddenScreen({ me, navigate }: { me: Me; navigate: Navigate }) {
   const { logout } = useAuth()
   const landing = landingRoute(me)
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
-      <div className="w-full max-w-md rounded-control bg-white p-6 text-center shadow-card">
-        <h1 className="text-lg font-bold">لا تملك صلاحية الوصول إلى هذه الواجهة</h1>
-        <p className="mt-2 text-xs leading-6 text-slate-600">
+    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-ink">
+      <div className="flex w-full max-w-md flex-col items-center gap-3 rounded-card border border-line bg-white p-6 text-center shadow-raised">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">
+          <ShieldAlert className="h-6 w-6" />
+        </span>
+        <h1 className="text-lg font-bold leading-7 text-ink">لا تملك صلاحية الوصول إلى هذه الواجهة</h1>
+        <p className="text-xs leading-6 text-slate-600">
           تم تحديد الصلاحيات من الخادم بناءً على الجلسة وعضوية العيادة النشطة.
         </p>
-        <div className="mt-5 flex items-center justify-center gap-2">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => navigate(landing)}
-            className="rounded-control bg-brand-800 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-900 transition-colors"
+            className={buttonClass('primary', 'md')}
           >
             العودة إلى الواجهة المصرّح بها
           </button>
           <button
             type="button"
             onClick={() => void logout()}
-            className="rounded-control border border-line px-4 py-2 text-xs font-semibold text-slate-700"
+            className={buttonClass('secondary', 'md')}
           >
             تسجيل الخروج
           </button>
