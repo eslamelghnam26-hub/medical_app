@@ -1,33 +1,44 @@
 services:
+  # API: native Node runtime (no Docker image needed on Render Free).
+  # `tsx` moved to dependencies so `npm ci` succeeds with NODE_ENV=production.
   - type: web
     name: eyadaty-api
-    runtime: docker
+    runtime: node
     plan: free
     region: frankfurt
+    branch: deploy/render-preview
     rootDir: backend
-    dockerfilePath: ./Dockerfile
+    buildCommand: npm ci
+    startCommand: npm start
     healthCheckPath: /api/v1/ready
+    autoDeployTrigger: 'off'
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: '22.22.0'
       - key: HOST
         value: 0.0.0.0
       - key: LOG_LEVEL
         value: info
+      - key: NODE_OPTIONS
+        value: --dns-result-order=ipv4first
       - key: CORS_ORIGIN
-        value: https://medical-app.wasmer.app
+        value: https://eyadaty-preview.onrender.com
       - key: COOKIE_SECURE
-        value: "true"
+        value: 'true'
       - key: COOKIE_SAME_SITE
-        value: none
+        value: lax
       - key: TRUST_PROXY
-        value: "true"
+        value: uniquelocal
       - key: SEED_ALLOWED
-        value: "false"
+        value: 'false'
       - key: PORTAL_OTP_MODE
         value: disabled
+      - key: MFA_MODE
+        value: required
       - key: DB_POOL_MAX
-        value: "5"
+        value: '5'
       - key: TENANT_DB_USER
         value: eyadaty_tenant_app
       - key: PLATFORM_DB_USER
@@ -50,3 +61,39 @@ services:
         sync: false
       - key: MFA_ENCRYPTION_KEY
         sync: false
+
+  # Frontend: free static site. The /api/* rewrite proxies to the API service
+  # so the browser stays same-origin (cookies are first-party).
+  - type: web
+    name: eyadaty-preview
+    runtime: static
+    branch: deploy/render-preview
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: /api/v1
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://eyadaty-api.onrender.com/api/*

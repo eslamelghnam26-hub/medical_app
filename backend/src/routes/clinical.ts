@@ -42,9 +42,26 @@ import { parseOrThrow } from '../schemas/validation.js'
 import type { ClinicalService } from '../services/clinical.js'
 
 export function createClinicalRoutes(context: AuthContext, service: ClinicalService) {
-  const readPatients = { preHandler: requireTenantPermission(context, ['tenant.patients.read']) }
+  const readPatients = {
+    preHandler: requireTenantPermission(context, [
+      'tenant.patients.directory.read',
+      'tenant.patients.read',
+    ]),
+  }
   const createPatients = { preHandler: requireTenantPermission(context, ['tenant.patients.create']) }
   const updatePatients = { preHandler: requireTenantPermission(context, ['tenant.patients.update']) }
+  const updatePatientDemographics = {
+    preHandler: requireTenantPermission(context, ['tenant.patients.demographics.update']),
+  }
+  const readClinicalRecord = {
+    preHandler: requireTenantPermission(context, ['tenant.patients.clinical_record.read']),
+  }
+  const readAllergies = { preHandler: requireTenantPermission(context, ['tenant.patients.allergies.read']) }
+  const readObservations = {
+    preHandler: requireTenantPermission(context, ['tenant.patients.observations.read']),
+  }
+  const readDocuments = { preHandler: requireTenantPermission(context, ['tenant.patients.documents.read']) }
+  const manageDocuments = { preHandler: requireTenantPermission(context, ['tenant.patients.documents.manage']) }
   const readAppointments = { preHandler: requireTenantPermission(context, ['tenant.appointments.read']) }
   const createAppointments = { preHandler: requireTenantPermission(context, ['tenant.appointments.create']) }
   const updateAppointments = {
@@ -65,13 +82,6 @@ export function createClinicalRoutes(context: AuthContext, service: ClinicalServ
   const verifyLabs = { preHandler: requireTenantPermission(context, ['tenant.labs.verify']) }
   const manageAllergies = { preHandler: requireTenantPermission(context, ['tenant.allergies.manage']) }
   const verifyAllergies = { preHandler: requireTenantPermission(context, ['tenant.allergies.verify']) }
-  const readObservations = {
-    preHandler: requireTenantPermission(context, [
-      'tenant.encounters.read',
-      'tenant.vitals.record',
-      'tenant.patients.read',
-    ]),
-  }
   const recordVitals = { preHandler: requireTenantPermission(context, ['tenant.vitals.record']) }
 
   return async (app: FastifyInstance): Promise<void> => {
@@ -86,7 +96,7 @@ export function createClinicalRoutes(context: AuthContext, service: ClinicalServ
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.getPatient(id, request)
     })
-    app.patch('/tenant/patients/:id', updatePatients, async (request) => {
+    app.patch('/tenant/patients/:id', updatePatientDemographics, async (request) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.updatePatient(request, id, parseOrThrow(updatePatientBodySchema, request.body))
     })
@@ -94,16 +104,16 @@ export function createClinicalRoutes(context: AuthContext, service: ClinicalServ
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.changePatientStatus(request, id, parseOrThrow(changePatientStatusBodySchema, request.body))
     })
-    app.get('/tenant/patients/:id/timeline', readPatients, async (request) => {
+    app.get('/tenant/patients/:id/timeline', readClinicalRecord, async (request) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.getPatientTimeline(request, id)
     })
-    app.get('/tenant/patients/:id/record', readPatients, async (request) => {
+    app.get('/tenant/patients/:id/record', readClinicalRecord, async (request) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.getPatientRecord(request, id)
     })
 
-    app.get('/tenant/patients/:id/allergies', readPatients, async (request) => {
+    app.get('/tenant/patients/:id/allergies', readAllergies, async (request) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.listAllergies(request, id, parseOrThrow(allergyListQuerySchema, request.query))
     })
@@ -124,11 +134,11 @@ export function createClinicalRoutes(context: AuthContext, service: ClinicalServ
       reply.code(201)
       return service.createObservation(request, parseOrThrow(createObservationBodySchema, request.body))
     })
-    app.get('/tenant/patients/:id/documents', readPatients, async (request) => {
+    app.get('/tenant/patients/:id/documents', readDocuments, async (request) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       return service.listDocuments(request, id, parseOrThrow(documentListQuerySchema, request.query))
     })
-    app.post('/tenant/patients/:id/documents', updatePatients, async (request, reply) => {
+    app.post('/tenant/patients/:id/documents', manageDocuments, async (request, reply) => {
       const { id } = parseOrThrow(idParamSchema, request.params)
       reply.code(201)
       return service.createDocument(request, id, parseOrThrow(createDocumentBodySchema, request.body))

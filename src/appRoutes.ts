@@ -1,5 +1,6 @@
 export const APP_ROUTES = [
   'login',
+  'activate',
   'owner',
   'portal',
   'dashboard',
@@ -8,7 +9,9 @@ export const APP_ROUTES = [
   'record',
   'prescriptions',
   'labs',
+  'billing',
   'settings',
+  'clinics',
 ] as const
 
 export type AppRoute = (typeof APP_ROUTES)[number]
@@ -16,6 +19,7 @@ export type Navigate = (route: AppRoute, query?: Record<string, string>) => void
 
 export const routeTitles: Record<AppRoute, string> = {
   login: 'تسجيل الدخول',
+  activate: 'تفعيل الحساب',
   owner: 'لوحة مالك المنصة',
   portal: 'بوابة المريض الرقمية',
   dashboard: 'لوحة الطبيب والمواعيد',
@@ -24,7 +28,9 @@ export const routeTitles: Record<AppRoute, string> = {
   record: 'السجل الطبي للمريض',
   prescriptions: 'الروشتات والأدوية',
   labs: 'المختبر والفحوصات',
+  billing: 'الفوترة والتحصيل',
   settings: 'إدارة العيادة والمراكز',
+  clinics: 'اختيار العيادة',
 }
 
 function readHash(hash: string) {

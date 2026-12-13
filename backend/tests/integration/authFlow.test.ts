@@ -86,6 +86,7 @@ describe('staff authentication and tenant authorization', () => {
       headers: { cookie: `eyadaty_session=${token}; x-tenant-id=${otherTenantId}` },
     })
     expect(me.statusCode).toBe(200)
+    expect(me.headers['cache-control']).toBe('no-store')
     const body = me.json()
     expect(body.user.id).toBe(userId)
     expect(body.memberships).toHaveLength(1)
@@ -148,6 +149,7 @@ describe('staff authentication and tenant authorization', () => {
 
     const context = await getJson(app, jar, '/api/v1/tenant/context')
     expect(context.statusCode).toBe(200)
+    expect(context.headers['cache-control']).toBe('no-store')
     expect(context.json()).toMatchObject({ tenantId })
     expect(context.json().permissions).toContain('tenant.patients.read')
   })

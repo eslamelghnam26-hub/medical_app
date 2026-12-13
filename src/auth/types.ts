@@ -6,6 +6,7 @@ export type Membership = {
   tenantId: string
   roleName: string
   branchId: string | null
+  tenantName?: string | null
 }
 
 export type Me = {

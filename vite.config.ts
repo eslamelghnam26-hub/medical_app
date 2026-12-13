@@ -26,4 +26,16 @@ function frontendCsp(): Plugin {
 
 export default defineConfig({
   plugins: [frontendCsp(), react(), tailwindcss()],
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    strictPort: true,
+    allowedHosts: ['.trycloudflare.com'],
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:3001',
+        changeOrigin: false,
+      },
+    },
+  },
 })

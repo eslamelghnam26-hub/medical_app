@@ -19,7 +19,7 @@ export function DoctorWorkspacePage({ navigate }: { navigate?: Navigate }) {
       contentClassName="bg-slate-50"
       navVariant="doctor"
       userFullName={me?.user.fullName}
-      userRole={me?.memberships[0]?.roleName}
+      userRole={me?.memberships.find((membership) => membership.tenantId === me.activeTenantId)?.roleName}
     >
       <div className="flex w-full flex-col gap-4 px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
         <div>

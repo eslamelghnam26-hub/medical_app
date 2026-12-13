@@ -1,0 +1,189 @@
+{
+  "status": "ok",
+  "database": "disposable embedded PostgreSQL (rehearsal only)",
+  "migrationsApplied": [
+    "0001_foundation.sql",
+    "0002_rls.sql",
+    "0003_identity_access.sql",
+    "0004_platform_management.sql",
+    "0005_clinic_management.sql",
+    "0006_owner_clinician.sql",
+    "0007_clinical_core.sql",
+    "0008_clinical_hardening.sql",
+    "0009_phase7_records.sql",
+    "0010_phase8_clinical_portal.sql",
+    "0011_phase9_billing_foundation.sql",
+    "0012_phase10_hardening.sql",
+    "0013_actor_context_hardening.sql",
+    "0014_supabase_platform_rls.sql",
+    "0015_access_closure.sql"
+  ],
+  "checkCount": 41,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "migration inventory before 0015",
+      "ok": true
+    },
+    {
+      "name": "clinic_mode absent before 0015",
+      "ok": true
+    },
+    {
+      "name": "auth_events absent before 0015",
+      "ok": true
+    },
+    {
+      "name": "schema_migrations contains 0015 after apply",
+      "ok": true
+    },
+    {
+      "name": "table auth_events exists",
+      "ok": true
+    },
+    {
+      "name": "table platform_admin_invitations exists",
+      "ok": true
+    },
+    {
+      "name": "table tenant_clinic_mode_history exists",
+      "ok": true
+    },
+    {
+      "name": "tenants.clinic_mode default is multi",
+      "ok": true
+    },
+    {
+      "name": "tenants.clinic_mode is NOT NULL",
+      "ok": true
+    },
+    {
+      "name": "owner-clinician tenant backfills to solo",
+      "ok": true
+    },
+    {
+      "name": "owner-clinician flag preserved",
+      "ok": true
+    },
+    {
+      "name": "other tenant backfills to multi",
+      "ok": true
+    },
+    {
+      "name": "other tenant flag untouched",
+      "ok": true
+    },
+    {
+      "name": "one backfilled history row per tenant",
+      "ok": true
+    },
+    {
+      "name": "synthetic data preserved across 0015",
+      "ok": true
+    },
+    {
+      "name": "no doctor link deleted by 0015",
+      "ok": true
+    },
+    {
+      "name": "reception lost broad patient read",
+      "ok": true
+    },
+    {
+      "name": "reception keeps directory read",
+      "ok": true
+    },
+    {
+      "name": "reception has no clinical record read",
+      "ok": true
+    },
+    {
+      "name": "platform super admin support-only permission set",
+      "ok": true
+    },
+    {
+      "name": "platform super admin cannot read invoices",
+      "ok": true
+    },
+    {
+      "name": "tenant owner keeps directory read",
+      "ok": true
+    },
+    {
+      "name": "invalid clinic_mode rejected",
+      "ok": true
+    },
+    {
+      "name": "invalid auth_events outcome rejected",
+      "ok": true
+    },
+    {
+      "name": "invalid auth_events type rejected",
+      "ok": true
+    },
+    {
+      "name": "invalid invitation role rejected",
+      "ok": true
+    },
+    {
+      "name": "invalid history reason length rejected",
+      "ok": true
+    },
+    {
+      "name": "RLS enabled on all three new tables",
+      "ok": true
+    },
+    {
+      "name": "all three new tables present in RLS check",
+      "ok": true
+    },
+    {
+      "name": "tenant role may read clinic-mode history",
+      "ok": true
+    },
+    {
+      "name": "tenant RLS exposes only own clinic-mode history",
+      "ok": true
+    },
+    {
+      "name": "platform role sees all clinic-mode history",
+      "ok": true
+    },
+    {
+      "name": "solo to multi switches mode",
+      "ok": true
+    },
+    {
+      "name": "solo to multi disables owner clinician flag",
+      "ok": true
+    },
+    {
+      "name": "multi to solo rejected without active owner doctor profile",
+      "ok": true
+    },
+    {
+      "name": "multi to solo switches mode",
+      "ok": true
+    },
+    {
+      "name": "multi to solo does not silently re-enable owner clinician flag",
+      "ok": true
+    },
+    {
+      "name": "history keeps both backfill and transition rows",
+      "ok": true
+    },
+    {
+      "name": "history records solo to multi transition",
+      "ok": true
+    },
+    {
+      "name": "history records multi to solo transition",
+      "ok": true
+    },
+    {
+      "name": "synthetic data preserved across mode transitions",
+      "ok": true
+    }
+  ]
+}

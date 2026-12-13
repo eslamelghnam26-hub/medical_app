@@ -128,6 +128,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [challengeId, loadMe],
   )
 
+  const selectTenant = useCallback(async (tenantId: string) => {
+    setError(null)
+    try {
+      await authApi.selectTenant(tenantId)
+      const next = await authApi.getMe()
+      setMe(next)
+      setStatus('authenticated')
+      return { status: 'ok', me: next, landing: landingRoute(next) } as const
+    } catch (caught) {
+      const apiError = asApiError(caught)
+      setError(apiError)
+      throw apiError
+    }
+  }, [])
+
   const logout = useCallback(async () => {
     try {
       await authApi.logout()
@@ -148,7 +163,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ status, me, challengeId, notice, error, login, verifyMfa, logout, refresh, clearError }}
+      value={{
+        status,
+        me,
+        challengeId,
+        notice,
+        error,
+        login,
+        verifyMfa,
+        selectTenant,
+        logout,
+        refresh,
+        clearError,
+      }}
     >
       {children}
     </AuthContext.Provider>

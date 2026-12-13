@@ -376,12 +376,17 @@ export async function replaceRecoveryCodes(
   }
 }
 
-export async function consumeRecoveryCode(pool: Pool, codeHash: string): Promise<string | null> {
+export async function consumeRecoveryCode(
+  pool: Pool,
+  codeHash: string,
+  expectedUserId?: string,
+): Promise<string | null> {
   const result = await pool.query<{ userId: string }>(
     `UPDATE mfa_recovery_codes SET used_at = now()
      WHERE code_hash = $1 AND used_at IS NULL
+       AND ($2::uuid IS NULL OR user_id = $2::uuid)
      RETURNING user_id::text AS "userId"`,
-    [codeHash],
+    [codeHash, expectedUserId ?? null],
   )
   return result.rows[0]?.userId ?? null
 }
@@ -442,6 +447,41 @@ export async function findOtpIdentity(
     [providerKeyHash],
   )
   return result.rows[0] ?? null
+}
+
+export async function insertAuthEvent(
+  pool: Pool | PoolClient,
+  input: {
+    userId?: string | null
+    tenantId?: string | null
+    platformAdminId?: string | null
+    sessionId?: string | null
+    eventType: string
+    outcome?: 'success' | 'failure' | 'denied'
+    reason?: string | null
+    ipHash?: string | null
+    userAgentHash?: string | null
+    metadata?: Record<string, unknown>
+  },
+): Promise<void> {
+  await pool.query(
+    `INSERT INTO auth_events
+       (user_id, tenant_id, platform_admin_id, session_id, event_type, outcome, reason,
+        ip_hash, user_agent_hash, metadata_json)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)`,
+    [
+      input.userId ?? null,
+      input.tenantId ?? null,
+      input.platformAdminId ?? null,
+      input.sessionId ?? null,
+      input.eventType,
+      input.outcome ?? 'success',
+      input.reason ?? null,
+      input.ipHash ?? null,
+      input.userAgentHash ?? null,
+      JSON.stringify(input.metadata ?? {}),
+    ],
+  )
 }
 
 export async function insertPlatformAudit(

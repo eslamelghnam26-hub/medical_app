@@ -80,6 +80,32 @@ describe('log redaction fixture', () => {
     }
   })
 
+  it('never logs query strings that can contain PHI, search terms or tokens', async () => {
+    const capture = new LogCapture()
+    const app = await makeApp(capture)
+
+    const phiValues = ['SENSITIVE_PATIENT_NAME', '+966500000999', 'MRN-SENSITIVE-999', 'SECRET_QUERY_TOKEN']
+    const response = await app.inject({
+      method: 'GET',
+      url: '/api/v1/health?search=SENSITIVE_PATIENT_NAME&phone=%2B966500000999&mrn=MRN-SENSITIVE-999&token=SECRET_QUERY_TOKEN',
+    })
+    expect(response.statusCode).toBe(200)
+
+    const notFound = await app.inject({
+      method: 'GET',
+      url: '/api/v1/does-not-exist?search=SENSITIVE_PATIENT_NAME&mrn=MRN-SENSITIVE-999',
+    })
+    expect(notFound.statusCode).toBe(404)
+
+    const logs = capture.text()
+    for (const value of phiValues) {
+      expect(logs, `${value} leaked into logs`).not.toContain(value)
+    }
+    expect(logs).toContain('"url":"/api/v1/health"')
+    expect(logs).toContain('"url":"/api/v1/does-not-exist"')
+    expect(logs).not.toContain('?search=')
+  })
+
   it('does not log or expose the raw error message from a failed dependency check', async () => {
     const capture = new LogCapture()
     const app = await makeApp(capture, async () => {

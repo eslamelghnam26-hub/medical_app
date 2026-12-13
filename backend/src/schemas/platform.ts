@@ -115,6 +115,21 @@ export const activateOwnerBodySchema = z.strictObject({
   password: z.string().min(8).max(128),
 })
 
+// Platform Owner exclusively manages platform administrators. The supported
+// invitation creates a support-only Super Admin; it never grants plans,
+// payments, invoices, impersonation, or medical-data access.
+export const invitePlatformAdminBodySchema = z.strictObject({
+  fullName: z.string().trim().min(2).max(200),
+  email: z.string().trim().email().max(254),
+  role: z.enum(['platform_super_admin']),
+  reason,
+})
+
+export const activatePlatformAdminBodySchema = z.strictObject({
+  token: z.string().trim().min(20).max(128),
+  password: z.string().min(8).max(128),
+})
+
 export const createSubscriptionBodySchema = z
   .strictObject({
     planId: z.string().uuid(),
@@ -144,6 +159,8 @@ export type CreateTenantInput = z.infer<typeof createTenantBodySchema>
 export type UpdateTenantInput = z.infer<typeof updateTenantBodySchema>
 export type CreateOwnerInput = z.infer<typeof createOwnerBodySchema>
 export type ActivateOwnerInput = z.infer<typeof activateOwnerBodySchema>
+export type InvitePlatformAdminInput = z.infer<typeof invitePlatformAdminBodySchema>
+export type ActivatePlatformAdminInput = z.infer<typeof activatePlatformAdminBodySchema>
 export type CreateSubscriptionInput = z.infer<typeof createSubscriptionBodySchema>
 export type ChangeTenantStatusInput = z.infer<typeof changeTenantStatusBodySchema>
 export type SetOwnerClinicianInput = z.infer<typeof setOwnerClinicianBodySchema>

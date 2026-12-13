@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/write-static-headers.mjs",
     "lint": "oxlint",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -13,6 +13,7 @@
     "security:scan": "node scripts/scan-secrets.mjs",
     "security:scan:history": "node scripts/scan-secrets.mjs --history",
     "security:audit": "npm run security:scan && npm audit --omit=dev",
+    "security:headers:check": "node scripts/check-hosted-headers.mjs",
     "launch:preflight": "node scripts/launch-preflight.mjs",
     "preview": "vite preview",
     "backend:dev": "npm --prefix backend run dev",

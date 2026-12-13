@@ -4,6 +4,7 @@ import { requirePlatformPermission } from '../auth/guards.js'
 import { parseOrThrow } from '../schemas/validation.js'
 import {
   activateOwnerBodySchema,
+  activatePlatformAdminBodySchema,
   changeSubscriptionStatusBodySchema,
   changeTenantStatusBodySchema,
   changeUserStatusBodySchema,
@@ -11,6 +12,7 @@ import {
   createPlanBodySchema,
   createSubscriptionBodySchema,
   createTenantBodySchema,
+  invitePlatformAdminBodySchema,
   listQuerySchema,
   setOwnerClinicianBodySchema,
   subscriptionParamsSchema,
@@ -87,6 +89,14 @@ export function createPlatformRoutes(context: AuthContext, service: PlatformServ
     })
     app.post('/platform/owners/activate', async (request, reply) =>
       service.activateOwner(request, reply, parseOrThrow(activateOwnerBodySchema, request.body)),
+    )
+
+    app.post('/platform/admins/invite', manageUsers, async (request, reply) => {
+      reply.code(201)
+      return service.invitePlatformAdmin(request, reply, parseOrThrow(invitePlatformAdminBodySchema, request.body))
+    })
+    app.post('/platform/admins/activate', async (request, reply) =>
+      service.activatePlatformAdmin(request, reply, parseOrThrow(activatePlatformAdminBodySchema, request.body)),
     )
 
     app.get('/platform/subscriptions', viewSubscriptions, async (request) =>

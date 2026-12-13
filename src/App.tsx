@@ -19,6 +19,15 @@ import { buttonClass } from './components/ui/tokens'
 
 // Route-level chunks: the login shell stays small and clinical/owner surfaces
 // are fetched only after the server confirms the session and permission.
+const ActivateAccountPage = lazy(() =>
+  import('./pages/ActivateAccountPage').then((module) => ({ default: module.ActivateAccountPage })),
+)
+const BillingUnavailablePage = lazy(() =>
+  import('./pages/BillingUnavailablePage').then((module) => ({ default: module.BillingUnavailablePage })),
+)
+const ClinicSelectorPage = lazy(() =>
+  import('./pages/ClinicSelectorPage').then((module) => ({ default: module.ClinicSelectorPage })),
+)
 const ClinicSettingsPage = lazy(() =>
   import('./pages/ClinicSettingsPage').then((module) => ({ default: module.ClinicSettingsPage })),
 )
@@ -131,16 +140,29 @@ function AppRoutes() {
 
   useEffect(() => {
     if (status === 'loading') return
-    if (status === 'authenticated' && me && route === 'login') {
-      window.location.hash = hashForRoute(landingRoute(me))
+    if (status === 'authenticated' && me) {
+      if (route === 'login' || route === 'activate') {
+        window.location.hash = hashForRoute(landingRoute(me))
+      }
       return
     }
-    if (status !== 'authenticated' && route !== 'login') {
+    if (route !== 'login' && route !== 'activate') {
       window.location.hash = hashForRoute('login')
     }
   }, [status, me, route])
 
   if (status === 'loading') return <LoadingScreen />
+
+  if (route === 'activate') {
+    if (status === 'authenticated' && me) return <LoadingScreen />
+    return (
+      <ActivateAccountPage
+        kind={query.kind}
+        token={query.token}
+        onDone={() => navigate('login')}
+      />
+    )
+  }
 
   if (status !== 'authenticated' || !me) {
     return <LoginPage onLogin={(authenticated) => navigate(landingRoute(authenticated))} />
@@ -199,6 +221,14 @@ function AppRoutes() {
 
   if (route === 'settings') {
     return <ClinicSettingsPage navigate={navigate} />
+  }
+
+  if (route === 'billing') {
+    return <BillingUnavailablePage />
+  }
+
+  if (route === 'clinics') {
+    return <ClinicSelectorPage navigate={navigate} />
   }
 
   return <LoginPage onLogin={(authenticated) => navigate(landingRoute(authenticated))} />

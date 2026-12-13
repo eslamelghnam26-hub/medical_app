@@ -6,15 +6,18 @@ import type { Me } from './types'
 // controlled ownerClinician capability to be present in tenantPermissions.
 const TENANT_ROUTE_PERMISSIONS: Record<AppRoute, readonly string[] | null> = {
   login: null,
+  activate: null,
   owner: null,
   portal: null,
   dashboard: ['tenant.encounters.create', 'tenant.encounters.support'],
   reception: ['tenant.appointments.read'],
-  patients: ['tenant.patients.read'],
+  patients: ['tenant.patients.directory.read', 'tenant.patients.read'],
   record: ['tenant.encounters.sign'],
   prescriptions: ['tenant.prescriptions.read', 'tenant.prescriptions.sign'],
   labs: ['tenant.labs.read'],
+  billing: ['tenant.billing.view'],
   settings: ['tenant.settings.manage'],
+  clinics: null,
 }
 
 function hasAnyTenantPermission(me: Me, route: AppRoute): boolean {
@@ -27,12 +30,15 @@ function hasAnyTenantPermission(me: Me, route: AppRoute): boolean {
 export function landingRoute(me: Me): AppRoute {
   if (me.scope === 'platform' && me.mfa.verifiedInSession) return 'owner'
   if (me.scope === 'patient_portal') return 'portal'
-  if (me.scope === 'tenant_staff' && me.activeTenantId && !me.mfa.enrollmentRequired) {
+  if (me.scope === 'tenant_staff' && !me.mfa.enrollmentRequired) {
+    if (!me.activeTenantId) return me.memberships.length > 0 ? 'clinics' : 'login'
+    if (me.landing === 'billing' && canAccess('billing', me)) return 'billing'
     if (me.landing === 'reception' && canAccess('reception', me)) return 'reception'
     if (me.landing === 'settings' && canAccess('settings', me)) return 'settings'
     if (canAccess('dashboard', me)) return 'dashboard'
     if (canAccess('reception', me)) return 'reception'
     if (canAccess('patients', me)) return 'patients'
+    if (canAccess('billing', me)) return 'billing'
     if (canAccess('settings', me)) return 'settings'
   }
   return 'login'
@@ -45,9 +51,12 @@ export function hasPlatformPermission(me: Me | null, code: string): boolean {
 
 export function canAccess(route: AppRoute, me: Me | null): boolean {
   if (!me) return false
-  if (route === 'login') return true
+  if (route === 'login' || route === 'activate') return true
   if (route === 'owner') return me.scope === 'platform' && me.mfa.verifiedInSession
   if (route === 'portal') return me.scope === 'patient_portal'
+  if (route === 'clinics') {
+    return me.scope === 'tenant_staff' && !me.activeTenantId && me.memberships.length > 0 && !me.mfa.enrollmentRequired
+  }
 
   if (me.scope !== 'tenant_staff' || !me.activeTenantId || me.mfa.enrollmentRequired) return false
   return hasAnyTenantPermission(me, route)

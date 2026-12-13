@@ -218,6 +218,10 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
     preferencesJson: '{}',
     reason: '',
   })
+  const [clinicModeForm, setClinicModeForm] = useState<{
+    clinicMode: 'solo' | 'multi'
+    reason: string
+  }>({ clinicMode: 'multi', reason: '' })
   const [branchForm, setBranchForm] = useState({ name: '', code: '', address: '', phone: '', reason: '' })
   const [departmentForm, setDepartmentForm] = useState({ name: '', branchId: '', description: '', reason: '' })
   const [inviteForm, setInviteForm] = useState({
@@ -280,6 +284,10 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
       const loadedSettings = settledValue(settingsResult)
       setSettings(loadedSettings)
       if (loadedSettings) {
+        setClinicModeForm((current) => ({
+          ...current,
+          clinicMode: loadedSettings.profile.clinicMode,
+        }))
         setProfileForm((current) => ({
           ...current,
           displayName: current.displayName || loadedSettings.profile.displayName,
@@ -419,57 +427,106 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
   )
 
   const profileSection = () => (
-    <Card title="بيانات المنشأة وإعدادات العمل" description="تُحفظ الحقول المسموح فقط؛ بيانات المنصة و حالة الاشتراك لا تُعدّل من هنا.">
-      {!canViewSettings ? (
-        renderDenied('tenant.settings.view')
-      ) : (
-        <form
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3"
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (!requireReason(profileForm.reason)) return
-            let workingHours: unknown
-            let preferences: unknown
-            try {
-              workingHours = JSON.parse(profileForm.hoursJson)
-              preferences = JSON.parse(profileForm.preferencesJson)
-            } catch {
-              setAnnouncement('صيغة ساعات العمل أو التفضيلات غير صالحة (JSON).')
-              return
-            }
-            if (!Array.isArray(workingHours)) {
-              setAnnouncement('ساعات العمل يجب أن تكون قائمة JSON.')
-              return
-            }
-            const payload: UpdateSettingsInput = { reason: profileForm.reason }
-            if (profileForm.displayName.trim()) payload.displayName = profileForm.displayName.trim()
-            const contact: Record<string, string> = {}
-            if (profileForm.email.trim()) contact.email = profileForm.email.trim()
-            if (profileForm.phone.trim()) contact.phone = profileForm.phone.trim()
-            if (profileForm.city.trim()) contact.city = profileForm.city.trim()
-            if (profileForm.addressLine1.trim()) contact.addressLine1 = profileForm.addressLine1.trim()
-            if (profileForm.brandColor.trim()) contact.brandColor = profileForm.brandColor.trim()
-            if (Object.keys(contact).length > 0) payload.contact = contact
-            payload.workingHours = workingHours as ClinicSettings['workingHours']
-            payload.preferences = preferences as Record<string, unknown>
-            void run(() => clinicApi.updateSettings(payload), 'تم حفظ إعدادات العيادة.')
-          }}
-        >
-          <Field label="اسم العيادة" value={profileForm.displayName} onChange={(value) => setProfileForm({ ...profileForm, displayName: value })} error={fieldErrors.displayName} />
-          <Field label="البريد الرسمي" type="email" value={profileForm.email} onChange={(value) => setProfileForm({ ...profileForm, email: value })} error={fieldErrors.email} />
-          <Field label="الهاتف" value={profileForm.phone} onChange={(value) => setProfileForm({ ...profileForm, phone: value })} error={fieldErrors.phone} />
-          <Field label="المدينة" value={profileForm.city} onChange={(value) => setProfileForm({ ...profileForm, city: value })} />
-          <Field label="العنوان" value={profileForm.addressLine1} onChange={(value) => setProfileForm({ ...profileForm, addressLine1: value })} />
-          <Field label="لون العلامة" value={profileForm.brandColor} onChange={(value) => setProfileForm({ ...profileForm, brandColor: value })} />
-          <Field label="ساعات العمل (JSON)" value={profileForm.hoursJson} onChange={(value) => setProfileForm({ ...profileForm, hoursJson: value })} textarea />
-          <Field label="التفضيلات (JSON)" value={profileForm.preferencesJson} onChange={(value) => setProfileForm({ ...profileForm, preferencesJson: value })} textarea />
-          <Field label="سبب التعديل" value={profileForm.reason} onChange={(value) => setProfileForm({ ...profileForm, reason: value })} error={fieldErrors.reason} />
-          <div className="flex items-end">
-            {canManageSettings ? <SubmitButton label="حفظ البيانات" busy={busy} /> : <span className="text-xs text-slate-700">للقراءة فقط</span>}
-          </div>
-        </form>
-      )}
-    </Card>
+    <div className="flex flex-col gap-4">
+      <Card title="بيانات المنشأة وإعدادات العمل" description="تُحفظ الحقول المسموح فقط؛ بيانات المنصة و حالة الاشتراك لا تُعدّل من هنا.">
+        {!canViewSettings ? (
+          renderDenied('tenant.settings.view')
+        ) : (
+          <form
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!requireReason(profileForm.reason)) return
+              let workingHours: unknown
+              let preferences: unknown
+              try {
+                workingHours = JSON.parse(profileForm.hoursJson)
+                preferences = JSON.parse(profileForm.preferencesJson)
+              } catch {
+                setAnnouncement('صيغة ساعات العمل أو التفضيلات غير صالحة (JSON).')
+                return
+              }
+              if (!Array.isArray(workingHours)) {
+                setAnnouncement('ساعات العمل يجب أن تكون قائمة JSON.')
+                return
+              }
+              const payload: UpdateSettingsInput = { reason: profileForm.reason }
+              if (profileForm.displayName.trim()) payload.displayName = profileForm.displayName.trim()
+              const contact: Record<string, string> = {}
+              if (profileForm.email.trim()) contact.email = profileForm.email.trim()
+              if (profileForm.phone.trim()) contact.phone = profileForm.phone.trim()
+              if (profileForm.city.trim()) contact.city = profileForm.city.trim()
+              if (profileForm.addressLine1.trim()) contact.addressLine1 = profileForm.addressLine1.trim()
+              if (profileForm.brandColor.trim()) contact.brandColor = profileForm.brandColor.trim()
+              if (Object.keys(contact).length > 0) payload.contact = contact
+              payload.workingHours = workingHours as ClinicSettings['workingHours']
+              payload.preferences = preferences as Record<string, unknown>
+              void run(() => clinicApi.updateSettings(payload), 'تم حفظ إعدادات العيادة.')
+            }}
+          >
+            <Field label="اسم العيادة" value={profileForm.displayName} onChange={(value) => setProfileForm({ ...profileForm, displayName: value })} error={fieldErrors.displayName} />
+            <Field label="البريد الرسمي" type="email" value={profileForm.email} onChange={(value) => setProfileForm({ ...profileForm, email: value })} error={fieldErrors.email} />
+            <Field label="الهاتف" value={profileForm.phone} onChange={(value) => setProfileForm({ ...profileForm, phone: value })} error={fieldErrors.phone} />
+            <Field label="المدينة" value={profileForm.city} onChange={(value) => setProfileForm({ ...profileForm, city: value })} />
+            <Field label="العنوان" value={profileForm.addressLine1} onChange={(value) => setProfileForm({ ...profileForm, addressLine1: value })} />
+            <Field label="لون العلامة" value={profileForm.brandColor} onChange={(value) => setProfileForm({ ...profileForm, brandColor: value })} />
+            <Field label="ساعات العمل (JSON)" value={profileForm.hoursJson} onChange={(value) => setProfileForm({ ...profileForm, hoursJson: value })} textarea />
+            <Field label="التفضيلات (JSON)" value={profileForm.preferencesJson} onChange={(value) => setProfileForm({ ...profileForm, preferencesJson: value })} textarea />
+            <Field label="سبب التعديل" value={profileForm.reason} onChange={(value) => setProfileForm({ ...profileForm, reason: value })} error={fieldErrors.reason} />
+            <div className="flex items-end">
+              {canManageSettings ? <SubmitButton label="حفظ البيانات" busy={busy} /> : <span className="text-xs text-slate-700">للقراءة فقط</span>}
+            </div>
+          </form>
+        )}
+      </Card>
+      <Card title="نمط العيادة" description="وضع Solo يسمح للمالك بالعمل كطبيب فقط عند وجود ملف طبيب نشط مرتبط وتفعيل الصلاحية من المنصة. التحويل إلى Multi يوقف صلاحية المالك السريرية دون حذف أي سجل.">
+        {!canViewSettings ? (
+          renderDenied('tenant.settings.view')
+        ) : (
+          <form
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!requireReason(clinicModeForm.reason)) return
+              void run(
+                () =>
+                  clinicApi.changeClinicMode({
+                    clinicMode: clinicModeForm.clinicMode,
+                    reason: clinicModeForm.reason,
+                  }),
+                clinicModeForm.clinicMode === 'solo'
+                  ? 'تم تفعيل نمط العيادة الفردية.'
+                  : 'تم تفعيل نمط العيادة المتعددة.',
+              )
+            }}
+          >
+            <SelectField
+              label="النمط الحالي"
+              value={clinicModeForm.clinicMode}
+              onChange={(value) =>
+                setClinicModeForm({ ...clinicModeForm, clinicMode: value as 'solo' | 'multi' })
+              }
+              options={[
+                { value: 'multi', label: 'Multi — أطباء متعددون' },
+                { value: 'solo', label: 'Solo — المالك يعمل كطبيب' },
+              ]}
+            />
+            <Field
+              label="سبب التغيير"
+              value={clinicModeForm.reason}
+              onChange={(value) => setClinicModeForm({ ...clinicModeForm, reason: value })}
+            />
+            <div className="flex items-end">
+              {canManageSettings ? (
+                <SubmitButton label="تغيير نمط العيادة" busy={busy} />
+              ) : (
+                <span className="text-xs text-slate-700">للقراءة فقط</span>
+              )}
+            </div>
+          </form>
+        )}
+      </Card>
+    </div>
   )
 
   const branchesSection = () => (

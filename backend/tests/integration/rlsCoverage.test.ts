@@ -45,7 +45,9 @@ const TENANT_OWNED_TABLES = [
 // tenant-application tables. They are intentionally not under tenant RLS.
 const PLATFORM_OWNED_TENANT_TABLES = [
   'account_activations',
+  'auth_events',
   'subscription_history',
+  'tenant_clinic_mode_history',
   'tenant_status_history',
   'tenant_subscriptions',
   'tenants',

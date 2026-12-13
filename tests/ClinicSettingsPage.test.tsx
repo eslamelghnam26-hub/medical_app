@@ -16,6 +16,7 @@ vi.mock('../src/lib/clinicApi', () => ({
   clinicApi: {
     getSettings: vi.fn(),
     updateSettings: vi.fn(),
+    changeClinicMode: vi.fn(),
     listBranches: vi.fn(),
     getBranch: vi.fn(),
     createBranch: vi.fn(),
@@ -79,6 +80,7 @@ const settings: ClinicSettings = {
     timezone: 'Asia/Riyadh',
     currencyCode: 'SAR',
     countryCode: 'SA',
+    clinicMode: 'multi',
   },
   contact: {
     email: 'real@synthetic.example',
@@ -271,6 +273,10 @@ function setDefaults() {
     doctorProfile: null,
   })
   vi.mocked(clinicApi.updateSettings).mockResolvedValue(settings)
+  vi.mocked(clinicApi.changeClinicMode).mockResolvedValue({
+    ...settings,
+    profile: { ...settings.profile, clinicMode: 'solo' },
+  })
   vi.mocked(clinicApi.createDoctor).mockResolvedValue(doctors[0]!)
   vi.mocked(clinicApi.changeBranchStatus).mockResolvedValue(branches[1]!)
   vi.mocked(clinicApi.inviteStaff).mockResolvedValue({
@@ -321,6 +327,31 @@ describe('ClinicSettingsPage', () => {
     await waitFor(() => expect(clinicApi.updateSettings).toHaveBeenCalledTimes(1))
     expect(clinicApi.updateSettings).toHaveBeenCalledWith(expect.objectContaining({ reason: 'Synthetic approved update' }))
     await waitFor(() => expect(screen.getAllByText('تم حفظ إعدادات العيادة.')[0]).toBeInTheDocument())
+  })
+
+  it('changes clinic mode only with an audited reason and explains the authority transition', async () => {
+    setHash('settings')
+    renderPage()
+    await waitFor(() => expect(screen.getByLabelText('النمط الحالي')).toHaveValue('multi'))
+
+    fireEvent.click(screen.getByRole('button', { name: 'تغيير نمط العيادة' }))
+    expect(screen.getAllByText(/يجب إدخال سبب واضح/)[0]).toBeInTheDocument()
+    expect(clinicApi.changeClinicMode).not.toHaveBeenCalled()
+
+    fireEvent.change(screen.getByLabelText('النمط الحالي'), { target: { value: 'solo' } })
+    fireEvent.change(screen.getByLabelText('سبب التغيير'), {
+      target: { value: 'Synthetic solo clinic authorization' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'تغيير نمط العيادة' }))
+
+    await waitFor(() => expect(clinicApi.changeClinicMode).toHaveBeenCalledTimes(1))
+    expect(clinicApi.changeClinicMode).toHaveBeenCalledWith({
+      clinicMode: 'solo',
+      reason: 'Synthetic solo clinic authorization',
+    })
+    await waitFor(() =>
+      expect(screen.getAllByText('تم تفعيل نمط العيادة الفردية.')[0]).toBeInTheDocument(),
+    )
   })
 
   it('rejects invalid working-hours JSON before calling the API', async () => {

@@ -2,8 +2,13 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildFrontendCsp } from '../src/lib/frontendCsp'
+import { buildFrontendSecurityHeaders } from '../src/lib/staticSecurityHeaders'
 
 const html = readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8')
+const productionEnv = readFileSync(path.resolve(process.cwd(), '.env.production'), 'utf8')
+const productionApiUrl = productionEnv.match(/^VITE_API_BASE_URL=(.+)$/m)?.[1]?.trim()
+const productionCsp = buildFrontendCsp({ apiBaseUrl: productionApiUrl })
+const wasmerConfig = readFileSync(path.resolve(process.cwd(), 'settings', 'config.toml'), 'utf8')
 
 describe('frontend document CSP', () => {
   it('uses the generated CSP placeholder and no external font hosts', () => {
@@ -38,5 +43,26 @@ describe('frontend document CSP', () => {
     const strict = buildFrontendCsp({ additionalConnectOrigins: ['https://cdn.example.test'] })
     expect(strict).toContain("connect-src 'self' https://cdn.example.test")
     expect(strict).not.toContain('unsafe-inline')
+  })
+
+  it('builds real HTTP security headers without relaxing the document CSP', () => {
+    const headers = Object.fromEntries(
+      buildFrontendSecurityHeaders({ apiBaseUrl: productionApiUrl }).map(({ name, value }) => [name, value]),
+    )
+    expect(headers['Content-Security-Policy']).toBe(productionCsp)
+    expect(headers['Strict-Transport-Security']).toBe('max-age=63072000; includeSubDomains')
+    expect(headers['X-Frame-Options']).toBe('DENY')
+    expect(headers['X-Content-Type-Options']).toBe('nosniff')
+    expect(headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
+    expect(headers['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()')
+    expect(headers['Content-Security-Policy']).not.toContain('unsafe-inline')
+  })
+
+  it('keeps the Wasmer static-host header config in sync with the production API origin', () => {
+    expect(wasmerConfig).toContain(`Content-Security-Policy = "${productionCsp}"`)
+    expect(wasmerConfig).toContain('Strict-Transport-Security = "max-age=63072000; includeSubDomains"')
+    expect(wasmerConfig).toContain('X-Frame-Options = "DENY"')
+    expect(wasmerConfig).toContain('X-Content-Type-Options = "nosniff"')
+    expect(wasmerConfig).toContain('directory-listing = false')
   })
 })

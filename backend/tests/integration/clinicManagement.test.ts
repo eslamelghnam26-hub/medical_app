@@ -279,13 +279,28 @@ describe('Phase 5 tenant clinic management', () => {
     )
     expect(roleGrants.rows[0]?.total).toBe('0')
 
-    await db.pools.migration.query('UPDATE tenants SET owner_clinician_enabled = true WHERE tenant_id = $1', [tenantId])
+    await db.pools.migration.query(
+      `INSERT INTO doctors (tenant_id, user_id, license_number, display_name, status)
+       VALUES ($1, $2, 'PHASE5-OWNER-LIC', 'Synthetic Phase5 Owner', 'active')`,
+      [tenantId, ownerUserId],
+    )
+    await db.pools.migration.query(
+      "UPDATE tenants SET owner_clinician_enabled = true, clinic_mode = 'solo' WHERE tenant_id = $1",
+      [tenantId],
+    )
     const enabled = await getJson(app, ownerJar, '/api/v1/auth/me')
     expect(enabled.statusCode).toBe(200)
     const enabledMe = (await body(enabled)) as AuthMeBody
     expect(enabledMe.permissions.tenantPermissions).toEqual(expect.arrayContaining(clinicalPermissions))
 
-    await db.pools.migration.query('UPDATE tenants SET owner_clinician_enabled = false WHERE tenant_id = $1', [tenantId])
+    await db.pools.migration.query('DELETE FROM doctors WHERE tenant_id = $1 AND user_id = $2', [
+      tenantId,
+      ownerUserId,
+    ])
+    await db.pools.migration.query(
+      "UPDATE tenants SET owner_clinician_enabled = false, clinic_mode = 'multi' WHERE tenant_id = $1",
+      [tenantId],
+    )
     const disabled = await getJson(app, ownerJar, '/api/v1/auth/me')
     const disabledMe = (await body(disabled)) as AuthMeBody
     expect(disabledMe.permissions.tenantPermissions).not.toEqual(
@@ -612,6 +627,66 @@ describe('Phase 5 tenant clinic management', () => {
     })
     expect(directActivate.statusCode).toBe(409)
     expect(directActivate.json().code).toBe('INVALID_MEMBERSHIP_TRANSITION')
+  })
+
+  it('activates synthetic doctor and accountant roles with least-privilege landings', async () => {
+    const activeDoctorEmail = 'phase5.active.doctor@synthetic.example'
+    const activeAccountantEmail = 'phase5.active.accountant@synthetic.example'
+    const doctorInvite = await postJson(app, ownerJar, '/api/v1/tenant/staff/invitations', {
+      fullName: 'Synthetic Active Doctor',
+      email: activeDoctorEmail,
+      role: 'doctor',
+      reason: 'Synthetic multi-role doctor activation',
+    })
+    expect(doctorInvite.statusCode).toBe(201)
+    const doctorUserId = await activateInvitation(doctorInvite)
+    const accountantInvite = await postJson(app, ownerJar, '/api/v1/tenant/staff/invitations', {
+      fullName: 'Synthetic Active Accountant',
+      email: activeAccountantEmail,
+      role: 'accountant',
+      reason: 'Synthetic multi-role accountant activation',
+    })
+    expect(accountantInvite.statusCode).toBe(201)
+    const accountantUserId = await activateInvitation(accountantInvite)
+
+    const memberships = await db.pools.migration.query<{ roleName: string; status: string }>(
+      `SELECT r.name AS "roleName", tm.status
+         FROM tenant_memberships tm
+         JOIN roles r ON r.role_id = tm.role_id
+        WHERE tm.tenant_id = $1 AND tm.user_id = ANY($2::uuid[])`,
+      [tenantId, [doctorUserId, accountantUserId]],
+    )
+    expect(memberships.rows.sort((a, b) => a.roleName.localeCompare(b.roleName))).toEqual([
+      { roleName: 'accountant', status: 'active' },
+      { roleName: 'doctor', status: 'active' },
+    ])
+
+    const doctorJar = await loginStaff(activeDoctorEmail)
+    const doctorMe = await body(await getJson(app, doctorJar, '/api/v1/auth/me'))
+    expect(doctorMe.landing).toBe('dashboard')
+    expect((doctorMe.permissions as { tenantPermissions: string[] }).tenantPermissions).toEqual(
+      expect.arrayContaining(['tenant.encounters.create', 'tenant.patients.directory.read']),
+    )
+
+    const accountantJar = await loginStaff(activeAccountantEmail)
+    const accountantMe = await body(await getJson(app, accountantJar, '/api/v1/auth/me'))
+    expect(accountantMe.landing).toBe('billing')
+    const accountantPermissions = (accountantMe.permissions as { tenantPermissions: string[] })
+      .tenantPermissions
+    expect(accountantPermissions).toEqual(
+      expect.arrayContaining(['tenant.billing.view']),
+    )
+    expect(accountantPermissions).not.toContain('tenant.patients.read')
+
+    const receptionistJar = await loginStaff(receptionistEmail)
+    const receptionistMe = await body(await getJson(app, receptionistJar, '/api/v1/auth/me'))
+    expect(receptionistMe.landing).toBe('reception')
+    const receptionistPermissions = (receptionistMe.permissions as { tenantPermissions: string[] })
+      .tenantPermissions
+    expect(receptionistPermissions).toEqual(
+      expect.arrayContaining(['tenant.patients.directory.read']),
+    )
+    expect(receptionistPermissions).not.toContain('tenant.patients.read')
   })
 
   it('keeps multi-clinic users isolated and ignores X-Tenant-Id hints', async () => {

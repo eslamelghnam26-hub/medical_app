@@ -15,7 +15,7 @@ const productionEnv = () => ({
   HOST: '0.0.0.0',
   CORS_ORIGIN: 'https://app.example.com',
   COOKIE_SECURE: 'true',
-  TRUST_PROXY: 'true',
+  TRUST_PROXY: 'uniquelocal',
   SEED_ALLOWED: 'false',
   PORTAL_OTP_MODE: 'disabled',
   SESSION_PEPPER: Buffer.alloc(32, 1).toString('base64'),
@@ -76,5 +76,13 @@ describe('environment validation', () => {
         DATABASE_URL: 'postgresql://eyadaty_tenant_app:change-me-tenant@127.0.0.1:5432/eyadaty_dev',
       }).success,
     ).toBe(false)
+  })
+
+  it('accepts only scoped proxy trust settings, never a blanket true or /0', () => {
+    expect(envSchema.safeParse({ ...rawEnv(), TRUST_PROXY: 'true' }).success).toBe(false)
+    expect(envSchema.safeParse({ ...rawEnv(), TRUST_PROXY: '0.0.0.0/0' }).success).toBe(false)
+    expect(envSchema.safeParse({ ...rawEnv(), TRUST_PROXY: '::/0' }).success).toBe(false)
+    expect(envSchema.safeParse({ ...rawEnv(), TRUST_PROXY: 'loopback' }).success).toBe(true)
+    expect(envSchema.safeParse({ ...rawEnv(), TRUST_PROXY: '10.0.0.0/8,192.168.0.0/16' }).success).toBe(true)
   })
 })

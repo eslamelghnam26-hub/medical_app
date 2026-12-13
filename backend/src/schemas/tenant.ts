@@ -97,6 +97,11 @@ export const updateBranchBodySchema = z
     'At least one editable branch field is required',
   )
 
+export const changeClinicModeBodySchema = z.strictObject({
+  clinicMode: z.enum(['solo', 'multi']),
+  reason,
+})
+
 export const changeBranchStatusBodySchema = z.strictObject({ status: branchStatus, reason })
 export const assignBodySchema = z.strictObject({ id: uuid, reason })
 
@@ -198,6 +203,7 @@ export type UpdateSettingsInput = z.infer<typeof updateSettingsBodySchema>
 export type CreateBranchInput = z.infer<typeof createBranchBodySchema>
 export type UpdateBranchInput = z.infer<typeof updateBranchBodySchema>
 export type ChangeBranchStatusInput = z.infer<typeof changeBranchStatusBodySchema>
+export type ChangeClinicModeInput = z.infer<typeof changeClinicModeBodySchema>
 export type AssignInput = z.infer<typeof assignBodySchema>
 export type CreateDepartmentInput = z.infer<typeof createDepartmentBodySchema>
 export type UpdateDepartmentInput = z.infer<typeof updateDepartmentBodySchema>

@@ -6,6 +6,7 @@ import {
   assignBodySchema,
   branchParamSchema,
   changeBranchStatusBodySchema,
+  changeClinicModeBodySchema,
   changeDepartmentStatusBodySchema,
   changeStaffStatusBodySchema,
   createBranchBodySchema,
@@ -41,6 +42,9 @@ export function createClinicRoutes(context: AuthContext, service: ClinicService)
     app.get('/tenant/settings', viewSettings, async (request) => service.getSettings(request))
     app.patch('/tenant/settings', manageSettings, async (request) =>
       service.updateSettings(request, parseOrThrow(updateSettingsBodySchema, request.body)),
+    )
+    app.post('/tenant/settings/clinic-mode', manageSettings, async (request) =>
+      service.changeClinicMode(request, parseOrThrow(changeClinicModeBodySchema, request.body)),
     )
 
     app.get('/tenant/branches', viewSettings, async (request) =>

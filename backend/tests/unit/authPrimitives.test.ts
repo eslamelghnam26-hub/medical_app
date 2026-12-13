@@ -55,7 +55,9 @@ describe('permission model', () => {
     expect(PLATFORM_ROLE_PERMISSIONS.platform_owner).toContain('platform.payments.manage')
     expect(PLATFORM_ROLE_PERMISSIONS.platform_owner).toContain('platform.support.manage')
     expect(PLATFORM_ROLE_PERMISSIONS.platform_super_admin).not.toContain('platform.payments.manage')
-    expect(PLATFORM_ROLE_PERMISSIONS.platform_super_admin).not.toContain('platform.support.manage')
+    expect(PLATFORM_ROLE_PERMISSIONS.platform_super_admin).toContain('platform.support.manage')
+    expect(PLATFORM_ROLE_PERMISSIONS.platform_super_admin).not.toContain('platform.plans.manage')
+    expect(PLATFORM_ROLE_PERMISSIONS.platform_super_admin).not.toContain('platform.subscriptions.manage')
   })
 
   it('applies deny overrides with deny winning', () => {

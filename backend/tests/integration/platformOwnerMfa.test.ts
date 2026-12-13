@@ -87,7 +87,7 @@ describe('Platform Owner bootstrap and MFA', () => {
     const ownerCodes = roleCodes.rows.filter((row) => row.roleName === 'platform_owner').map((row) => row.code)
     const superAdminCodes = roleCodes.rows.filter((row) => row.roleName === 'platform_super_admin').map((row) => row.code)
     expect(ownerCodes.sort()).toEqual(['platform.payments.manage', 'platform.support.manage'])
-    expect(superAdminCodes).toEqual([])
+    expect(superAdminCodes).toEqual(['platform.support.manage'])
 
     await expect(
       bootstrapPlatformOwner(db.pools.migration, env, {
@@ -259,6 +259,121 @@ describe('Platform Owner bootstrap and MFA', () => {
       code,
     })
     expect(replay.statusCode).toBe(401)
+  })
+
+  it('invites a support-only Super Admin, activates the hashed token, and denies billing management', async () => {
+    const ownerJar = new CookieJar()
+    const login = await postJson(app, ownerJar, '/api/v1/auth/login', {
+      identifier: ownerIdentifier,
+      password: ownerPassword,
+    })
+    const challengeId = login.json().challengeId as string
+    const unusedRecoveryCode = recoveryCodes.find((code) => !usedRecoveryCodes.has(code))
+    let verified
+    if (unusedRecoveryCode) {
+      usedRecoveryCodes.add(unusedRecoveryCode)
+      verified = await postJson(app, ownerJar, '/api/v1/auth/mfa/verify', {
+        challengeId,
+        recoveryCode: unusedRecoveryCode,
+      })
+    } else {
+      await waitForNextTotpStep()
+      const stored = await db.pools.migration.query<{ secretEncrypted: string }>(
+        'SELECT secret_encrypted AS "secretEncrypted" FROM mfa_totp LIMIT 1',
+      )
+      const { decryptSecret } = await import('../../src/lib/crypto.js')
+      const secret = decryptSecret(stored.rows[0]!.secretEncrypted, env.MFA_ENCRYPTION_KEY)
+      verified = await postJson(app, ownerJar, '/api/v1/auth/mfa/verify', {
+        challengeId,
+        code: generateTotpCode(secret),
+      })
+    }
+    expect(verified.statusCode).toBe(200)
+
+    const email = `support.admin.${Date.now()}@synthetic.example`
+    const invitation = await postJson(app, ownerJar, '/api/v1/platform/admins/invite', {
+      fullName: 'Synthetic Support Admin',
+      email,
+      role: 'platform_super_admin',
+      reason: 'Synthetic support administrator invitation',
+    })
+    expect(invitation.statusCode).toBe(201)
+    const activationToken = invitation.json().activationToken as string
+    expect(activationToken.length).toBeGreaterThanOrEqual(40)
+    const storedInvitation = await db.pools.migration.query<{
+      tokenHash: string
+      roleName: string
+      invitedByAdminId: string | null
+    }>(
+      `SELECT token_hash AS "tokenHash", role_name AS "roleName", invited_by_admin_id AS "invitedByAdminId"
+         FROM platform_admin_invitations WHERE invitation_id = $1`,
+      [invitation.json().invitationId],
+    )
+    expect(storedInvitation.rows[0]?.tokenHash).not.toContain(activationToken)
+    expect(storedInvitation.rows[0]?.roleName).toBe('platform_super_admin')
+    expect(storedInvitation.rows[0]?.invitedByAdminId).toBeTruthy()
+
+    const activated = await postJson(app, new CookieJar(), '/api/v1/platform/admins/activate', {
+      token: activationToken,
+      password: 'Synthetic-Admin-Pass-2026!',
+    })
+    expect(activated.statusCode).toBe(200)
+    expect(activated.json().role).toBe('platform_super_admin')
+    const adminRow = await db.pools.migration.query<{
+      roleName: string
+      status: string
+      mfaRequired: boolean
+      grantedByAdminId: string | null
+    }>(
+      `SELECT role_name AS "roleName", status, mfa_required AS "mfaRequired",
+              granted_by_admin_id AS "grantedByAdminId"
+         FROM platform_admins WHERE user_id = $1`,
+      [activated.json().userId],
+    )
+    expect(adminRow.rows[0]).toMatchObject({
+      roleName: 'platform_super_admin',
+      status: 'active',
+      mfaRequired: true,
+    })
+    expect(adminRow.rows[0]?.grantedByAdminId).toBeTruthy()
+
+    const replay = await postJson(app, new CookieJar(), '/api/v1/platform/admins/activate', {
+      token: activationToken,
+      password: 'Synthetic-Admin-Pass-2026!',
+    })
+    expect(replay.statusCode).toBe(401)
+
+    const adminJar = new CookieJar()
+    const adminLogin = await postJson(app, adminJar, '/api/v1/auth/login', {
+      identifier: email,
+      password: 'Synthetic-Admin-Pass-2026!',
+    })
+    expect(adminLogin.statusCode).toBe(200)
+    expect(adminLogin.json().mfaEnrollmentRequired).toBe(true)
+    const enrollment = await postJson(app, adminJar, '/api/v1/auth/mfa/totp/enroll', {})
+    expect(enrollment.statusCode).toBe(200)
+    const activation = await postJson(app, adminJar, '/api/v1/auth/mfa/totp/activate', {
+      code: generateTotpCode(enrollment.json().secret as string),
+    })
+    expect(activation.statusCode).toBe(200)
+
+    const context = await getJson(app, adminJar, '/api/v1/platform/context')
+    expect(context.statusCode).toBe(200)
+    expect(context.json().permissions).toContain('platform.support.manage')
+    expect(context.json().permissions).not.toContain('platform.payments.manage')
+    expect((await getJson(app, adminJar, '/api/v1/platform/plans')).statusCode).toBe(200)
+    const blocked = await postJson(app, adminJar, '/api/v1/platform/plans', {
+      code: `blocked-${Date.now()}`,
+      name: 'Synthetic blocked plan',
+      billingInterval: 'monthly',
+      priceMinor: 1000,
+      currencyCode: 'SAR',
+      trialDays: 0,
+      features: [],
+      limits: {},
+      reason: 'Synthetic Super Admin billing denial',
+    })
+    expect(blocked.statusCode).toBe(403)
   })
 
   it('does not expose privileged navigation data to a forged tenant hint', async () => {

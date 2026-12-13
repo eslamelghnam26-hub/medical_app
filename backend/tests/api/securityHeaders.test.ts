@@ -24,7 +24,20 @@ describe('API security headers', () => {
     expect(response.headers['referrer-policy']).toBe('strict-origin-when-cross-origin')
     expect(response.headers['x-frame-options']).toBe('DENY')
     expect(response.headers['content-security-policy']).toContain("default-src 'none'")
+    expect(response.headers['cache-control']).toBe('no-store')
     expect(response.headers['strict-transport-security']).toBeUndefined()
+  })
+
+  it('marks error responses as non-cacheable too', async () => {
+    const app = await buildApp({
+      config: testEnv(),
+      checkDependencies: async () => ({ database: 'ok' as const }),
+    })
+    apps.push(app)
+
+    const response = await app.inject({ method: 'GET', url: '/api/v1/not-found' })
+    expect(response.statusCode).toBe(404)
+    expect(response.headers['cache-control']).toBe('no-store')
   })
 
   it('adds HSTS only when explicitly configured for production', async () => {

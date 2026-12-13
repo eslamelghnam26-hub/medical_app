@@ -18,7 +18,8 @@ export function useClinicIdentity() {
 
   const settings = settingsResource.state.data ?? null
   const branches = branchesResource.state.data?.items ?? []
-  const membershipBranchId = me?.memberships[0]?.branchId ?? null
+  const membershipBranchId =
+    me?.memberships.find((membership) => membership.tenantId === me.activeTenantId)?.branchId ?? null
   const branch =
     branches.find((item) => item.id === membershipBranchId && item.status === 'active') ??
     branches.find((item) => item.isMain && item.status === 'active') ??

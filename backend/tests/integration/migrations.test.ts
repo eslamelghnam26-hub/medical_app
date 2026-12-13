@@ -278,6 +278,7 @@ describe('0008 clinical hardening migration', () => {
       '0012_phase10_hardening.sql',
       '0013_actor_context_hardening.sql',
       '0014_supabase_platform_rls.sql',
+      '0015_access_closure.sql',
     ])
   })
 
@@ -848,5 +849,159 @@ describe('0008 clinical hardening migration', () => {
         [tenantId, billingInvoiceId, 'Synthetic excessive refund', `phase9-refund-2-${Date.now()}`],
       ),
     ).rejects.toThrow(/Refund exceeds paid invoice amount/)
+  })
+
+  it('0015 closes least-privilege patient access and platform-admin separation', async () => {
+    const receptionistPermissions = await db.pools.migration.query<{ code: string }>(
+      `SELECT p.code FROM roles r
+         JOIN role_permissions rp ON rp.role_id = r.role_id
+         JOIN permissions p ON p.permission_id = rp.permission_id
+        WHERE r.scope = 'tenant' AND r.name = 'receptionist'
+          AND p.code IN ('tenant.patients.read', 'tenant.patients.directory.read',
+                         'tenant.patients.clinical_record.read', 'tenant.patients.demographics.update')`,
+    )
+    const receptionistCodes = receptionistPermissions.rows.map((row) => row.code)
+    expect(receptionistCodes).not.toContain('tenant.patients.read')
+    expect(receptionistCodes).not.toContain('tenant.patients.clinical_record.read')
+    expect(receptionistCodes).toContain('tenant.patients.directory.read')
+    expect(receptionistCodes).toContain('tenant.patients.demographics.update')
+
+    const superAdmin = await db.pools.migration.query<{ code: string }>(
+      `SELECT p.code FROM roles r
+         JOIN role_permissions rp ON rp.role_id = r.role_id
+         JOIN permissions p ON p.permission_id = rp.permission_id
+        WHERE r.scope = 'platform' AND r.name = 'platform_super_admin'`,
+    )
+    const superAdminCodes = superAdmin.rows.map((row) => row.code)
+    expect(superAdminCodes).toContain('platform.support.manage')
+    expect(superAdminCodes).toContain('platform.audit.view')
+    expect(superAdminCodes).not.toContain('platform.plans.manage')
+    expect(superAdminCodes).not.toContain('platform.subscriptions.manage')
+    expect(superAdminCodes).not.toContain('platform.payments.manage')
+
+    const rls = await db.pools.migration.query<{
+      tableName: string
+      rowSecurity: boolean
+      platformSelect: boolean
+      platformInsert: boolean
+      tenantSelect: boolean
+    }>(
+      `SELECT c.relname AS "tableName", c.relrowsecurity AS "rowSecurity",
+              has_table_privilege('eyadaty_platform_role', c.oid, 'SELECT') AS "platformSelect",
+              has_table_privilege('eyadaty_platform_role', c.oid, 'INSERT') AS "platformInsert",
+              has_table_privilege('eyadaty_tenant_role', c.oid, 'SELECT') AS "tenantSelect"
+         FROM pg_class c
+        WHERE c.oid IN ('public.auth_events'::regclass, 'public.platform_admin_invitations'::regclass,
+                        'public.tenant_clinic_mode_history'::regclass)
+        ORDER BY c.relname`,
+    )
+    expect(rls.rows).toHaveLength(3)
+    for (const row of rls.rows) expect(row.rowSecurity).toBe(true)
+    const authEvents = rls.rows.find((row) => row.tableName === 'auth_events')!
+    expect(authEvents.platformSelect).toBe(true)
+    expect(authEvents.platformInsert).toBe(true)
+    expect(authEvents.tenantSelect).toBe(false)
+    const invitations = rls.rows.find((row) => row.tableName === 'platform_admin_invitations')!
+    expect(invitations.platformSelect).toBe(true)
+    expect(invitations.platformInsert).toBe(true)
+    expect(invitations.tenantSelect).toBe(false)
+    const history = rls.rows.find((row) => row.tableName === 'tenant_clinic_mode_history')!
+    expect(history.tenantSelect).toBe(true)
+
+    await expect(
+      db.pools.migration.query(
+        `INSERT INTO auth_events (event_type, outcome) VALUES ('login_succeeded', 'success')`,
+      ),
+    ).resolves.toBeDefined()
+  })
+
+  it('0015 validates Solo/Multi transitions and preserves history without deleting records', async () => {
+    const ownerUser = await insertScalar(
+      `INSERT INTO users (full_name, primary_email, status)
+       VALUES ('Synthetic Mode Owner', $1, 'active') RETURNING user_id::text AS id`,
+      [`mode.owner.${Date.now()}@synthetic.example`],
+    )
+    const modeTenant = await insertScalar(
+      `INSERT INTO tenants (display_name, slug, status, owner_clinician_enabled, clinic_mode)
+       VALUES ('Synthetic Mode Tenant', $1, 'active', true, 'multi') RETURNING tenant_id::text AS id`,
+      [`mode-tenant-${Date.now()}`],
+    )
+    await db.pools.migration.query(
+      `INSERT INTO tenant_memberships (tenant_id, user_id, role_id, status)
+       VALUES ($1, $2, (SELECT role_id FROM roles WHERE scope = 'tenant' AND name = 'tenant_owner'), 'active')`,
+      [modeTenant, ownerUser],
+    )
+    const ownerDoctor = await insertScalar(
+      `INSERT INTO doctors (tenant_id, user_id, display_name, license_number, status)
+       VALUES ($1, $2, 'Synthetic Mode Owner', $3, 'active') RETURNING doctor_id::text AS id`,
+      [modeTenant, ownerUser, `MODE-${Date.now()}`],
+    )
+    const modePatient = await insertScalar(
+      `INSERT INTO patients (tenant_id, mrn, full_name) VALUES ($1, $2, 'Synthetic Mode Patient')
+       RETURNING patient_id::text AS id`,
+      [modeTenant, 'MRN-999999'],
+    )
+    const appointment = await insertScalar(
+      `INSERT INTO appointments (tenant_id, doctor_id, patient_id, start_at, end_at, duration_minutes, status)
+       VALUES ($1, $2, $3, now() + interval '1 day', now() + interval '1 day 30 minutes', 30, 'scheduled')
+       RETURNING appointment_id::text AS id`,
+      [modeTenant, ownerDoctor, modePatient],
+    )
+
+    await expect(
+      db.pools.migration.query('SELECT app.tenant_set_clinic_mode($1, $2, $3, $4)', [
+        modeTenant,
+        'solo',
+        ownerUser,
+        'short',
+      ]),
+    ).rejects.toThrow(/reason is required/i)
+
+    await db.pools.migration.query('SELECT app.tenant_set_clinic_mode($1, $2, $3, $4)', [
+      modeTenant,
+      'solo',
+      ownerUser,
+      'Synthetic owner clinician activation',
+    ])
+    await db.pools.migration.query('SELECT app.tenant_set_clinic_mode($1, $2, $3, $4)', [
+      modeTenant,
+      'multi',
+      ownerUser,
+      'Synthetic transition to multi-clinic mode',
+    ])
+    const state = await db.pools.migration.query<{ clinicMode: string; ownerClinicianEnabled: boolean }>(
+      `SELECT clinic_mode AS "clinicMode", owner_clinician_enabled AS "ownerClinicianEnabled"
+         FROM tenants WHERE tenant_id = $1`,
+      [modeTenant],
+    )
+    expect(state.rows[0]).toEqual({ clinicMode: 'multi', ownerClinicianEnabled: false })
+    const history = await db.pools.migration.query<{ fromMode: string; toMode: string }>(
+      `SELECT from_mode AS "fromMode", to_mode AS "toMode"
+         FROM tenant_clinic_mode_history WHERE tenant_id = $1 ORDER BY created_at, history_id`,
+      [modeTenant],
+    )
+    expect(history.rows).toEqual([
+      { fromMode: 'multi', toMode: 'solo' },
+      { fromMode: 'solo', toMode: 'multi' },
+    ])
+    const preserved = await db.pools.migration.query<{ total: string }>(
+      `SELECT count(*)::text AS total FROM appointments WHERE tenant_id = $1 AND appointment_id = $2`,
+      [modeTenant, appointment],
+    )
+    expect(preserved.rows[0]?.total).toBe('1')
+
+    const emptyTenant = await insertScalar(
+      `INSERT INTO tenants (display_name, slug, status) VALUES ('Synthetic Empty Tenant', $1, 'active')
+       RETURNING tenant_id::text AS id`,
+      [`empty-mode-${Date.now()}`],
+    )
+    await expect(
+      db.pools.migration.query('SELECT app.tenant_set_clinic_mode($1, $2, $3, $4)', [
+        emptyTenant,
+        'solo',
+        ownerUser,
+        'Synthetic missing owner doctor rejection',
+      ]),
+    ).rejects.toThrow(/active owner doctor profile/i)
   })
 })

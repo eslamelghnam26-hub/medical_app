@@ -37,6 +37,8 @@ backend/.env.*
 backend/dist/
 backend/.test-pg/
 backend/.local-pg/
+backend/.e2e-live-pg/
+backend/.rehearsal-pg/
 coverage/
 *.tsbuildinfo
 

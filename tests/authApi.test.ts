@@ -54,6 +54,26 @@ describe('authApi', () => {
     expect(headers.get('x-csrf-token')).toBe('cached-token')
   })
 
+  it('fetches a fresh CSRF token after logout instead of reusing the cleared one', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ csrfToken: 'before-logout' }))
+      .mockResolvedValueOnce(jsonResponse({ status: 'ok', landing: 'dashboard' }))
+      .mockResolvedValueOnce(jsonResponse({ status: 'ok' }))
+      .mockResolvedValueOnce(jsonResponse({ csrfToken: 'after-logout' }))
+      .mockResolvedValueOnce(jsonResponse({ status: 'ok', landing: 'dashboard' }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await authApi.login('doctor@synthetic.example', 'Synthetic-Password-2026!')
+    await authApi.logout()
+    await authApi.login('doctor@synthetic.example', 'Synthetic-Password-2026!')
+
+    expect(fetchMock).toHaveBeenCalledTimes(5)
+    expect(String(fetchMock.mock.calls[3]![0])).toContain('/auth/csrf')
+    const headers = fetchMock.mock.calls[4]![1]!.headers as Headers
+    expect(headers.get('x-csrf-token')).toBe('after-logout')
+  })
+
   it('adopts a CSRF token rotated by the server during login', async () => {
     const fetchMock = vi
       .fn()

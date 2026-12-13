@@ -1,5 +1,6 @@
 import dotenv from 'dotenv'
 import { z } from 'zod'
+import { parseTrustProxy } from './trustProxy.js'
 
 dotenv.config()
 
@@ -45,9 +46,16 @@ export const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).max(3_600_000).default(60_000),
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).max(100_000).default(120),
   TRUST_PROXY: z
-    .enum(['true', 'false'])
+    .string()
     .default('false')
-    .transform((value) => value === 'true'),
+    .transform((value, context) => {
+      const parsed = parseTrustProxy(value)
+      if (!parsed.ok) {
+        context.addIssue({ code: 'custom', message: parsed.error })
+        return z.NEVER
+      }
+      return parsed.value
+    }),
   SEED_ALLOWED: z
     .enum(['true', 'false'])
     .default('false')

@@ -160,6 +160,13 @@ export const authApi = {
   },
 
   async logout() {
-    return apiRequest<{ status: 'ok' }>('/auth/logout', { method: 'POST', body: {} })
+    try {
+      return await apiRequest<{ status: 'ok' }>('/auth/logout', { method: 'POST', body: {} })
+    } finally {
+      // The server clears the CSRF cookie on logout. Drop the cached token so
+      // the next mutation (for example re-login) fetches a fresh token instead
+      // of failing with CSRF_INVALID until a full page reload.
+      resetCsrfCache()
+    }
   },
 }

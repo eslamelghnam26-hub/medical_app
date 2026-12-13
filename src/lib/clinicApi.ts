@@ -43,6 +43,7 @@ export type ClinicSettings = {
     timezone: string
     currencyCode: string
     countryCode: string | null
+    clinicMode: 'solo' | 'multi'
   }
   contact: ContactInfo | null
   workingHours: WorkingHour[]
@@ -224,6 +225,8 @@ export const clinicApi = {
   getSettings: () => apiRequest<ClinicSettings>('/tenant/settings'),
   updateSettings: (input: UpdateSettingsInput) =>
     apiRequest<ClinicSettings>('/tenant/settings', { method: 'PATCH', body: input }),
+  changeClinicMode: (input: { clinicMode: 'solo' | 'multi'; reason: string }) =>
+    apiRequest<ClinicSettings>('/tenant/settings/clinic-mode', { method: 'POST', body: input }),
 
   listBranches: (params: ClinicListParams = {}) =>
     apiRequest<Paginated<Branch>>(`/tenant/branches${queryString(params)}`),

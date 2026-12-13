@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   Building2,
   ChevronRight,
@@ -6,11 +6,15 @@ import {
   FileText,
   FlaskConical,
   LayoutDashboard,
+  LogOut,
+  ReceiptText,
   Settings,
   UserRound,
   Users,
 } from 'lucide-react'
 import type { AppRoute, Navigate } from '../../appRoutes'
+import { canAccess } from '../../auth/access'
+import { useAuth } from '../../auth/useAuth'
 import { useClinicIdentity } from '../../hooks/useClinicIdentity'
 import { DashboardTopNav, type Announce } from '../doctor/DashboardChrome'
 
@@ -25,6 +29,7 @@ const navigation: Array<{
   { label: 'سجل المرضى والملفات', route: 'record', icon: ClipboardList },
   { label: 'الروشتات والأدوية', route: 'prescriptions', icon: FileText },
   { label: 'المختبر والفحوصات', route: 'labs', icon: FlaskConical },
+  { label: 'الفوترة والتحصيل', route: 'billing', icon: ReceiptText },
   { label: 'إعدادات العيادة', route: 'settings', icon: Settings },
 ]
 
@@ -110,14 +115,31 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const identity = useClinicIdentity()
+  const { me, selectTenant, logout } = useAuth()
+  const [switchingTenant, setSwitchingTenant] = useState(false)
   const name = clinicName ?? identity.clinicName
   const branch = branchLabel ?? identity.branchLabel
   const code = clinicCode ?? identity.branchCode
   const hasClinicIdentity = Boolean(name || branch)
-  const visibleNavigation =
+  const visibleNavigation = (
     navVariant === 'doctor'
       ? navigation.filter((item) => doctorRoutes.includes(item.route))
       : navigation
+  ).filter((item) => canAccess(item.route, me))
+
+  async function switchClinic(tenantId: string) {
+    if (!tenantId || tenantId === me?.activeTenantId) return
+    setSwitchingTenant(true)
+    try {
+      const result = await selectTenant(tenantId)
+      navigate(result.landing)
+      onAction('تم تبديل العيادة')
+    } catch (caught) {
+      onAction(caught instanceof Error ? caught.message : 'تعذر تبديل العيادة')
+    } finally {
+      setSwitchingTenant(false)
+    }
+  }
 
   return (
     <main dir="rtl" lang="ar" className="min-h-screen overflow-x-hidden bg-slate-50 font-sans text-slate-900">
@@ -136,6 +158,25 @@ export function AppShell({
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               </div>
+
+              {(me?.memberships.length ?? 0) > 1 ? (
+                <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+                  <span>العيادة النشطة</span>
+                  <select
+                    aria-label="تبديل العيادة"
+                    value={me?.activeTenantId ?? ''}
+                    disabled={switchingTenant}
+                    onChange={(event) => void switchClinic(event.target.value)}
+                    className="h-9 w-full rounded-control border border-line-strong bg-white px-2 text-xs font-medium text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:cursor-wait disabled:opacity-60"
+                  >
+                    {(me?.memberships ?? []).map((membership) => (
+                      <option key={membership.tenantId} value={membership.tenantId}>
+                        {membership.tenantName ?? `عيادة ${membership.tenantId.slice(0, 8)}`} — {membership.roleName}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
 
               {hasClinicIdentity ? (
                 onSwitchClinic ? (
@@ -206,6 +247,15 @@ export function AppShell({
                 </div>
               </div>
             ) : null}
+
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="flex h-9 w-full items-center justify-center gap-2 rounded-control border border-line-strong bg-white text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-100"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>تسجيل الخروج</span>
+            </button>
           </div>
         </aside>
 
@@ -236,6 +286,14 @@ export function AppShell({
                 }}
               />
             ))}
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="flex shrink-0 items-center gap-1 rounded-control border border-line px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>خروج</span>
+            </button>
           </nav>
 
           <div className={`min-w-0 flex-1 overflow-x-hidden ${contentClassName}`}>{children}</div>

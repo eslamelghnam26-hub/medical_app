@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "date": "2026-12-08",
+  "environment": "disposable embedded PostgreSQL + live Fastify API + Vite; shared demo database not used",
+  "command": "npx playwright test -c playwright.live.config.ts",
+  "testsRun": 6,
+  "passed": 6,
+  "failed": 0,
+  "durationSeconds": 55,
+  "tests": [
+    "platform owner: MFA denial, MFA success, owner-only billing access",
+    "platform super admin: support-only navigation and API denial",
+    "tenant owner: MFA login, multi-clinic switching, tenant isolation",
+    "doctor: no MFA prompt, owned clinical notes only, record access allowed",
+    "receptionist: directory-only fields, clinical reads denied, notes redacted",
+    "solo owner: logout, re-login, Solo clinical authority, denied after Multi switch"
+  ],
+  "fixesFoundByTheSuite": [
+    "Clinic switcher option labels include the role name; the spec selects by tenant id.",
+    "Logout clears the CSRF cookie; authApi.logout now clears the cached CSRF token so re-login does not fail with 403.",
+    "Tenant switching rotates the session; the spec snapshots fresh browser storage before Beta assertions.",
+    "Clinic mode lives in the settings sub-section; the spec navigates to it explicitly."
+  ],
+  "secrets": "Synthetic fixtures are written only to the OS temp directory and are not stored in the repository."
+}

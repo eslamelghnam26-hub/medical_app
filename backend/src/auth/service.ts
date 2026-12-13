@@ -26,6 +26,7 @@ import {
   getSessionByChallengeHash,
   getSessionByTokenHash,
   incrementPortalOtpAttempts,
+  insertAuthEvent,
   insertPlatformAudit,
   listSessions,
   recordLoginFailure,
@@ -73,6 +74,33 @@ function metadata(request: FastifyRequest, context: AuthContext) {
   }
 }
 
+async function auditAuth(
+  context: AuthContext,
+  request: FastifyRequest,
+  input: {
+    userId?: string | null
+    tenantId?: string | null
+    platformAdminId?: string | null
+    sessionId?: string | null
+    eventType: string
+    outcome?: 'success' | 'failure' | 'denied'
+    reason?: string | null
+    metadata?: Record<string, unknown>
+  },
+): Promise<void> {
+  const meta = metadata(request, context)
+  try {
+    await insertAuthEvent(context.pools.platform, {
+      ...input,
+      ipHash: meta.ipHash,
+      userAgentHash: meta.userAgentHash,
+    })
+  } catch {
+    // Security auditing must never turn a completed authentication operation
+    // into an availability failure. Database health is monitored separately.
+  }
+}
+
 function timings(context: AuthContext) {
   return {
     idleMs: context.config.SESSION_IDLE_MINUTES * 60_000,
@@ -80,14 +108,32 @@ function timings(context: AuthContext) {
   }
 }
 
-function landingFor(scope: string, memberships: Array<{ roleName: string }>): string {
+function landingFor(
+  scope: string,
+  memberships: Array<{ roleName: string; tenantId?: string }>,
+  activeTenantId?: string | null,
+): string {
   if (scope === 'platform') return 'owner'
   if (scope === 'patient_portal') return 'portal'
   if (memberships.length === 0) return 'login'
-  const role = memberships[0]!.roleName
-  if (role === 'tenant_owner' || role === 'accountant') return 'settings'
+  const selected = activeTenantId
+    ? memberships.find((membership) => membership.tenantId === activeTenantId)
+    : undefined
+  const role = (selected ?? memberships[0]!).roleName
+  if (role === 'accountant') return 'billing'
+  if (role === 'tenant_owner') return 'settings'
   if (role === 'receptionist') return 'reception'
   return 'dashboard'
+}
+
+async function tenantNameMap(context: AuthContext, tenantIds: string[]): Promise<Map<string, string>> {
+  if (tenantIds.length === 0) return new Map()
+  const result = await context.pools.platform.query<{ tenantId: string; displayName: string }>(
+    `SELECT tenant_id::text AS "tenantId", display_name AS "displayName"
+       FROM tenants WHERE tenant_id = ANY($1::uuid[]) AND deleted_at IS NULL`,
+    [tenantIds],
+  )
+  return new Map(result.rows.map((row) => [row.tenantId, row.displayName]))
 }
 
 function sessionDto(session: SessionRow) {
@@ -255,16 +301,41 @@ export function createAuthService(context: AuthContext) {
             ipHash,
           })
         }
+        await auditAuth(context, request, {
+          userId: identity?.userId,
+          platformAdminId: identity?.platformAdminId,
+          eventType: 'auth.login_failed',
+          outcome: 'failure',
+          reason: locked ? 'identity_locked' : 'invalid_credentials',
+        })
         throw new AppError({ status: 401, code: 'CREDENTIALS_INVALID', message: GENERIC_LOGIN_ERROR })
       }
 
       await resetLoginFailures(context.pools.platform, identity.identityId)
       await revokeCookieSession(request, context)
 
+      if (identity.platformAdminId) {
+        await insertPlatformAudit(context.pools.platform, {
+          adminId: identity.platformAdminId,
+          action: 'platform_login_success',
+          targetType: 'platform_admin',
+          targetId: identity.platformAdminId,
+          reason: 'Password authentication',
+          ipHash,
+        })
+      }
+
       const scope = identity.platformAdminId ? 'platform' : 'tenant_staff'
-      const mfaRequired =
-        context.config.MFA_MODE !== 'disabled' && Boolean(identity.platformAdminId && identity.platformMfaRequired)
       const memberships = scope === 'tenant_staff' ? await getMemberships(context.pools.platform, identity.userId) : []
+      const ownsTenant = memberships.some(
+        (membership) => membership.roleName === 'tenant_owner' && membership.membershipStatus === 'active',
+      )
+      const mfaRequired =
+        context.config.MFA_MODE !== 'disabled' &&
+        Boolean(
+          (identity.platformAdminId && identity.platformMfaRequired) ||
+          (!identity.platformAdminId && ownsTenant),
+        )
 
       if (mfaRequired && identity.mfaEnabledAt) {
         const challengeId = randomToken(32)
@@ -279,6 +350,13 @@ export function createAuthService(context: AuthContext) {
           userAgentHash,
           ...timings(context),
         })
+        await auditAuth(context, request, {
+          userId: identity.userId,
+          platformAdminId: identity.platformAdminId,
+          sessionId: pending.sessionId,
+          eventType: 'auth.mfa_challenge_issued',
+          metadata: { scope },
+        })
         return {
           status: 'mfa_required',
           challengeId,
@@ -288,7 +366,7 @@ export function createAuthService(context: AuthContext) {
 
       const token = randomToken(32)
       const csrfToken = signCsrfToken(randomToken(32), context.config.SESSION_PEPPER)
-      await createSession(context.pools.platform, {
+      const session = await createSession(context.pools.platform, {
         userId: identity.userId,
         tokenHash: tokenHash(token, context.config.SESSION_PEPPER),
         csrfHash: tokenHash(csrfToken, context.config.SESSION_PEPPER),
@@ -298,17 +376,13 @@ export function createAuthService(context: AuthContext) {
         ...timings(context),
       })
       setAuthCookies(reply, context, token, csrfToken)
-
-      if (identity.platformAdminId) {
-        await insertPlatformAudit(context.pools.platform, {
-          adminId: identity.platformAdminId,
-          action: 'platform_login_success',
-          targetType: 'platform_admin',
-          targetId: identity.platformAdminId,
-          reason: 'Password authentication',
-          ipHash,
-        })
-      }
+      await auditAuth(context, request, {
+        userId: identity.userId,
+        platformAdminId: identity.platformAdminId,
+        sessionId: session.sessionId,
+        eventType: 'auth.login_succeeded',
+        metadata: { scope, roleCount: memberships.length },
+      })
 
       return {
         status: 'ok',
@@ -343,25 +417,60 @@ export function createAuthService(context: AuthContext) {
         scope = auth.session.scope as 'platform' | 'tenant_staff'
       }
 
+      const mfaFailure = async (reason: string) => {
+        await auditAuth(context, request, {
+          userId,
+          sessionId: targetSession.sessionId,
+          tenantId: targetSession.activeTenantId,
+          eventType: 'auth.mfa_failed',
+          outcome: 'failure',
+          reason,
+          metadata: { scope, method: body.recoveryCode ? 'recovery_code' : 'totp' },
+        })
+      }
+
       let verifiedStep: number | null = null
       if (body.recoveryCode) {
-        const consumedUserId = await consumeRecoveryCode(context.pools.platform, tokenHash(body.recoveryCode.trim(), context.config.SESSION_PEPPER))
+        const consumedUserId = await consumeRecoveryCode(
+          context.pools.platform,
+          tokenHash(body.recoveryCode.trim(), context.config.SESSION_PEPPER),
+          userId,
+        )
         if (!consumedUserId || consumedUserId !== userId) {
+          await mfaFailure('recovery_code_invalid')
           throw new AppError({ status: 401, code: 'MFA_INVALID', message: RECOVERY_INVALID_ERROR })
         }
       } else {
-        if (!body.code) throw new AppError({ status: 400, code: 'MFA_CODE_REQUIRED', message: 'يرجى إدخال رمز المصادقة.' })
+        if (!body.code) {
+          await mfaFailure('code_missing')
+          throw new AppError({ status: 400, code: 'MFA_CODE_REQUIRED', message: 'يرجى إدخال رمز المصادقة.' })
+        }
         const record = await getMfaTotp(context.pools.platform, userId)
-        if (!record?.enabledAt) throw new AppError({ status: 403, code: 'MFA_NOT_ENROLLED', message: 'لم يتم تفعيل المصادقة الثنائية.' })
+        if (!record?.enabledAt) {
+          await mfaFailure('not_enrolled')
+          throw new AppError({ status: 403, code: 'MFA_NOT_ENROLLED', message: 'لم يتم تفعيل المصادقة الثنائية.' })
+        }
         const secret = decryptSecret(record.secretEncrypted, context.config.MFA_ENCRYPTION_KEY)
         const result = verifyTotpCode(secret, body.code)
         if (!result.valid || result.step === undefined || (record.lastUsedStep !== null && result.step <= record.lastUsedStep)) {
+          await mfaFailure('totp_invalid_or_reused')
           throw new AppError({ status: 401, code: 'MFA_INVALID', message: MFA_INVALID_ERROR })
         }
         const accepted = await consumeTotpStep(context.pools.platform, userId, result.step)
-        if (!accepted) throw new AppError({ status: 401, code: 'MFA_INVALID', message: MFA_INVALID_ERROR })
+        if (!accepted) {
+          await mfaFailure('totp_step_race')
+          throw new AppError({ status: 401, code: 'MFA_INVALID', message: MFA_INVALID_ERROR })
+        }
         verifiedStep = result.step
       }
+
+      await auditAuth(context, request, {
+        userId,
+        sessionId: targetSession.sessionId,
+        tenantId: targetSession.activeTenantId,
+        eventType: 'auth.mfa_succeeded',
+        metadata: { scope, method: body.recoveryCode ? 'recovery_code' : 'totp' },
+      })
 
       if (challengeId) {
         await revokeSession(context.pools.platform, targetSession.sessionId)
@@ -391,7 +500,15 @@ export function createAuthService(context: AuthContext) {
       const token = parseCookies(request.headers.cookie)[context.sessionCookieName]
       if (token) {
         const session = await getSessionByTokenHash(context.pools.platform, tokenHash(token, context.config.SESSION_PEPPER))
-        if (session) await revokeSession(context.pools.platform, session.sessionId)
+        if (session) {
+          await revokeSession(context.pools.platform, session.sessionId)
+          await auditAuth(context, request, {
+            userId: session.userId,
+            tenantId: session.activeTenantId,
+            sessionId: session.sessionId,
+            eventType: 'auth.logout',
+          })
+        }
       }
       clearAuthCookies(reply, context)
       return { status: 'ok' }
@@ -400,6 +517,13 @@ export function createAuthService(context: AuthContext) {
     async logoutAll(request: FastifyRequest, reply: FastifyReply) {
       const auth = await loadAuthenticatedUser(request, context)
       await revokeAllSessions(context.pools.platform, auth.userId)
+      await auditAuth(context, request, {
+        userId: auth.userId,
+        tenantId: auth.session.activeTenantId,
+        platformAdminId: auth.platformAdmin?.platformAdminId,
+        sessionId: auth.session.sessionId,
+        eventType: 'auth.logout_all',
+      })
       clearAuthCookies(reply, context)
       return { status: 'ok' }
     },
@@ -407,17 +531,19 @@ export function createAuthService(context: AuthContext) {
     async me(request: FastifyRequest) {
       const auth = await loadAuthenticatedUser(request, context)
       const permissions = await effectivePermissions(context, auth)
+      const names = await tenantNameMap(context, auth.memberships.map((membership) => membership.tenantId))
       const memberships = auth.memberships.map((membership) => ({
         tenantId: membership.tenantId,
         roleName: membership.roleName,
         branchId: membership.branchId,
+        tenantName: names.get(membership.tenantId) ?? null,
       }))
       return {
         status: 'ok',
         user: { id: auth.userId, fullName: auth.fullName },
         scope: auth.session.scope,
         activeTenantId: auth.session.activeTenantId,
-        landing: landingFor(auth.session.scope, auth.memberships),
+        landing: landingFor(auth.session.scope, auth.memberships, auth.session.activeTenantId),
         mfa: mfaState(context, auth),
         memberships,
         permissions,
@@ -428,11 +554,13 @@ export function createAuthService(context: AuthContext) {
     async tenants(request: FastifyRequest) {
       const auth = await loadAuthenticatedUser(request, context)
       if (auth.session.scope !== 'tenant_staff') return { items: [] }
+      const names = await tenantNameMap(context, auth.memberships.map((membership) => membership.tenantId))
       return {
         items: auth.memberships.map((membership) => ({
           tenantId: membership.tenantId,
           roleName: membership.roleName,
           branchId: membership.branchId,
+          tenantName: names.get(membership.tenantId) ?? null,
         })),
       }
     },
@@ -459,10 +587,25 @@ export function createAuthService(context: AuthContext) {
       }
       const membership = auth.memberships.find((item) => item.tenantId === tenantId)
       if (!membership || membership.membershipStatus !== 'active') {
+        await auditAuth(context, request, {
+          userId: auth.userId,
+          sessionId: auth.session.sessionId,
+          eventType: 'auth.tenant_selection_denied',
+          outcome: 'denied',
+          reason: 'membership_not_active',
+          metadata: { requestedTenantId: tenantId },
+        })
         throw new AppError({ status: 403, code: 'TENANT_FORBIDDEN', message: 'لا تملك صلاحية الوصول إلى هذه العيادة.' })
       }
       await setActiveTenant(context.pools.platform, auth.session.sessionId, tenantId)
       await rotateSession(request, reply, context, auth, { activeTenantId: tenantId })
+      await auditAuth(context, request, {
+        userId: auth.userId,
+        tenantId,
+        sessionId: auth.session.sessionId,
+        eventType: 'auth.tenant_selected',
+        metadata: { roleName: membership.roleName, previousTenantId: auth.session.activeTenantId },
+      })
       return { status: 'ok', tenantId, roleName: membership.roleName }
     },
 
@@ -479,6 +622,13 @@ export function createAuthService(context: AuthContext) {
         throw new AppError({ status: 404, code: 'SESSION_NOT_FOUND', message: 'الجلسة غير موجودة.' })
       }
       await revokeSession(context.pools.platform, sessionId)
+      await auditAuth(context, request, {
+        userId: auth.userId,
+        tenantId: auth.session.activeTenantId,
+        sessionId,
+        eventType: 'auth.session_revoked',
+        metadata: { currentSession: auth.session.sessionId === sessionId },
+      })
       if (auth.session.sessionId === sessionId) clearAuthCookies(reply, context)
       return { status: 'ok' }
     },
@@ -517,6 +667,12 @@ export function createAuthService(context: AuthContext) {
         recoveryCodes.map((code) => tokenHash(code, context.config.SESSION_PEPPER)),
       )
       await rotateSession(request, reply, context, auth, { mfaVerifiedAt: new Date() })
+      await auditAuth(context, request, {
+        userId: auth.userId,
+        tenantId: auth.session.activeTenantId,
+        sessionId: auth.session.sessionId,
+        eventType: 'auth.mfa_enrolled',
+      })
       return { status: 'ok', recoveryCodes }
     },
 

@@ -51,8 +51,23 @@ describe('permission-driven route access', () => {
       for (const route of ['dashboard', 'reception', 'patients', 'record', 'prescriptions', 'labs', 'settings'] as const) {
         expect(canAccess(route, candidate)).toBe(false)
       }
-      expect(landingRoute(candidate)).toBe('login')
+      expect(landingRoute(candidate)).toBe(candidate === withoutTenant ? 'clinics' : 'login')
     }
+  })
+
+  it('routes multi-membership users through the clinic selector and billing users to billing', () => {
+    const selectTenant = me(clinicalPermissions, { activeTenantId: null })
+    expect(canAccess('clinics', selectTenant)).toBe(true)
+    expect(landingRoute(selectTenant)).toBe('clinics')
+
+    const noMembership = me(clinicalPermissions, { activeTenantId: null, memberships: [] })
+    expect(canAccess('clinics', noMembership)).toBe(false)
+    expect(landingRoute(noMembership)).toBe('login')
+
+    const billing = me(['tenant.billing.view'], { landing: 'billing' })
+    expect(canAccess('billing', billing)).toBe(true)
+    expect(landingRoute(billing)).toBe('billing')
+    expect(canAccess('patients', billing)).toBe(false)
   })
 
   it('never falls back to role names when permissions are absent', () => {

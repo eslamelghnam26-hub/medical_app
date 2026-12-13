@@ -17,6 +17,9 @@ export async function registerSecurityHeaders(
     reply.header('referrer-policy', 'strict-origin-when-cross-origin')
     reply.header('x-frame-options', 'DENY')
     reply.header('content-security-policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+    // API responses can contain session, tenant, patient or clinical data.
+    // Never let a browser or an intermediary store them.
+    reply.header('cache-control', 'no-store')
     if (options.isProduction) {
       reply.header('strict-transport-security', 'max-age=63072000; includeSubDomains')
     }

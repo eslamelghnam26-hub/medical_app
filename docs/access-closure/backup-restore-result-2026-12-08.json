@@ -1,0 +1,35 @@
+{
+  "performedAt": "2026-12-08T13:44:14Z",
+  "target": "hosted demo PostgreSQL 17.12 (connection details redacted)",
+  "migrationStateBefore": "0014_supabase_platform_rls.sql",
+  "migrationStateAfter": "0014_supabase_platform_rls.sql (demo database left unchanged)",
+  "backup": {
+    "format": "custom",
+    "scope": ["public", "app"],
+    "ownerAndPrivileges": "omitted with --no-owner --no-privileges",
+    "bytes": 335667,
+    "checksum": "SHA-256 recorded in the local operations log outside the repository"
+  },
+  "restoreVerification": {
+    "method": "restored into a temporary scratch database on the same cluster, compared, then dropped",
+    "scratchDatabaseDropped": true,
+    "tablesSource": 51,
+    "tablesRestored": 51,
+    "migrationsSource": 14,
+    "migrationsRestored": 14,
+    "migrationChecksumDifferences": 0,
+    "rowCountMismatches": 0,
+    "policies": 57,
+    "functions": 80,
+    "triggers": 63,
+    "indexes": 183,
+    "objectCountDifferences": 0,
+    "result": "ok"
+  },
+  "notes": [
+    "The demo database was not migrated and was not modified by this verification.",
+    "The dump covers the application schemas used by the custom auth model; Supabase-managed auth/storage schemas are outside this backup scope.",
+    "Owners and grants were omitted from the dump; a disaster restore must recreate roles and grants through the migration and runbook process.",
+    "No passwords, tokens, TOTP secrets, activation links, or connection strings are included here."
+  ]
+}

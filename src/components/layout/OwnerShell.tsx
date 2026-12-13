@@ -31,6 +31,13 @@ type OwnerShellProps = {
   onAction: (message: string) => void
   query: string
   onQueryChange: (value: string) => void
+  /**
+   * Sections the signed-in platform identity may open. The server remains the
+   * authority; this only keeps the navigation honest for narrower roles such
+   * as `platform_super_admin`, which must not show owner-only commercial
+   * sections at all.
+   */
+  visibleSections?: readonly OwnerSection[]
   children: ReactNode
 }
 
@@ -40,8 +47,13 @@ export function OwnerShell({
   onAction,
   query,
   onQueryChange,
+  visibleSections,
   children,
 }: OwnerShellProps) {
+  const visibleNavigation = visibleSections
+    ? navigation.filter((item) => visibleSections.includes(item.id))
+    : navigation
+
   return (
     <main dir="rtl" lang="ar" className="min-h-screen overflow-x-hidden bg-slate-50 font-sans text-slate-900">
       <div className="flex min-h-screen w-full flex-col lg:flex-row">
@@ -78,7 +90,7 @@ export function OwnerShell({
             aria-label="أقسام مالك المنصة"
             className="sticky top-16 z-20 flex gap-2 overflow-x-auto border-b border-line bg-white px-4 py-2 lg:hidden"
           >
-            {navigation.map((item) => (
+            {visibleNavigation.map((item) => (
               <NavButton
                 key={item.id}
                 {...item}
@@ -107,7 +119,7 @@ export function OwnerShell({
             <p className="px-2 text-right text-xs font-semibold leading-4 text-slate-600">
               القوائم والعمليات
             </p>
-            {navigation.map((item) => (
+            {visibleNavigation.map((item) => (
               <NavButton
                 key={item.id}
                 {...item}

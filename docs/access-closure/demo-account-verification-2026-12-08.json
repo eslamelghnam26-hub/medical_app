@@ -1,0 +1,390 @@
+{
+  "performedAt": "2026-12-08T13:41:24.181Z",
+  "target": "hosted demo database (synthetic tenants only)",
+  "migrationState": "0015_access_closure.sql applied",
+  "demoOrigin": {
+    "type": "temporary Cloudflare quick tunnel over the local frontend + API",
+    "baseUrl": "https://coordination-teenage-rubber-wto.trycloudflare.com",
+    "note": "Ephemeral and bound to the operator machine until the final domain is provisioned; no domain, DNS, or hosting purchase was made."
+  },
+  "tenant": {
+    "slug": "synthetic-alpha",
+    "displayName": "عيادة تجريبية ألفا — بيانات غير حقيقية"
+  },
+  "accounts": [
+    {
+      "role": "tenant_owner",
+      "username": "owner.demo@eyadaty.test",
+      "scope": "tenant_staff",
+      "resolvedRole": "tenant_owner",
+      "landing": "settings",
+      "tenantPermissionCount": 27,
+      "patientDirectoryFields": [
+        "address",
+        "bloodTypeCode",
+        "createdAt",
+        "dateOfBirth",
+        "email",
+        "fullName",
+        "genderCode",
+        "id",
+        "mrn",
+        "phoneE164",
+        "primaryPhysicianId",
+        "registeredAt",
+        "status"
+      ],
+      "checks": [
+        {
+          "check": "activation link sets password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "login with new password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "session identity resolved",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "active clinic selected",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "permission list returned",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient directory (redacted per role)",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient identification view",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "clinical record gating",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "appointments identification list",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "staff administration",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "clinic settings administration",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "audit log access",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "cross-tenant selection denied",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "temporary password revoked after reset",
+          "expected": 401,
+          "status": 401,
+          "passed": true
+        }
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "role": "doctor",
+      "username": "doctor.demo@eyadaty.test",
+      "scope": "tenant_staff",
+      "resolvedRole": "doctor",
+      "landing": "dashboard",
+      "tenantPermissionCount": 27,
+      "patientDirectoryFields": [
+        "address",
+        "bloodTypeCode",
+        "createdAt",
+        "dateOfBirth",
+        "email",
+        "fullName",
+        "genderCode",
+        "id",
+        "mrn",
+        "phoneE164",
+        "primaryPhysicianId",
+        "registeredAt",
+        "status"
+      ],
+      "checks": [
+        {
+          "check": "activation link sets password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "login with new password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "session identity resolved",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "active clinic selected",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "permission list returned",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient directory (redacted per role)",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient identification view",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "clinical record gating",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "appointments identification list",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "staff administration",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "clinic settings administration",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "audit log access",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "cross-tenant selection denied",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "temporary password revoked after reset",
+          "expected": 401,
+          "status": 401,
+          "passed": true
+        }
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "role": "receptionist",
+      "username": "reception.demo@eyadaty.test",
+      "scope": "tenant_staff",
+      "resolvedRole": "receptionist",
+      "landing": "reception",
+      "tenantPermissionCount": 8,
+      "patientDirectoryFields": [
+        "fullName",
+        "id",
+        "mrn",
+        "phoneE164",
+        "status"
+      ],
+      "checks": [
+        {
+          "check": "activation link sets password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "login with new password",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "session identity resolved",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "active clinic selected",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "permission list returned",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient directory (redacted per role)",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "patient identification view",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "clinical record gating",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "appointments identification list",
+          "expected": 200,
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "staff administration",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "clinic settings administration",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "audit log access",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "cross-tenant selection denied",
+          "expected": 403,
+          "status": 403,
+          "passed": true
+        },
+        {
+          "check": "temporary password revoked after reset",
+          "expected": 401,
+          "status": 401,
+          "passed": true
+        }
+      ],
+      "passed": 14,
+      "total": 14
+    }
+  ],
+  "totals": {
+    "checks": 42,
+    "passed": 42
+  },
+  "finalState": [
+    {
+      "role": "tenant_owner",
+      "password_cleared": 1,
+      "membership_invited": 1,
+      "active_activation": 1,
+      "live_sessions": 0,
+      "ok": true
+    },
+    {
+      "role": "doctor",
+      "password_cleared": 1,
+      "membership_invited": 1,
+      "active_activation": 1,
+      "live_sessions": 0,
+      "ok": true
+    },
+    {
+      "role": "receptionist",
+      "password_cleared": 1,
+      "membership_invited": 1,
+      "active_activation": 1,
+      "live_sessions": 0,
+      "ok": true
+    }
+  ],
+  "deliveryState": {
+    "description": "Each account was activated with a temporary password, tested, then reset to an invited state with no password and a fresh single-use activation token.",
+    "passwordSet": false,
+    "membershipStatus": "invited",
+    "activeSessions": 0,
+    "activationTokenExpiryHours": 72
+  },
+  "browserCheck": {
+    "activationPagesRender": true,
+    "tokenPrefilledFromLink": true,
+    "clientSidePasswordPolicyEnforced": true,
+    "activationTokensNotConsumedByTheCheck": true,
+    "loginPageRendered": true
+  },
+  "notes": [
+    "No passwords, activation tokens, TOTP secrets, recovery codes, or connection strings are included in this file.",
+    "MFA is disabled in the demo runtime through the explicit MFA_MODE demo switch; the final hosted launch must set MFA_MODE=required.",
+    "The owner can read clinical records through the clinic-admin permission; owner-as-clinician rights stay disabled in multi mode without a linked doctor profile."
+  ]
+}

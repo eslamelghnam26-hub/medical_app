@@ -1,8 +1,10 @@
 import type { Writable } from 'node:stream'
 import Fastify, { type FastifyInstance } from 'fastify'
 import type { Env } from './config/env.js'
+import { createTrustProxy } from './config/trustProxy.js'
 import type { DependencyStatus } from './db/client.js'
 import { AppError, toProblem } from './lib/errors.js'
+import { stripQueryString } from './lib/redactUrl.js'
 import { registerErrorHandler } from './plugins/errorHandler.js'
 import { registerSecurityHeaders } from './plugins/securityHeaders.js'
 import { createCorsPlugin } from './plugins/cors.js'
@@ -27,6 +29,32 @@ import { healthRoutes } from './routes/health.js'
 import { createReadyRoutes } from './routes/ready.js'
 import { openApiRoutes } from './routes/openapi.js'
 
+type SerializableRequest = {
+  method?: unknown
+  url?: unknown
+  socket?: {
+    remoteAddress?: unknown
+    remotePort?: unknown
+  }
+}
+
+/**
+ * Fastify's default request serializer logs `request.url`, including its query
+ * string. This serializer keeps the path for troubleshooting but never writes
+ * query parameters or headers to the request log.
+ */
+function serializeRequest(value: unknown): Record<string, unknown> {
+  const request = value as SerializableRequest
+  return {
+    method: typeof request.method === 'string' ? request.method : undefined,
+    url: stripQueryString(typeof request.url === 'string' ? request.url : '/'),
+    remoteAddress:
+      typeof request.socket?.remoteAddress === 'string' ? request.socket.remoteAddress : undefined,
+    remotePort:
+      typeof request.socket?.remotePort === 'number' ? request.socket.remotePort : undefined,
+  }
+}
+
 export type BuildAppOptions = {
   config: Env
   checkDependencies: () => Promise<DependencyStatus>
@@ -42,6 +70,9 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     logger: {
       level: config.LOG_LEVEL,
       ...(options.loggerStream ? { stream: options.loggerStream } : {}),
+      serializers: {
+        req: (request: unknown) => serializeRequest(request),
+      },
       redact: [
         'req.headers.authorization',
         'req.headers.cookie',
@@ -71,7 +102,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
         'req.headers["x-provider-secret"]',
       ],
     },
-    trustProxy: config.TRUST_PROXY,
+    trustProxy: createTrustProxy(config.TRUST_PROXY),
     bodyLimit: 1_048_576,
   })
 

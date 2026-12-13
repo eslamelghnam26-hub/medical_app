@@ -565,7 +565,25 @@ async function enrichLabResult(db: Queryable, tenantId: string, resultId: string
   return { ...row, testName: extra?.testName ?? null, supersededById: extra?.supersededById ?? null }
 }
 
-function patientDto(row: DbRow) {
+function patientDirectoryDto(row: DbRow) {
+  return {
+    id: asText(row.patientId),
+    mrn: asText(row.mrn),
+    fullName: asText(row.fullName),
+    phoneE164: asNullableText(row.phoneE164),
+    status: asText(row.status),
+  }
+}
+
+/**
+ * Patient writes and directory reads return administrative fields. Only actors
+ * holding the broad clinical patient-read permission receive demographics such
+ * as birth date, gender, blood type, address, and physician linkage.
+ */
+function patientDto(row: DbRow, current?: ClinicalActor) {
+  if (current && !current.permissions.includes('tenant.patients.read')) {
+    return patientDirectoryDto(row)
+  }
   return {
     id: asText(row.patientId),
     mrn: asText(row.mrn),
@@ -583,7 +601,20 @@ function patientDto(row: DbRow) {
   }
 }
 
-function appointmentDto(row: DbRow) {
+function canReadAppointmentClinicalNotes(current: ClinicalActor, row: DbRow, ownDoctorId: string | null): boolean {
+  if (!current.permissions.includes('tenant.appointments.clinical_notes.read')) return false
+  if (current.roleName !== 'doctor') return true
+  const objectDoctorId = asNullableText(row.doctorId)
+  return Boolean(ownDoctorId && objectDoctorId && objectDoctorId === ownDoctorId)
+}
+
+/**
+ * Appointment identification and workflow fields are shared. The clinical
+ * reason and notes require the dedicated clinical-notes permission; doctors
+ * additionally need ownership of the appointment.
+ */
+function appointmentDto(row: DbRow, current?: ClinicalActor, ownDoctorId: string | null = null) {
+  const clinical = !current || canReadAppointmentClinicalNotes(current, row, ownDoctorId)
   return {
     id: asText(row.appointmentId),
     patientId: asText(row.patientId),
@@ -598,8 +629,8 @@ function appointmentDto(row: DbRow) {
     durationMinutes: num(row.durationMinutes),
     status: asText(row.status),
     appointmentType: asText(row.appointmentType),
-    reason: asNullableText(row.reason),
-    notes: asNullableText(row.notes),
+    reason: clinical ? asNullableText(row.reason) : null,
+    notes: clinical ? asNullableText(row.notes) : null,
     queueNumber: asNullableText(row.queueNumber),
     version: num(row.version),
     createdAt: iso(row.createdAt),
@@ -935,7 +966,7 @@ export function createClinicalService(context: AuthContext) {
          ORDER BY a.start_at DESC LIMIT 20`,
         params,
       )
-      sections.appointments = rows.map(appointmentDto)
+      sections.appointments = rows.map((row) => appointmentDto(row, current, ownDoctorId))
     }
     if (current.permissions.includes('tenant.encounters.read')) {
       const rows = await many(
@@ -1133,7 +1164,7 @@ export function createClinicalService(context: AuthContext) {
       return rows
     })
     return {
-      items: result.map(patientDto),
+      items: result.map((row) => patientDto(row, current)),
       page: query.page,
       pageSize: query.pageSize,
       total: result.length ? num(result[0]!.total) : 0,
@@ -1141,7 +1172,7 @@ export function createClinicalService(context: AuthContext) {
   }
 
   async function getPatient(id: string, request: FastifyRequest) {
-    return withPatientRead(request, id, 'detail', ({ patient }) => patientDto(patient))
+    return withPatientRead(request, id, 'detail', ({ patient, current }) => patientDto(patient, current))
   }
 
   async function createPatient(request: FastifyRequest, input: CreatePatientInput) {
@@ -1220,13 +1251,28 @@ export function createClinicalService(context: AuthContext) {
         afterJson: { patientId: row!.patientId, status: 'active' },
         ...meta,
       })
-      return patientDto(row!)
+      return patientDto(row!, current)
     })
   }
 
   async function updatePatient(request: FastifyRequest, id: string, input: UpdatePatientInput) {
     const current = actor(request)
     const meta = requestMeta(request, config)
+    if (
+      !current.permissions.includes('tenant.patients.read') &&
+      (input.email !== undefined ||
+        input.address !== undefined ||
+        input.dateOfBirth !== undefined ||
+        input.genderCode !== undefined ||
+        input.bloodTypeCode !== undefined ||
+        input.nationalId !== undefined)
+    ) {
+      fail(
+        403,
+        'PATIENT_DEMOGRAPHICS_FORBIDDEN',
+        'مسموح بتحديث الاسم ورقم الهاتف فقط ضمن الفهرس الإداري.',
+      )
+    }
     return withTenantTransaction(pools.tenant, current.tenantId, async (client) => {
       await assertPatient(client, current.tenantId, id)
       if (input.fullName !== undefined || input.dateOfBirth !== undefined) {
@@ -1328,7 +1374,7 @@ export function createClinicalService(context: AuthContext) {
         afterJson: { patientId: id },
         ...meta,
       })
-      return patientDto(row!)
+      return patientDto(row!, current)
     })
   }
 
@@ -1366,7 +1412,7 @@ export function createClinicalService(context: AuthContext) {
 
   async function getPatientRecord(request: FastifyRequest, id: string) {
     return withPatientRead(request, id, 'record', async ({ client, current, ownDoctorId, patient }) => ({
-      patient: patientDto(patient),
+      patient: patientDto(patient, current),
       sections: await loadPatientRecordSections(client, current, patient.patientId, ownDoctorId),
       timeline: await loadPatientTimeline(client, current, patient.patientId, ownDoctorId),
     }))
@@ -1380,13 +1426,15 @@ export function createClinicalService(context: AuthContext) {
     const result = await withTenantTransaction(pools.tenant, current.tenantId, async (client) => {
       const clauses = ['a.tenant_id = $1']
       const params: unknown[] = [current.tenantId]
-      if (current.roleName === 'doctor') {
-        if (!own) return { rows: [], counts: [] as DbRow[] }
-        params.push(own)
-        clauses.push(`a.doctor_id = $${params.length}`)
+      // Doctors receive the clinic-wide identification-level appointment list;
+      // ownership is enforced separately for clinical notes and mutations.
+      // Add the clinic timezone only when a date bound needs it; an unused
+      // parameter makes the counts query ambiguous in PostgreSQL.
+      let tz = ''
+      if (query.date || query.from || query.to) {
+        params.push(timezone)
+        tz = `$${params.length}`
       }
-      params.push(timezone)
-      const tz = `$${params.length}`
       if (query.date) {
         params.push(query.date)
         clauses.push(`a.start_at >= ($${params.length}::date AT TIME ZONE ${tz}) AT TIME ZONE 'UTC'`)
@@ -1426,7 +1474,8 @@ export function createClinicalService(context: AuthContext) {
       )
       const counts = await many(
         client,
-        `SELECT a.status AS status, count(*)::int AS total FROM appointments a
+        `SELECT a.status AS status, count(*)::int AS total
+           FROM appointments a JOIN patients p ON p.tenant_id = a.tenant_id AND p.patient_id = a.patient_id
           WHERE ${clauses.join(' AND ')} GROUP BY a.status`,
         params.slice(0, params.length - 2),
       )
@@ -1441,7 +1490,7 @@ export function createClinicalService(context: AuthContext) {
       return { rows, counts }
     })
     return {
-      items: result.rows.map(appointmentDto),
+      items: result.rows.map((row) => appointmentDto(row, current, own)),
       counts: Object.fromEntries(result.counts.map((row) => [row.status, num(row.total)])),
       page: query.page,
       pageSize: query.pageSize,
@@ -1459,7 +1508,8 @@ export function createClinicalService(context: AuthContext) {
         [current.tenantId, id],
       )
       if (!row) fail(404, 'APPOINTMENT_NOT_FOUND', 'الموعد غير موجود.')
-      assertDoctorOwnership(current, row.doctorId ?? null, own)
+      // Identification-level detail is clinic-wide. Ownership still controls
+      // clinical notes, mutations, and follow-on clinical records.
       const events = await many(
         client,
         `SELECT event_id AS "eventId", from_status AS "fromStatus", to_status AS "toStatus",
@@ -1477,16 +1527,16 @@ export function createClinicalService(context: AuthContext) {
         requestId: meta.requestId,
       })
       return {
-        ...appointmentDto(row),
+        ...appointmentDto(row, current, own),
         checkedInAt: iso(row.checkedInAt),
         completedAt: iso(row.completedAt),
         cancelledAt: iso(row.cancelledAt),
-        cancellationReason: row.cancellationReason ?? null,
+        cancellationReason: canReadAppointmentClinicalNotes(current, row, own) ? row.cancellationReason ?? null : null,
         events: events.map((event) => ({
           id: event.eventId,
           fromStatus: event.fromStatus ?? null,
           toStatus: event.toStatus,
-          reason: event.reason ?? null,
+          reason: canReadAppointmentClinicalNotes(current, row, own) ? (event.reason ?? null) : null,
           at: iso(event.createdAt),
         })),
       }
@@ -1885,7 +1935,9 @@ export function createClinicalService(context: AuthContext) {
 
   async function listAppointmentEvents(request: FastifyRequest, id: string) {
     const current = actor(request)
-    const own = await withTenantTransaction(pools.tenant, current.tenantId, (client) => resolveDoctorId(client, current))
+    const own = await withTenantTransaction(pools.tenant, current.tenantId, (client) =>
+      resolveDoctorId(client, current),
+    )
     return withTenantTransaction(pools.tenant, current.tenantId, async (client) => {
       const row = await one(
         client,
@@ -1893,7 +1945,7 @@ export function createClinicalService(context: AuthContext) {
         [current.tenantId, id],
       )
       if (!row) fail(404, 'APPOINTMENT_NOT_FOUND', 'الموعد غير موجود.')
-      assertDoctorOwnership(current, row.doctorId ?? null, own)
+      const canReadClinicalNotes = canReadAppointmentClinicalNotes(current, row, own)
       const events = await many(
         client,
         `SELECT event_id AS "eventId", from_status AS "fromStatus", to_status AS "toStatus",
@@ -1905,7 +1957,7 @@ export function createClinicalService(context: AuthContext) {
         id: event.eventId,
         fromStatus: event.fromStatus ?? null,
         toStatus: event.toStatus,
-        reason: event.reason ?? null,
+        reason: canReadClinicalNotes ? (event.reason ?? null) : null,
         at: iso(event.createdAt),
       }))
     })

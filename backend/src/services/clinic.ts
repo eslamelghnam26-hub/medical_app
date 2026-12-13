@@ -9,6 +9,7 @@ import type {
   ActivateStaffInput,
   AssignInput,
   ChangeBranchStatusInput,
+  ChangeClinicModeInput,
   ChangeDepartmentStatusInput,
   ChangeStaffStatusInput,
   CreateBranchInput,
@@ -42,6 +43,7 @@ type TenantRow = {
   defaultTimezone: string
   defaultCurrency: string
   countryCode: string | null
+  clinicMode: string
 }
 
 type BranchRow = {
@@ -328,7 +330,8 @@ async function tenantProfile(pool: Pool, tenantId: string): Promise<TenantRow> {
   const row = await one<TenantRow>(
     pool,
     `SELECT display_name AS "displayName", slug, status, default_timezone AS "defaultTimezone",
-            default_currency AS "defaultCurrency", country_code AS "countryCode"
+            default_currency AS "defaultCurrency", country_code AS "countryCode",
+            clinic_mode AS "clinicMode"
        FROM tenants WHERE tenant_id = $1 AND deleted_at IS NULL`,
     [tenantId],
   )
@@ -490,6 +493,7 @@ export function createClinicService(context: AuthContext) {
         timezone: profile.defaultTimezone,
         currencyCode: profile.defaultCurrency,
         countryCode: profile.countryCode,
+        clinicMode: profile.clinicMode,
       },
       contact: stored.contact ?? null,
       workingHours: stored.workingHours ?? [],
@@ -576,6 +580,48 @@ export function createClinicService(context: AuthContext) {
       return getSettings(request)
     } catch (error) {
       return mapWriteError(error, 'SETTINGS_CONFLICT', 'تعذر حفظ إعدادات العيادة.')
+    }
+  }
+
+  async function changeClinicMode(request: FastifyRequest, input: ChangeClinicModeInput) {
+    const current = actor(request)
+    const meta = requestMeta(request, config)
+    const before = await one<{ clinicMode: string }>(
+      pools.platform,
+      'SELECT clinic_mode AS "clinicMode" FROM tenants WHERE tenant_id = $1 AND deleted_at IS NULL',
+      [current.tenantId],
+    )
+    if (!before) fail(404, 'TENANT_NOT_FOUND', 'العيادة غير موجودة.')
+    try {
+      await withTenantTransaction(pools.tenant, current.tenantId, async (client) => {
+        await client.query('SELECT app.tenant_set_clinic_mode($1, $2, $3, $4)', [
+          current.tenantId,
+          input.clinicMode,
+          current.userId,
+          input.reason,
+        ])
+        await insertAudit(client, {
+          tenantId: current.tenantId,
+          actorId: current.userId,
+          action: input.clinicMode === 'solo' ? 'clinic_mode_solo_enabled' : 'clinic_mode_multi_enabled',
+          entityType: 'tenant',
+          entityId: current.tenantId,
+          reason: input.reason,
+          beforeJson: { clinicMode: before?.clinicMode ?? null },
+          afterJson: { clinicMode: input.clinicMode },
+          requestId: meta.requestId,
+          ipHash: meta.ipHash,
+        })
+      })
+      return getSettings(request)
+    } catch (error) {
+      if (isRaiseException(error)) {
+        const message = /active owner doctor profile/i.test(error.message)
+          ? 'يتطلب وضع العيادة الفردية ملف طبيب نشط مرتبطاً بمالك نشط.'
+          : 'تعذر تغيير وضع العيادة.'
+        fail(409, 'CLINIC_MODE_CONFLICT', message)
+      }
+      return mapWriteError(error, 'CLINIC_MODE_CONFLICT', 'تعذر تغيير وضع العيادة.')
     }
   }
 
@@ -1311,6 +1357,43 @@ export function createClinicService(context: AuthContext) {
     }
   }
 
+  /**
+   * The last active tenant owner cannot be demoted or disabled through staff
+   * management. This keeps every clinic administratively recoverable without
+   * creating an implicit platform-side tenant takeover path.
+   */
+  async function assertNotLastTenantOwner(
+    client: PoolClient,
+    tenantId: string,
+    membershipId: string,
+    nextRoleName: string | null,
+    nextStatus: string,
+  ): Promise<void> {
+    const before = await one<{ roleName: string; status: string }>(
+      client,
+      `SELECT r.name AS "roleName", m.status
+         FROM tenant_memberships m
+         JOIN roles r ON r.role_id = m.role_id AND r.scope = 'tenant'
+        WHERE m.tenant_id = $1 AND m.membership_id = $2`,
+      [tenantId, membershipId],
+    )
+    if (!before || before.roleName !== 'tenant_owner' || before.status !== 'active') return
+    const losesOwnerStatus = nextRoleName !== null && nextRoleName !== 'tenant_owner'
+    const losesActiveStatus = nextStatus !== 'active'
+    if (!losesOwnerStatus && !losesActiveStatus) return
+    const remaining = await one<{ total: string }>(
+      client,
+      `SELECT count(*)::text AS total
+         FROM tenant_memberships m
+         JOIN roles r ON r.role_id = m.role_id AND r.scope = 'tenant' AND r.name = 'tenant_owner'
+        WHERE m.tenant_id = $1 AND m.membership_id <> $2 AND m.status = 'active'`,
+      [tenantId, membershipId],
+    )
+    if (Number(remaining?.total ?? 0) === 0) {
+      fail(409, 'LAST_OWNER_PROTECTED', 'لا يمكن إزالة آخر مالك نشط للعيادة.')
+    }
+  }
+
   async function mutateStaff(request: FastifyRequest, id: string, input: StaffMutationInput) {
     const current = actor(request)
     const meta = requestMeta(request, config)
@@ -1354,6 +1437,7 @@ export function createClinicService(context: AuthContext) {
         }
       }
       const nextStatus = input.status ?? before.status
+      await assertNotLastTenantOwner(client, current.tenantId, id, targetRole, nextStatus)
       const row = await one<StaffRow>(
         client,
         `UPDATE tenant_memberships
@@ -1413,10 +1497,12 @@ export function createClinicService(context: AuthContext) {
     const current = actor(request)
     const meta = requestMeta(request, config)
     const revoked = await withTenantTransaction(pools.tenant, current.tenantId, async (client) => {
-      const before = await one<{ userId: string; status: string; revokedAt: Date | null }>(
+      const before = await one<{ userId: string; status: string; revokedAt: Date | null; roleName: string }>(
         client,
-        `SELECT m.user_id AS "userId", m.status, m.revoked_at AS "revokedAt"
-           FROM tenant_memberships m WHERE m.tenant_id = $1 AND m.membership_id = $2`,
+        `SELECT m.user_id AS "userId", m.status, m.revoked_at AS "revokedAt", r.name AS "roleName"
+           FROM tenant_memberships m
+           JOIN roles r ON r.role_id = m.role_id AND r.scope = 'tenant'
+          WHERE m.tenant_id = $1 AND m.membership_id = $2`,
         [current.tenantId, id],
       )
       if (!before) fail(404, 'STAFF_NOT_FOUND', 'الموظف غير موجود في هذه العيادة.')
@@ -1424,6 +1510,7 @@ export function createClinicService(context: AuthContext) {
         fail(409, 'SELF_MEMBERSHIP_PROTECTED', 'لا يمكن إلغاء وصولك الخاص من هنا.')
       }
       if (before.revokedAt) fail(409, 'ALREADY_REVOKED', 'تم إلغاء وصول هذا الموظف بالفعل.')
+      await assertNotLastTenantOwner(client, current.tenantId, id, before.roleName, 'suspended')
       await client.query(
         `UPDATE tenant_memberships
             SET status = 'suspended', revoked_at = now(), updated_at = now()
@@ -1813,6 +1900,7 @@ export function createClinicService(context: AuthContext) {
   return {
     getSettings,
     updateSettings,
+    changeClinicMode,
     listBranches,
     getBranch,
     createBranch,

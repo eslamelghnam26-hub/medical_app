@@ -437,6 +437,21 @@ export function PlatformOwnerDashboardPage({
   const canManageBilling =
     hasPlatformPermission(me, 'platform.invoices.manage') || hasPlatformPermission(me, 'platform.payments.manage')
 
+  // Narrower platform identities (for example `platform_super_admin`) must not
+  // be offered owner-only commercial sections at all. The server still
+  // enforces every permission; this only keeps the navigation truthful.
+  const visibleSections = useMemo<OwnerSection[]>(() => {
+    const sections: OwnerSection[] = ['overview']
+    if (canViewTenants) sections.push('clinics')
+    if (canViewSubscriptions) sections.push('subscriptions')
+    if (canViewUsers) sections.push('users')
+    if (canViewBilling) sections.push('payments')
+    if (canViewAudit) sections.push('audit')
+    return sections
+  }, [canViewTenants, canViewSubscriptions, canViewUsers, canViewBilling, canViewAudit])
+
+  const effectiveSection: OwnerSection = visibleSections.includes(section) ? section : 'overview'
+
   const dashboard = usePlatformResource<PlatformDashboard>(() => platformApi.dashboard(), 'dashboard', canViewTenants)
   const tenants = usePlatformResource(
     () => platformApi.listTenants({ page: tenantPage, pageSize: 10, search: query, status: tenantStatus, sort: tenantSort }),
@@ -1006,7 +1021,8 @@ export function PlatformOwnerDashboardPage({
 
   return (
     <OwnerShell
-      section={section}
+      section={effectiveSection}
+      visibleSections={visibleSections}
       navigate={navigateSection}
       onAction={setAnnouncement}
       query={searchInput}
@@ -1037,7 +1053,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'overview' ? (
+      {effectiveSection === 'overview' ? (
         <div className="space-y-5">
           <Header title="لوحة مالك المنصة" subtitle="مؤشرات المنصة من قاعدة البيانات مباشرة، بدون بيانات مرضى أو مدفوعات وهمية." />
           <ResourceView state={dashboard.state} empty="لا توجد مؤشرات متاحة.">
@@ -1090,7 +1106,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'clinics' ? (
+      {effectiveSection === 'clinics' ? (
         <div className="space-y-5">
           <Header
             title="إدارة العيادات"
@@ -1194,7 +1210,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'subscriptions' ? (
+      {effectiveSection === 'subscriptions' ? (
         <div className="space-y-5">
           <Header
             title="الاشتراكات والباقات"
@@ -1314,7 +1330,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'users' ? (
+      {effectiveSection === 'users' ? (
         <div className="space-y-5">
           <Header
             title="حسابات المنصة والعيادات"
@@ -1370,7 +1386,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'payments' ? (
+      {effectiveSection === 'payments' ? (
         <div className="space-y-5">
           <Header
             title="الفوترة والمدفوعات"
@@ -1554,7 +1570,7 @@ export function PlatformOwnerDashboardPage({
         </div>
       ) : null}
 
-      {section === 'audit' ? (
+      {effectiveSection === 'audit' ? (
         <div className="space-y-5">
           <Header title="سجل عمليات المنصة" subtitle="سجل تدقيق للإجراءات الإدارية فقط؛ لا يحتوي بيانات سريرية أو أسرار مصادقة." />
           <Panel title="العمليات">

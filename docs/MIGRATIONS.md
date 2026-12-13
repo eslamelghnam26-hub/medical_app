@@ -1,6 +1,6 @@
 # Database migrations
 
-Migrations live in `backend/migrations/*.sql` and are applied in filename order by `backend/src/db/migrate.ts` inside a single transaction. The runner records a SHA-256 checksum per file in `schema_migrations`, refuses to start if an already-applied file changed, takes `pg_advisory_xact_lock(1_164_805_828)`, enforces a 5-minute statement timeout and rejects gaps in migration numbering. A read-only `--status` mode is available. **Never edit applied migrations `0001`–`0011`.** Phase 6 remediation is `0008_clinical_hardening.sql`; Phase 7 is `0009_phase7_records.sql`; Phase 8 is `0010_phase8_clinical_portal.sql`; Phase 9 is `0011_phase9_billing_foundation.sql`; Phase 10 hardening is forward-only in `0012_phase10_hardening.sql`; the focused security remediation is forward-only in `0013_actor_context_hardening.sql`.
+Migrations live in `backend/migrations/*.sql` and are applied in filename order by `backend/src/db/migrate.ts` inside a single transaction. The runner records a SHA-256 checksum per file in `schema_migrations`, refuses to start if an already-applied file changed, takes `pg_advisory_xact_lock(1_164_805_828)`, enforces a 5-minute statement timeout and rejects gaps in migration numbering. A read-only `--status` mode is available. **Never edit applied migrations.** Phase 6 remediation is `0008_clinical_hardening.sql`; Phase 7 is `0009_phase7_records.sql`; Phase 8 is `0010_phase8_clinical_portal.sql`; Phase 9 is `0011_phase9_billing_foundation.sql`; Phase 10 hardening is forward-only in `0012_phase10_hardening.sql`; the focused security remediation is forward-only in `0013_actor_context_hardening.sql` and `0014_supabase_platform_rls.sql`; the access closure is forward-only in `0015_access_closure.sql`.
 
 ## Current chain
 
@@ -19,6 +19,8 @@ Migrations live in `backend/migrations/*.sql` and are applied in filename order 
 | `0011_phase9_billing_foundation.sql` | Phase 9 provider-neutral invoices, attempts, webhook ledger, refunds, notification outbox, permissions, RLS and guards |
 | `0012_phase10_hardening.sql` | Phase 10 composite tenant FKs for `0007` child tables and invoice-row locking for the refund cap |
 | `0013_actor_context_hardening.sql` | Verified transaction admin context for platform `SECURITY DEFINER` writes |
+| `0014_supabase_platform_rls.sql` | Supabase platform RLS alignment for the hosted database |
+| `0015_access_closure.sql` | Auth audit events, hashed platform-admin invitations, granular directory permissions, validated Solo/Multi clinic mode and transition history |
 
 ## What 0008 changes
 
@@ -83,15 +85,23 @@ Idempotency: function creation uses `CREATE OR REPLACE`, index uses `IF NOT EXIS
 - `platform_provision_owner_membership` also rejects an inactive inviter rather than only a missing row.
 - Existing grants and function signatures are unchanged; no request body can supply the trusted admin id. Earlier migration files are not edited.
 
+## What 0015 changes (access closure)
+
+- Adds `auth_events`, a bounded metadata-only authentication audit table. It stores hashed IP and user-agent values, never passwords, tokens, recovery codes, or TOTP secrets. Retention duration remains subject to owner/legal approval and is intentionally not invented by the migration.
+- Adds `platform_admin_invitations` with a unique hashed token, 24-hour expiry, single-use consumption, revocation timestamp and inviter attribution. Only a platform owner may invite another platform administrator.
+- Adds granular patient directory permissions and narrows role grants: receptionists receive directory-level patient identification only; clinical read/write permissions remain role- and ownership-gated. `platform_super_admin` receives support/view permissions without plan, subscription, payment, invoice or impersonation authority.
+- Adds `tenants.clinic_mode` (`solo` or `multi`) with a validated `app.tenant_set_clinic_mode` function and `tenant_clinic_mode_history`. Existing tenants with `owner_clinician_enabled` are backfilled to `solo`; new tenants default to `multi`. Moving to `multi` disables the owner-clinician flag but does not delete records, history or prior ownership.
+- Leaves all earlier migrations untouched. No patient, appointment, encounter, prescription, lab or billing history is deleted.
+
 ## Migration role requirement
 
 The validation query uses `SET LOCAL row_security = off` so `FORCE ROW LEVEL SECURITY` cannot hide existing rows from the check. The migration role must therefore be a superuser or have `BYPASSRLS`; otherwise PostgreSQL raises "query would be subject to row-level security" and the migration fails loudly instead of silently validating an empty view. The embedded test database uses the `postgres` superuser through `pools.migration`.
 
 ## Verification
 
-`backend/tests/integration/migrations.test.ts` starts a clean embedded PostgreSQL 16 database through `startTestDatabase()`, applies 0001–0013 in order, and asserts:
+`backend/tests/integration/migrations.test.ts` starts a clean embedded PostgreSQL 16 database through `startTestDatabase()`, applies 0001–0015 in order, and asserts:
 
-1. `schema_migrations` contains the exact ordered chain through 0013.
+1. `schema_migrations` contains the exact ordered chain through 0015.
 2. `schemaMirrorVerification`: `national_id_encrypted` is `bytea` in both Drizzle metadata and `pg_catalog`; the composite FK exists with `SET NULL (primary_physician_id)` and the old single-column FK does not; partial/partial-unique indexes exist in mirror and catalog; the tenant role lacks `DELETE` but retains `INSERT/SELECT/UPDATE` on appointments; trigger names/events/functions match `clinicalIntegrityTriggers`.
 3. Cross-tenant physician links are rejected and doctor deletion clears only the physician column.
 4. Direct `DELETE` attempts as the runtime role fail for signed encounter, signed prescription, final lab order and append-only events; owner-role attempts hit `app.reject_delete()`; signed/append-only `UPDATE` attempts still fail.
@@ -100,6 +110,7 @@ The validation query uses `SET LOCAL row_security = off` so `FORCE ROW LEVEL SEC
 7. Phase 9 tables exist with RLS/FORCE RLS and the expected grants/triggers; the Drizzle mirror matches columns/FKs/indexes, no card-like column exists, invoice/attempt/webhook/refund rewrites and deletes are rejected, and a refund above the remaining invoice amount is rejected by the database trigger.
 8. Phase 10 composite tenant FKs and the invoice-locking refund trigger are present; two concurrent oversized refund attempts cannot both succeed.
 9. `platformManagement.test.ts` proves that direct `SECURITY DEFINER` tenant provisioning fails without the verified admin context and when the supplied admin id differs from the transaction context.
+10. The `0015` closure tests verify the narrowed role grants, RLS coverage for auth events and clinic-mode history, clinic-mode validation/backfill, transition history reporting, and preservation of existing clinical records when Multi mode disables owner-clinician authority.
 
 Run only this file when checking remediation (the main agent runs the full suite): `npm --prefix clinic_saas/backend exec vitest run tests/integration/migrations.test.ts`.
 

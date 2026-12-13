@@ -132,15 +132,23 @@ beforeAll(async () => {
   planId = plan.rows[0]!.id
   tenantId = await createTenantFixture(`hardening-${Date.now()}`)
   otherTenantId = await createTenantFixture(`hardening-other-${Date.now()}`)
-  await db.pools.migration.query('UPDATE tenants SET owner_clinician_enabled = true WHERE tenant_id = $1', [tenantId])
+  await db.pools.migration.query(
+    "UPDATE tenants SET owner_clinician_enabled = true, clinic_mode = 'solo' WHERE tenant_id = $1",
+    [tenantId],
+  )
 
-  await createPasswordUser(db.pools, {
+  const owner = await createPasswordUser(db.pools, {
     identifier: 'hardening.owner@synthetic.example',
     password: syntheticPassword,
     fullName: 'Synthetic Hardening Owner',
     roleName: 'tenant_owner',
     tenantId,
   })
+  await db.pools.migration.query(
+    `INSERT INTO doctors (tenant_id, user_id, license_number, display_name, status)
+     VALUES ($1, $2, 'HARD-OWNER-LIC', 'Synthetic Hardening Owner', 'active')`,
+    [tenantId, owner.userId],
+  )
   ownerJar = new CookieJar()
   const ownerLogin = await postJson(app, ownerJar, '/api/v1/auth/login', {
     identifier: 'hardening.owner@synthetic.example',

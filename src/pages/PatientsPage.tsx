@@ -164,7 +164,7 @@ export function PatientsPage({ navigate, openNewPatient = false }: PatientsPageP
         setPage(1)
       }}
       userFullName={me?.user.fullName}
-      userRole={me?.memberships[0]?.roleName}
+      userRole={me?.memberships.find((membership) => membership.tenantId === me.activeTenantId)?.roleName}
     >
       <div className="flex w-full flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3">

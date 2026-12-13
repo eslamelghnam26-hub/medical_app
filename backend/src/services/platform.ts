@@ -8,6 +8,7 @@ import { hashIp, hmacHex, randomToken, tokenHash } from '../lib/crypto.js'
 import { hashPassword, passwordPolicy } from '../lib/password.js'
 import type {
   ActivateOwnerInput,
+  ActivatePlatformAdminInput,
   ChangeSubscriptionStatusInput,
   ChangeTenantStatusInput,
   ChangeUserStatusInput,
@@ -15,6 +16,7 @@ import type {
   CreatePlanInput,
   CreateSubscriptionInput,
   CreateTenantInput,
+  InvitePlatformAdminInput,
   SetOwnerClinicianInput,
   UpdatePlanInput,
   UpdateTenantInput,
@@ -917,6 +919,174 @@ export function createPlatformService(context: AuthContext) {
             afterJson: { tenantId: activation.tenantId, membershipStatus: 'active' },
           })
           return { status: 'ok', userId: activation.userId, tenantId: activation.tenantId }
+        })
+      } catch (error) {
+        return mapWriteError(error, 'ACTIVATION_INVALID', 'رابط التفعيل غير صالح أو منتهي.')
+      }
+    },
+
+    async invitePlatformAdmin(request: FastifyRequest, reply: FastifyReply, input: InvitePlatformAdminInput) {
+      sensitiveLimit(request, reply, 'platform-admin-invite', 20)
+      const actor = request.auth!.platformAdmin
+      if (!actor || actor.roleName !== 'platform_owner') {
+        fail(403, 'PLATFORM_OWNER_REQUIRED', 'دعوة مسؤولي المنصة متاحة لمالك المنصة فقط.')
+      }
+      const adminIdValue = adminId(request.auth!)
+      try {
+        return await withPlatformTransaction(pools.platform, async (client) => {
+          const existingUser = await one<{ userId: string; status: string }>(
+            client,
+            `SELECT user_id::text AS "userId", status
+               FROM users
+              WHERE lower(primary_email::text) = lower($1)`,
+            [input.email],
+          )
+          if (existingUser) {
+            const existingAdmin = await one<{ status: string }>(
+              client,
+              'SELECT status FROM platform_admins WHERE user_id = $1',
+              [existingUser.userId],
+            )
+            if (existingAdmin) fail(409, 'PLATFORM_ADMIN_CONFLICT', 'هذا المستخدم مسؤول منصة بالفعل.')
+            if (existingUser.status !== 'active') {
+              fail(409, 'PLATFORM_ADMIN_CONFLICT', 'لا يمكن دعوة حساب غير نشط.')
+            }
+          }
+          const user = existingUser ?? (await one<{ userId: string }>(
+            client,
+            `INSERT INTO users (full_name, primary_email, status) VALUES ($1, $2, 'active')
+             RETURNING user_id::text AS "userId"`,
+            [input.fullName, input.email],
+          ))!
+          const identity = await one<{ identityId: string; passwordHash: string | null }>(
+            client,
+            `SELECT identity_id AS "identityId", password_hash AS "passwordHash"
+               FROM identities WHERE user_id = $1 AND provider = 'password'`,
+            [user.userId],
+          )
+          if (identity?.passwordHash) {
+            fail(
+              409,
+              'PLATFORM_ADMIN_EXISTING_PASSWORD',
+              'لهذا الحساب كلمة مرور بالفعل ولا يمكن تحويله إلى دعوة مسؤول منصة.',
+            )
+          }
+          if (!identity) {
+            await client.query(
+              `INSERT INTO identities (user_id, provider, provider_key, password_hash)
+               VALUES ($1, 'password', $2, NULL)`,
+              [user.userId, hmacHex(config.SESSION_PEPPER, `identity:${input.email.trim().toLowerCase()}`)],
+            )
+          }
+          const openInvitation = await one<{ invitationId: string }>(
+            client,
+            `SELECT invitation_id AS "invitationId" FROM platform_admin_invitations
+              WHERE user_id = $1 AND consumed_at IS NULL AND revoked_at IS NULL FOR UPDATE`,
+            [user.userId],
+          )
+          if (openInvitation) fail(409, 'PLATFORM_ADMIN_INVITE_OPEN', 'توجد دعوة سارية لهذا المستخدم.')
+          const token = randomToken(32)
+          const expiresAt = new Date(Date.now() + 24 * 3_600_000)
+          const invitation = await one<{ invitationId: string }>(
+            client,
+            `INSERT INTO platform_admin_invitations
+               (user_id, role_name, token_hash, expires_at, invited_by_admin_id)
+             VALUES ($1, $2, $3, $4, $5)
+             RETURNING invitation_id::text AS "invitationId"`,
+            [user.userId, input.role, tokenHash(token, config.SESSION_PEPPER), expiresAt, adminIdValue],
+          )
+          await insertPlatformAudit(client, {
+            adminId: adminIdValue,
+            action: 'platform_admin_invited',
+            targetType: 'platform_admin_invitation',
+            targetId: invitation!.invitationId,
+            reason: input.reason,
+            afterJson: { userId: user.userId, role: input.role, expiresAt: expiresAt.toISOString() },
+          })
+          return {
+            status: 'ok',
+            invitationId: invitation!.invitationId,
+            userId: user.userId,
+            role: input.role,
+            activationToken: token,
+            expiresAt: expiresAt.toISOString(),
+          }
+        }, adminIdValue)
+      } catch (error) {
+        return mapWriteError(error, 'PLATFORM_ADMIN_INVITE_CONFLICT', 'تعذر إنشاء دعوة مسؤول المنصة.')
+      }
+    },
+
+    async activatePlatformAdmin(request: FastifyRequest, reply: FastifyReply, input: ActivatePlatformAdminInput) {
+      const tokenDigest = tokenHash(input.token, config.SESSION_PEPPER)
+      sensitiveLimit(request, reply, `platform-admin-activation:${tokenDigest}`, 10)
+      const password = passwordPolicy.safeParse(input.password)
+      if (!password.success) {
+        throw new AppError({
+          status: 400,
+          code: 'PASSWORD_POLICY',
+          message: 'كلمة المرور لا تستوفي السياسة المطلوبة.',
+          fieldErrors: zodFieldErrors(password.error),
+        })
+      }
+      try {
+        return await withPlatformTransaction(pools.platform, async (client) => {
+          const invitation = await one<{
+            invitationId: string
+            userId: string
+            roleName: string
+            expiresAt: Date
+            invitedByAdminId: string | null
+          }>(
+            client,
+            `SELECT invitation_id AS "invitationId", user_id AS "userId", role_name AS "roleName",
+                    expires_at AS "expiresAt", invited_by_admin_id AS "invitedByAdminId"
+               FROM platform_admin_invitations
+              WHERE token_hash = $1 AND consumed_at IS NULL AND revoked_at IS NULL
+              FOR UPDATE`,
+            [tokenDigest],
+          )
+          if (!invitation || new Date(invitation.expiresAt).getTime() <= Date.now()) {
+            fail(401, 'ACTIVATION_INVALID', 'رابط التفعيل غير صالح أو منتهي.')
+          }
+          const identity = await one<{ identityId: string; passwordHash: string | null }>(
+            client,
+            `SELECT identity_id AS "identityId", password_hash AS "passwordHash"
+               FROM identities WHERE user_id = $1 AND provider = 'password'`,
+            [invitation!.userId],
+          )
+          if (!identity || identity.passwordHash) {
+            fail(401, 'ACTIVATION_INVALID', 'رابط التفعيل غير صالح أو منتهي.')
+          }
+          const passwordHash = await hashPassword(password.data, config)
+          await client.query(
+            'UPDATE identities SET password_hash = $2, password_changed_at = now() WHERE identity_id = $1',
+            [identity.identityId, passwordHash],
+          )
+          await client.query(
+            `INSERT INTO platform_admins (user_id, role_name, status, grant_reason, granted_by_admin_id, mfa_required)
+             VALUES ($1, $2, 'active', $3, $4, true)`,
+            [
+              invitation!.userId,
+              invitation!.roleName,
+              `Platform admin invitation: ${invitation!.roleName}`,
+              invitation.invitedByAdminId ?? null,
+            ],
+          )
+          await client.query(
+            'UPDATE platform_admin_invitations SET consumed_at = now() WHERE invitation_id = $1',
+            [invitation!.invitationId],
+          )
+          await revokeSessionsInTransaction(client, invitation!.userId)
+          await insertPlatformAudit(client, {
+            adminId: null,
+            action: 'platform_admin_activated',
+            targetType: 'user',
+            targetId: invitation!.userId,
+            reason: 'Platform-admin activation token redeemed',
+            afterJson: { role: invitation!.roleName, mfaRequired: true },
+          })
+          return { status: 'ok', userId: invitation!.userId, role: invitation!.roleName }
         })
       } catch (error) {
         return mapWriteError(error, 'ACTIVATION_INVALID', 'رابط التفعيل غير صالح أو منتهي.')

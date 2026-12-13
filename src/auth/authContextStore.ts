@@ -13,6 +13,7 @@ export type AuthContextValue = {
   error: ApiError | null
   login: (identifier: string, password: string) => Promise<LoginOutcome>
   verifyMfa: (secret: string, challenge?: string) => Promise<{ status: 'ok'; me: Me; landing: AppRoute }>
+  selectTenant: (tenantId: string) => Promise<{ status: 'ok'; me: Me; landing: AppRoute }>
   logout: () => Promise<void>
   refresh: () => Promise<void>
   clearError: () => void

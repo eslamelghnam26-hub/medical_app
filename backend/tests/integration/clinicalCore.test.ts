@@ -309,18 +309,22 @@ describe('Phase 6 clinical core', () => {
     expect((await body(events)).length).toBeGreaterThan(1)
   })
 
-  it('enforces doctor object-level access to appointments', async () => {
+  it('lets doctors identify clinic-wide appointments while keeping clinical notes owner-scoped', async () => {
     const own = await getJson(app, doctorJar, `/api/v1/tenant/appointments/${appointmentId}`)
     expect(own.statusCode).toBe(200)
 
     const otherAppointment = await db.pools.migration.query<{ id: string }>(
-      `INSERT INTO appointments (tenant_id, patient_id, start_at, end_at, duration_minutes, status)
-       VALUES ($1, $2, now() + interval '1 day', now() + interval '1 day 30 minutes', 30, 'scheduled')
+      `INSERT INTO appointments (tenant_id, patient_id, doctor_id, start_at, end_at, duration_minutes, status, reason, notes)
+       VALUES ($1, $2, (SELECT doctor_id FROM doctors WHERE tenant_id = $1 AND user_id <> $3 LIMIT 1),
+               now() + interval '1 day', now() + interval '1 day 30 minutes', 30, 'scheduled',
+               'Synthetic other reason', 'Synthetic other notes')
        RETURNING appointment_id::text AS id`,
-      [tenantId, secondPatientId],
+      [tenantId, secondPatientId, doctorUserId],
     )
-    const hidden = await getJson(app, doctorJar, `/api/v1/tenant/appointments/${otherAppointment.rows[0]!.id}`)
-    expect(hidden.statusCode).toBe(404)
+    const other = await getJson(app, doctorJar, `/api/v1/tenant/appointments/${otherAppointment.rows[0]!.id}`)
+    expect(other.statusCode).toBe(200)
+    expect((await body(other)).reason).toBeNull()
+    expect((await body(other)).notes).toBeNull()
   })
 
   it('creates an encounter, signs it immutably and records corrections as new versions', async () => {
@@ -507,7 +511,12 @@ describe('Phase 6 clinical core', () => {
       password: syntheticPassword,
     })
     expect(login.statusCode).toBe(200)
-    const verified = await postJson(app, otherTenantJar, '/api/v1/auth/mfa/verify', { recoveryCode: ownerRecoveryCode })
+    const challengeId = (await body(login)).challengeId as string
+    expect(challengeId).toBeTruthy()
+    const verified = await postJson(app, otherTenantJar, '/api/v1/auth/mfa/verify', {
+      challengeId,
+      recoveryCode: ownerRecoveryCode,
+    })
     expect(verified.statusCode).toBe(200)
     const selected = await postJson(app, otherTenantJar, '/api/v1/auth/tenant', { tenantId: otherTenantId })
     expect(selected.statusCode).toBe(200)

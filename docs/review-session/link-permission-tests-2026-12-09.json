@@ -1,0 +1,1002 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-09T11:48:09.145Z",
+    "baseUrl": "https://expected-theta-straight-tribal.trycloudflare.com",
+    "tenants": {
+      "A": {
+        "id": "90011515-c9b2-46d3-8109-77238ea363fc",
+        "slug": "review-clinic-ux1",
+        "branches": 2,
+        "departments": 1,
+        "counts": {
+          "patients": 6,
+          "appointments": 6,
+          "encounters": 3,
+          "notes": 6,
+          "diagnoses": 3,
+          "prescriptions": 3,
+          "lab_orders": 3,
+          "lab_results": 3,
+          "observations": 7
+        }
+      },
+      "B": {
+        "id": "dff8282e-872a-4829-8cf7-4d5ffbb5ba73",
+        "slug": "review-complex-ux1",
+        "counts": {
+          "branches": 2,
+          "patients": 1
+        }
+      }
+    },
+    "totals": {
+      "checks": 80,
+      "passed": 80,
+      "failed": 0
+    },
+    "bySection": {
+      "session": {
+        "passed": 11,
+        "failed": 0
+      },
+      "patients": {
+        "passed": 6,
+        "failed": 0
+      },
+      "appointments": {
+        "passed": 7,
+        "failed": 0
+      },
+      "permissions": {
+        "passed": 7,
+        "failed": 0
+      },
+      "owner": {
+        "passed": 10,
+        "failed": 0
+      },
+      "doctor": {
+        "passed": 17,
+        "failed": 0
+      },
+      "nurse": {
+        "passed": 6,
+        "failed": 0
+      },
+      "accountant": {
+        "passed": 6,
+        "failed": 0
+      },
+      "isolation": {
+        "passed": 4,
+        "failed": 0
+      },
+      "platform": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "seededIds": {
+      "patients": [
+        "505a6049-885d-4192-98aa-8b14d5289ae9",
+        "419f81fd-09b2-403a-aaec-3f031959bfb5",
+        "d99d460d-54c3-4270-ae1b-6562cc1fe162",
+        "ce8676be-8fe8-4334-b575-a1151faae407",
+        "d1860e6d-8934-4538-ad6a-28309f3c2ce5",
+        "0c3762ca-da67-4d4e-94bf-287189432ddc"
+      ],
+      "appointments": [
+        "8336f837-a6f5-4234-9c45-13ccf50c9d8e",
+        "4889d213-7607-4b54-807f-ec3b2ff4f992",
+        "f0716b0e-98ff-4eb2-8137-993e0f2e5a5e",
+        "cbf8484e-d0e6-4ff9-a790-6447e3d8ef1a",
+        "1af9c85c-5749-4568-9f43-21f11b80c003",
+        "aef0161a-345e-4fd2-809b-a866b330fe03"
+      ],
+      "encounterId": "991c4972-4486-469d-903d-cfbb8a96cd32"
+    }
+  },
+  "results": [
+    {
+      "section": "session",
+      "check": "select tenant (reception)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريضة مراجعة — نورة (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريض مراجعة — فهد (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريض مراجعة — سلمى (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريض مراجعة — ماجد (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريض مراجعة — هند (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "patients",
+      "check": "register patient: مريض مراجعة — تركي (صناعي)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T09:00 (consultation)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T09:30 (follow_up)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T10:00 (consultation)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T11:00 (consultation)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T11:30 (consultation)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "book 2026-12-10T12:00 (consultation)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "already seeded (reused)"
+    },
+    {
+      "section": "appointments",
+      "check": "reception queue",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "items=6"
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from clinical record",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from timeline",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from lab results",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from prescriptions",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from creating encounter",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from staff list",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "permissions",
+      "check": "reception blocked from audit",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant (clinic owner)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "settings read",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "settings update (timezone, same value)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "staff list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "doctors list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "patient directory",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "patient clinical record",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "appointments list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "audit log",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "branches list (2 expected)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "owner",
+      "check": "departments list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant (doctor one)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "appointments list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "seeded appointments visible to treating doctor",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": "visibleOwn=true total=6"
+    },
+    {
+      "section": "doctor",
+      "check": "create encounter from appointment",
+      "expected": [
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "add chief complaint note",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "add examination note",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "add diagnosis (K30)",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "record vitals",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": "systolic_bp",
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "sign encounter",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "create prescription",
+      "expected": [
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "add prescription item",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "sign prescription",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "order lab test",
+      "expected": [
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "record lab result",
+      "expected": [
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "verify lab result",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "read full clinical record",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "doctor blocked from staff management",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "doctor",
+      "check": "doctor blocked from audit",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant (nurse)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "patient directory",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "clinical record (support role)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "record vitals",
+      "expected": [
+        200,
+        201
+      ],
+      "status": 201,
+      "ok": true,
+      "code": "heart_rate",
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "blocked from creating patients",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "blocked from creating encounters",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "nurse",
+      "check": "blocked from prescriptions",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant (accountant)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "billing summary",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "invoices list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "blocked from patient directory",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "blocked from clinical record",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PERMISSION_DENIED",
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "platform invoice creation not available to tenant accountant",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PLATFORM_FORBIDDEN",
+      "note": null
+    },
+    {
+      "section": "accountant",
+      "check": "blocked from revenue report (platform only)",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PLATFORM_FORBIDDEN",
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant (isolation)",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "isolation",
+      "check": "cross-tenant patient record blocked",
+      "expected": [
+        403,
+        404
+      ],
+      "status": 404,
+      "ok": true,
+      "code": "PATIENT_NOT_FOUND",
+      "note": null
+    },
+    {
+      "section": "isolation",
+      "check": "cross-tenant branch read blocked",
+      "expected": [
+        403,
+        404
+      ],
+      "status": 404,
+      "ok": true,
+      "code": "BRANCH_NOT_FOUND",
+      "note": null
+    },
+    {
+      "section": "isolation",
+      "check": "switching to another tenant blocked",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "TENANT_FORBIDDEN",
+      "note": null
+    },
+    {
+      "section": "isolation",
+      "check": "own tenant still works after denied switch",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "logout",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "session cleared (me returns 401)",
+      "expected": [
+        401
+      ],
+      "status": 401,
+      "ok": true,
+      "code": "AUTHENTICATION_REQUIRED",
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "login again after logout",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "select tenant again",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "session",
+      "check": "permissions endpoint after relogin",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "platform owner dashboard",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "platform owner tenants list",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "platform owner audit",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "super admin dashboard",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "super admin cannot invite admins (owner-only)",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "PLATFORM_OWNER_REQUIRED",
+      "note": null
+    },
+    {
+      "section": "platform",
+      "check": "super admin cannot access tenant clinic APIs",
+      "expected": [
+        401,
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "code": "TENANT_SCOPE_FORBIDDEN",
+      "note": null
+    }
+  ]
+}
