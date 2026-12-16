@@ -92,18 +92,17 @@ export const envSchema = z.object({
 
   const placeholderPattern = /change-me|replace-with|placeholder|example/i
 
-  let corsOrigin: URL | undefined
-  try {
-    corsOrigin = new URL(value.CORS_ORIGIN)
-  } catch {
-    corsOrigin = undefined
-  }
-  if (
-    !corsOrigin ||
-    !value.CORS_ORIGIN.startsWith('https://') ||
-    /^(localhost|127\.0\.0\.1)$/i.test(corsOrigin.hostname)
-  ) {
-    addIssue('CORS_ORIGIN', 'Production CORS_ORIGIN must be an explicit HTTPS origin')
+  const corsOrigins = value.CORS_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean)
+  const invalidCorsOrigin = corsOrigins.length === 0 || corsOrigins.some((origin) => {
+    try {
+      const parsed = new URL(origin)
+      return parsed.protocol !== 'https:' || /^(localhost|127\.0\.0\.1)$/i.test(parsed.hostname)
+    } catch {
+      return true
+    }
+  })
+  if (invalidCorsOrigin) {
+    addIssue('CORS_ORIGIN', 'Production CORS_ORIGIN must contain explicit HTTPS origin(s)')
   }
   if (!value.COOKIE_SECURE) {
     addIssue('COOKIE_SECURE', 'Production must enable COOKIE_SECURE')
@@ -119,8 +118,8 @@ export const envSchema = z.object({
   }
   if (
     placeholderPattern.test(value.SESSION_PEPPER) ||
-    !/^[A-Za-z0-9+/]+={0,2}$/.test(value.SESSION_PEPPER) ||
-    Buffer.from(value.SESSION_PEPPER, 'base64').length < 32
+    (!/^[A-Za-z0-9+/]+={0,2}$/.test(value.SESSION_PEPPER) && !/^[A-Za-z0-9_-]+={0,2}$/.test(value.SESSION_PEPPER)) ||
+    Buffer.from(value.SESSION_PEPPER.replace(/-/g, '+').replace(/_/g, '/'), 'base64').length < 32
   ) {
     addIssue('SESSION_PEPPER', 'Production SESSION_PEPPER must be a unique base64-encoded value of at least 32 bytes')
   }
