@@ -39,6 +39,7 @@ async function getApp(): Promise<FastifyInstance> {
 type VercelLikeRequest = {
   method?: string
   url?: string
+  query?: Record<string, string | string[] | undefined>
   headers?: Record<string, string | string[] | undefined>
   body?: unknown
 }
@@ -54,10 +55,12 @@ type VercelLikeResponse = {
 export default async function handler(req: VercelLikeRequest, res: VercelLikeResponse): Promise<void> {
   const app = await getApp()
 
-  // Vercel strips the `/api` prefix before invoking a function under `/api/*`.
-  // The Fastify routes are registered with `/api/v1`, so restore the prefix.
-  const rawUrl = req.url ?? '/'
-  req.url = rawUrl.startsWith('/api/') ? rawUrl : `/api${rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`}`
+  const rewritten = req.query?.path
+  const requested = Array.isArray(rewritten) ? rewritten[0] : rewritten
+  const rawUrl = requested ?? req.url ?? '/'
+  req.url = rawUrl.startsWith('/api/')
+    ? rawUrl
+    : `/api${rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`}`
 
   await new Promise<void>((resolve, reject) => {
     let settled = false
