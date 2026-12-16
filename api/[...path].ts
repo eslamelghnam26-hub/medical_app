@@ -44,37 +44,33 @@ type VercelLikeRequest = {
 }
 
 type VercelLikeResponse = {
+  on?(event: string, listener: () => void): void
+  once?(event: string, listener: () => void): void
   statusCode: number
-  setHeader(name: string, value: string | string[]): void
-  end(body?: string | Buffer): void
+  setHeader?(name: string, value: string | string[]): void
+  end?(body?: string | Buffer): void
 }
 
 export default async function handler(req: VercelLikeRequest, res: VercelLikeResponse): Promise<void> {
   const app = await getApp()
 
-  const headers: Record<string, string | string[]> = {}
-  for (const [name, value] of Object.entries(req.headers ?? {})) {
-    if (typeof value === 'string' || Array.isArray(value)) headers[name] = value
-  }
+  await new Promise<void>((resolve, reject) => {
+    let settled = false
+    const done = (error?: unknown) => {
+      if (settled) return
+      settled = true
+      if (error) reject(error)
+      else resolve()
+    }
 
-  const method = (req.method ?? 'GET').toUpperCase()
-  const payload =
-    method === 'GET' || method === 'HEAD'
-      ? undefined
-      : typeof req.body === 'string'
-        ? req.body
-        : JSON.stringify(req.body ?? {})
+    res.once?.('finish', () => done())
+    res.once?.('close', () => done())
+    res.on?.('error', (error: unknown) => done(error))
 
-  const injected = await app.inject({
-    method: method as 'GET' | 'POST' | 'PATCH' | 'DELETE' | 'HEAD',
-    url: req.url ?? '/',
-    headers,
-    payload,
+    try {
+      app.server.emit('request', req, res)
+    } catch (error) {
+      done(error)
+    }
   })
-
-  res.statusCode = injected.statusCode
-  for (const [name, value] of Object.entries(injected.headers)) {
-    if (typeof value === 'string' || Array.isArray(value)) res.setHeader(name, value)
-  }
-  res.end(injected.rawPayload)
 }
