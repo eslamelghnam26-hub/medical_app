@@ -5,7 +5,7 @@ import { usePlatformResource } from '../../hooks/usePlatformResource'
 import { useSubmitLock } from '../../hooks/useSubmitLock'
 import { ensureList } from '../../lib/apiValidation'
 import { ApiError } from '../../lib/authApi'
-import { clinicApi, type Doctor } from '../../lib/clinicApi'
+import { clinicApi, type Department, type Doctor } from '../../lib/clinicApi'
 import { clinicalApi, type ClinicalAppointment, type ClinicalPatient } from '../../lib/clinicalApi'
 import { tenantToday } from '../../lib/dateTime'
 import { createAppointmentFormSchema } from '../../schemas/clinical'
@@ -16,13 +16,21 @@ type Mode = 'doctor' | 'reception'
 
 type BookingDraft = {
   patientId: string
+  departmentId: string
   doctorId: string
   startAt: string
   durationMinutes: string
   reason: string
 }
 
-const emptyBooking: BookingDraft = { patientId: '', doctorId: '', startAt: '', durationMinutes: '30', reason: '' }
+const emptyBooking: BookingDraft = {
+  patientId: '',
+  departmentId: '',
+  doctorId: '',
+  startAt: '',
+  durationMinutes: '30',
+  reason: '',
+}
 
 function errorsFrom(error: unknown): Record<string, string[]> {
   return error instanceof ApiError ? error.fieldErrors : {}
@@ -62,9 +70,20 @@ export function AppointmentsWorkspace({
     `patients:${revision}`,
     canCreate,
   )
+  const departments = usePlatformResource(
+    () => clinicApi.listDepartments({ pageSize: 100, status: 'active' }).then(ensureList<Department>),
+    'appointment-departments',
+    canCreate,
+  )
   const doctors = usePlatformResource(
-    () => clinicApi.listDoctors({ pageSize: 50 }).then(ensureList<Doctor>),
-    'doctors',
+    () =>
+      clinicApi
+        .listDoctors({
+          pageSize: 50,
+          ...(draft.departmentId ? { departmentId: draft.departmentId } : {}),
+        })
+        .then(ensureList<Doctor>),
+    `doctors:${draft.departmentId || 'all'}`,
     canCreate,
   )
   const rows = resource.state.data?.items ?? []
@@ -132,6 +151,10 @@ export function AppointmentsWorkspace({
   const submitBooking = () => {
     setErrors({})
     setSubmitError('')
+    if (mode === 'reception' && !draft.departmentId) {
+      setErrors({ departmentId: ['اختر العيادة أولاً.'] })
+      return
+    }
     const parsed = createAppointmentFormSchema.safeParse(draft)
     if (!parsed.success) {
       const next: Record<string, string[]> = {}
@@ -146,6 +169,7 @@ export function AppointmentsWorkspace({
       try {
         await clinicalApi.createAppointment({
           ...parsed.data,
+          departmentId: draft.departmentId || undefined,
           ...(draft.doctorId ? { doctorId: draft.doctorId } : {}),
         })
         setBooking(false)
@@ -301,6 +325,18 @@ export function AppointmentsWorkspace({
           </Field>
           <Field label="المدة بالدقائق" error={errors.durationMinutes?.[0]}>
             <input type="number" min={5} max={480} className={inputClass} value={draft.durationMinutes} onChange={(event) => setDraft({ ...draft, durationMinutes: event.target.value })} />
+          </Field>
+          <Field label="العيادة" error={errors.departmentId?.[0]}>
+            <select
+              className={inputClass}
+              value={draft.departmentId}
+              onChange={(event) => setDraft({ ...draft, departmentId: event.target.value, doctorId: '' })}
+            >
+              <option value="">{mode === 'reception' ? 'اختر العيادة أولاً' : 'بدون عيادة محددة'}</option>
+              {(departments.state.data?.items ?? []).map((department) => (
+                <option key={department.id} value={department.id}>{department.name}</option>
+              ))}
+            </select>
           </Field>
           <Field label="الطبيب (اختياري)">
             <select className={inputClass} value={draft.doctorId} onChange={(event) => setDraft({ ...draft, doctorId: event.target.value })}>

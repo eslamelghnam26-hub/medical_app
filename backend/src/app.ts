@@ -17,7 +17,9 @@ import { createAuthRoutes } from './routes/auth.js'
 import { createPortalRoutes, createProtectedRoutes } from './routes/portalAuth.js'
 import { createPortalRoutes as createPortalDataRoutes } from './routes/portal.js'
 import { createPlatformRoutes } from './routes/platform.js'
+import { createMedicalCenterRoutes } from './routes/center.js'
 import { createPlatformService } from './services/platform.js'
+import { createMedicalCenterService } from './services/center.js'
 import { createBillingRoutes, createWebhookRoutes } from './routes/billing.js'
 import { createBillingService } from './services/billing.js'
 import { createClinicRoutes } from './routes/clinic.js'
@@ -129,6 +131,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     await app.register(createProtectedRoutes(options.authContext, service), { prefix: '/api/v1' })
     const platformService = createPlatformService(options.authContext)
     await app.register(createPlatformRoutes(options.authContext, platformService), { prefix: '/api/v1' })
+    const medicalCenterService = createMedicalCenterService(options.authContext)
+    await app.register(createMedicalCenterRoutes(options.authContext, medicalCenterService), { prefix: '/api/v1' })
     const billingService = createBillingService(options.authContext)
     await app.register(createBillingRoutes(options.authContext, billingService), { prefix: '/api/v1' })
     // Encapsulated raw-body scope: the webhook signature must be verified over

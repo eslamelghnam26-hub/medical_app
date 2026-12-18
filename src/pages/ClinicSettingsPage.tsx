@@ -3,6 +3,7 @@ import { queryFromHash, type Navigate } from '../appRoutes'
 import { useAuth } from '../auth/useAuth'
 import { ApiError } from '../lib/authApi'
 import { billingApi, type BillingInvoice } from '../lib/billingApi'
+import { formatMoney } from '../lib/money'
 import { usePlatformResource } from '../hooks/usePlatformResource'
 import {
   clinicApi,
@@ -1026,8 +1027,7 @@ export function ClinicSettingsPage({ navigate }: ClinicSettingsPageProps) {
 
   const billingSection = () => {
     if (!canViewBilling) return renderDenied('tenant.billing.view')
-    const money = (minor: number, currency: string) =>
-      `${new Intl.NumberFormat('en-US').format(minor / 100)} ${currency}`
+    const money = (minor: number, currency: string) => formatMoney(minor, currency)
     const summary = billingSummary.state.data
     const invoices = billingInvoices.state.data?.items ?? []
     return (

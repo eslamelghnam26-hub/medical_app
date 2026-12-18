@@ -64,7 +64,7 @@ export function MfaEnrollmentScreen() {
   }
 
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
+    <main dir="rtl" lang="ar-EG" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
       <div className="w-full max-w-lg rounded-card border border-line bg-white p-6 shadow-card">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-brand-800" aria-hidden="true" />

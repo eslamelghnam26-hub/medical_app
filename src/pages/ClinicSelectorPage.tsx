@@ -23,7 +23,7 @@ export function ClinicSelectorPage({ navigate }: { navigate: Navigate }) {
   }
 
   return (
-    <main dir="rtl" lang="ar" className="min-h-screen bg-slate-50 px-4 py-10 font-sans text-ink">
+    <main dir="rtl" lang="ar-EG" className="min-h-screen bg-slate-50 px-4 py-10 font-sans text-ink">
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-5">
         <header className="text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">

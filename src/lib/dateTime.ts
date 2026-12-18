@@ -1,5 +1,5 @@
 const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/
-const arabicGregorian = 'ar-SA-u-ca-gregory-nu-latn'
+const arabicGregorian = 'ar-EG-u-ca-gregory-nu-latn'
 
 function browserTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'

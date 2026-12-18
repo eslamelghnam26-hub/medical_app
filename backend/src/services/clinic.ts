@@ -100,6 +100,7 @@ type DoctorRow = {
   branchName: string | null
   departmentId: string | null
   departmentName: string | null
+  clinicIds: string[] | null
   licenseNumber: string | null
   displayName: string
   bio: string | null
@@ -462,6 +463,8 @@ function doctorDto(row: DoctorRow) {
     branchName: row.branchName,
     departmentId: row.departmentId,
     departmentName: row.departmentName,
+    clinicIds:
+      row.clinicIds?.length ? row.clinicIds : row.departmentId ? [row.departmentId] : [],
     licenseNumber: row.licenseNumber,
     displayName: row.displayName,
     bio: row.bio,
@@ -1687,7 +1690,7 @@ export function createClinicService(context: AuthContext) {
       }
       if (query.departmentId) {
         params.push(query.departmentId)
-        clauses.push(`d.department_id = $${params.length}`)
+        clauses.push(`(d.department_id = $${params.length} OR $${params.length}::uuid = ANY(d.clinic_ids))`)
       }
       const sort = query.sort === 'created' ? 'd.created_at DESC' : 'd.display_name ASC'
       const { limit, offset } = pagination(query)
@@ -1696,7 +1699,8 @@ export function createClinicService(context: AuthContext) {
         client,
         `SELECT d.doctor_id AS "doctorId", d.user_id AS "userId",
                 d.branch_id AS "branchId", b.name AS "branchName", d.department_id AS "departmentId",
-                dep.name AS "departmentName", d.license_number AS "licenseNumber", d.display_name AS "displayName",
+                dep.name AS "departmentName", d.clinic_ids AS "clinicIds",
+                d.license_number AS "licenseNumber", d.display_name AS "displayName",
                 d.bio, d.status, d.created_at AS "createdAt", d.updated_at AS "updatedAt",
                 count(*) OVER () AS total
            FROM doctors d
@@ -1707,8 +1711,20 @@ export function createClinicService(context: AuthContext) {
         params,
       )
       const enriched = await enrichDoctors(pools.platform, rows)
+      const fullDirectory = current.permissions.includes('tenant.doctors.view')
       return {
-        items: enriched.map(doctorDto),
+        items: enriched.map((row) => {
+          if (fullDirectory) return doctorDto(row)
+          const dto = doctorDto(row)
+          return {
+            id: dto.id,
+            displayName: dto.displayName,
+            departmentId: dto.departmentId,
+            departmentName: dto.departmentName,
+            clinicIds: dto.clinicIds,
+            status: dto.status,
+          }
+        }),
         page: query.page,
         pageSize: query.pageSize,
         total: rows.length ? number(rows[0]!.total) : 0,
@@ -1723,7 +1739,8 @@ export function createClinicService(context: AuthContext) {
         client,
         `SELECT d.doctor_id AS "doctorId", d.user_id AS "userId",
                 d.branch_id AS "branchId", b.name AS "branchName", d.department_id AS "departmentId",
-                dep.name AS "departmentName", d.license_number AS "licenseNumber", d.display_name AS "displayName",
+                dep.name AS "departmentName", d.clinic_ids AS "clinicIds",
+                d.license_number AS "licenseNumber", d.display_name AS "displayName",
                 d.bio, d.status, d.created_at AS "createdAt", d.updated_at AS "updatedAt"
            FROM doctors d
            LEFT JOIN branches b ON b.branch_id = d.branch_id
@@ -1748,6 +1765,24 @@ export function createClinicService(context: AuthContext) {
     if (!membership) fail(400, 'INVALID_DOCTOR_USER', 'المستخدم المحدد ليس عضواً نشطاً في هذه العيادة.')
   }
 
+  async function assertDoctorClinics(client: PoolClient, tenantId: string, clinicIds: string[]) {
+    if (!clinicIds.length) return
+    if (new Set(clinicIds).size !== clinicIds.length) {
+      fail(400, 'DUPLICATE_CLINIC_ASSIGNMENT', 'العيادة اتكررت في قائمة التعيين.')
+    }
+    const row = await one<{ total: string }>(
+      client,
+      `SELECT count(DISTINCT department_id)::text AS total
+         FROM departments
+        WHERE tenant_id = $1 AND department_id = ANY($2::uuid[])
+          AND status = 'active' AND deleted_at IS NULL`,
+      [tenantId, clinicIds],
+    )
+    if (Number(row?.total ?? 0) !== clinicIds.length) {
+      fail(400, 'INVALID_CLINIC_ASSIGNMENT', 'إحدى العيادات المختارة غير صالحة أو مقفولة.')
+    }
+  }
+
   async function createDoctor(request: FastifyRequest, input: CreateDoctorInput) {
     const current = actor(request)
     const meta = requestMeta(request, config)
@@ -1757,13 +1792,16 @@ export function createClinicService(context: AuthContext) {
         await assertBranch(client, current.tenantId, input.branchId)
         await assertDepartment(client, current.tenantId, input.departmentId, input.branchId)
         await assertDoctorUser(client, current.tenantId, input.userId)
+        const clinicIds = input.clinicIds ?? (input.departmentId ? [input.departmentId] : [])
+        await assertDoctorClinics(client, current.tenantId, clinicIds)
         const row = await one<DoctorRow>(
           client,
           `INSERT INTO doctors (
-             tenant_id, user_id, branch_id, department_id, license_number, display_name, bio, status, created_by, updated_by
-           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
+             tenant_id, user_id, branch_id, department_id, license_number, display_name, bio, status,
+             clinic_ids, created_by, updated_by
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::uuid[], $10, $10)
            RETURNING doctor_id AS "doctorId", user_id AS "userId", branch_id AS "branchId",
-                     department_id AS "departmentId", license_number AS "licenseNumber",
+                     department_id AS "departmentId", clinic_ids AS "clinicIds", license_number AS "licenseNumber",
                      display_name AS "displayName", bio, status, created_at AS "createdAt", updated_at AS "updatedAt"`,
           [
             current.tenantId,
@@ -1774,6 +1812,7 @@ export function createClinicService(context: AuthContext) {
             input.displayName,
             input.bio ?? null,
             input.status,
+            clinicIds,
             current.userId,
           ],
         )
@@ -1803,7 +1842,8 @@ export function createClinicService(context: AuthContext) {
         const before = await one<DoctorRow>(
           client,
           `SELECT doctor_id AS "doctorId", user_id AS "userId", branch_id AS "branchId",
-                  department_id AS "departmentId", license_number AS "licenseNumber",
+                  department_id AS "departmentId", clinic_ids AS "clinicIds",
+                  license_number AS "licenseNumber",
                   display_name AS "displayName", bio, status, created_at AS "createdAt", updated_at AS "updatedAt"
              FROM doctors WHERE tenant_id = $1 AND doctor_id = $2 AND deleted_at IS NULL`,
           [current.tenantId, id],
@@ -1815,14 +1855,26 @@ export function createClinicService(context: AuthContext) {
         await assertBranch(client, current.tenantId, branchId)
         await assertDepartment(client, current.tenantId, departmentId, branchId)
         await assertDoctorUser(client, current.tenantId, userId)
+        const clinicIds = input.clinicIds !== undefined
+          ? input.clinicIds
+          : input.departmentId !== undefined && input.departmentId !== before.departmentId
+            ? [input.departmentId].filter((value): value is string => Boolean(value))
+            : before.clinicIds?.length
+              ? before.clinicIds
+              : departmentId
+                ? [departmentId]
+                : []
+        await assertDoctorClinics(client, current.tenantId, clinicIds)
         const row = await one<DoctorRow>(
           client,
           `UPDATE doctors
               SET user_id = $3, branch_id = $4, department_id = $5, license_number = $6,
-                  display_name = $7, bio = $8, status = $9, updated_by = $10, updated_at = now()
+                  display_name = $7, bio = $8, status = $9, clinic_ids = $10::uuid[],
+                  updated_by = $11, updated_at = now()
             WHERE tenant_id = $1 AND doctor_id = $2 AND deleted_at IS NULL
             RETURNING doctor_id AS "doctorId", user_id AS "userId", branch_id AS "branchId",
-                      department_id AS "departmentId", license_number AS "licenseNumber",
+                      department_id AS "departmentId", clinic_ids AS "clinicIds",
+                      license_number AS "licenseNumber",
                       display_name AS "displayName", bio, status, created_at AS "createdAt", updated_at AS "updatedAt"`,
           [
             current.tenantId,
@@ -1834,6 +1886,7 @@ export function createClinicService(context: AuthContext) {
             input.displayName ?? before.displayName,
             input.bio !== undefined ? input.bio : before.bio,
             input.status ?? before.status,
+            clinicIds,
             current.userId,
           ],
         )

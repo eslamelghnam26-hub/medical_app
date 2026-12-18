@@ -375,6 +375,18 @@ async function assertReferences(
     )
     if (!row) fail(400, 'INVALID_DEPARTMENT_REFERENCE', 'القسم المحدد غير صالح في هذه العيادة.')
   }
+  if (doctorId && departmentId) {
+    const row = await one(
+      client,
+      `SELECT doctor_id FROM doctors
+        WHERE tenant_id = $1 AND doctor_id = $2 AND status = 'active' AND deleted_at IS NULL
+          AND (department_id = $3::uuid OR $3::uuid = ANY(clinic_ids))`,
+      [tenantId, doctorId, departmentId],
+    )
+    if (!row) {
+      fail(400, 'DOCTOR_CLINIC_ASSIGNMENT_INVALID', 'الطبيب غير معين على العيادة المختارة.')
+    }
+  }
 }
 
 async function assertPatientEntitlement(context: AuthContext, tenantId: string): Promise<void> {

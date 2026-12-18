@@ -111,6 +111,7 @@ export type Doctor = {
   branchName: string | null
   departmentId: string | null
   departmentName: string | null
+  clinicIds?: string[]
   licenseNumber: string | null
   displayName: string
   bio: string | null

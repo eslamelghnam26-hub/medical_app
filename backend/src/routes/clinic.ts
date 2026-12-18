@@ -34,7 +34,9 @@ export function createClinicRoutes(context: AuthContext, service: ClinicService)
   const manageSettings = { preHandler: requireTenantPermission(context, ['tenant.settings.manage']) }
   const viewStaff = { preHandler: requireTenantPermission(context, ['tenant.staff.view']) }
   const manageStaff = { preHandler: requireTenantPermission(context, ['tenant.staff.manage']) }
-  const viewDoctors = { preHandler: requireTenantPermission(context, ['tenant.doctors.view']) }
+  const viewDoctors = {
+    preHandler: requireTenantPermission(context, ['tenant.doctors.view', 'tenant.doctors.directory.read']),
+  }
   const manageDoctors = { preHandler: requireTenantPermission(context, ['tenant.doctors.manage']) }
   const viewAudit = { preHandler: requireTenantPermission(context, ['tenant.audit.view']) }
 

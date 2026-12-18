@@ -44,9 +44,9 @@ const PatientPortalPage = lazy(() =>
 const PatientsPage = lazy(() =>
   import('./pages/PatientsPage').then((module) => ({ default: module.PatientsPage })),
 )
-const PlatformOwnerDashboardPage = lazy(() =>
-  import('./pages/PlatformOwnerDashboardPage').then((module) => ({
-    default: module.PlatformOwnerDashboardPage,
+const MedicalCenterAdminPage = lazy(() =>
+  import('./pages/MedicalCenterAdminPage').then((module) => ({
+    default: module.MedicalCenterAdminPage,
   })),
 )
 const PrescriptionsPage = lazy(() =>
@@ -58,7 +58,7 @@ const ReceptionWorkspacePage = lazy(() =>
 
 function LoadingScreen() {
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 font-sans text-ink">
+    <main dir="rtl" lang="ar-EG" className="flex min-h-screen items-center justify-center bg-slate-50 font-sans text-ink">
       <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-card border border-line bg-white px-6 py-8 text-center shadow-raised">
         <Loader2 className="h-6 w-6 animate-spin text-brand-600 motion-reduce:animate-none" aria-hidden="true" />
         <p className="text-sm font-semibold text-ink">جارٍ التحقق من الجلسة...</p>
@@ -72,7 +72,7 @@ function ForbiddenScreen({ me, navigate }: { me: Me; navigate: Navigate }) {
   const { logout } = useAuth()
   const landing = landingRoute(me)
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-ink">
+    <main dir="rtl" lang="ar-EG" className="flex min-h-screen items-center justify-center bg-slate-50 p-4 font-sans text-ink">
       <div className="flex w-full max-w-md flex-col items-center gap-3 rounded-card border border-line bg-white p-6 text-center shadow-raised">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">
           <ShieldAlert className="h-6 w-6" />
@@ -178,7 +178,7 @@ function AppRoutes() {
   if (!canAccess(route, me)) return <ForbiddenScreen me={me} navigate={navigate} />
 
   if (route === 'owner') {
-    return <PlatformOwnerDashboardPage navigate={navigate} section={query.section} />
+    return <MedicalCenterAdminPage navigate={navigate} section={query.section} />
   }
 
   if (route === 'portal') {

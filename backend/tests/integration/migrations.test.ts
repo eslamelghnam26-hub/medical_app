@@ -279,6 +279,7 @@ describe('0008 clinical hardening migration', () => {
       '0013_actor_context_hardening.sql',
       '0014_supabase_platform_rls.sql',
       '0015_access_closure.sql',
+      '0016_single_medical_center.sql',
     ])
   })
 

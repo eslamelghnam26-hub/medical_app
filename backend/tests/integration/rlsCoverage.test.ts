@@ -46,6 +46,7 @@ const TENANT_OWNED_TABLES = [
 const PLATFORM_OWNED_TENANT_TABLES = [
   'account_activations',
   'auth_events',
+  'medical_centers',
   'subscription_history',
   'tenant_clinic_mode_history',
   'tenant_status_history',

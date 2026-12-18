@@ -24,6 +24,7 @@ export const createPatientFormSchema = z.object({
 export const createAppointmentFormSchema = z
   .object({
     patientId: z.string().uuid('اختر مريضًا صالحًا'),
+    departmentId: z.string().uuid('اختر عيادة صالحة').optional().or(z.literal('')),
     startAt: localDateTime,
     durationMinutes: z.coerce.number().int().min(5).max(480),
     reason: z.string().trim().max(1000).optional(),

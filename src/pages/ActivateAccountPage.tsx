@@ -212,7 +212,7 @@ export function ActivateAccountPage({ kind, token: initialToken = '', onDone }: 
 
 function ActivationShell({ children }: { children: ReactNode }) {
   return (
-    <main dir="rtl" lang="ar" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8 font-sans text-ink">
+    <main dir="rtl" lang="ar-EG" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8 font-sans text-ink">
       <div className="w-full max-w-md rounded-card border border-line bg-white p-6 shadow-raised sm:p-8">
         <ClinicLogo />
         {children}

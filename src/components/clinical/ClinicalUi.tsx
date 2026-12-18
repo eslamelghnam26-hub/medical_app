@@ -93,7 +93,7 @@ export function FormDialog({
   }, [])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]" dir="rtl" lang="ar">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]" dir="rtl" lang="ar-EG">
       <form
         ref={dialogRef}
         role="dialog"

@@ -20,7 +20,7 @@ export type Navigate = (route: AppRoute, query?: Record<string, string>) => void
 export const routeTitles: Record<AppRoute, string> = {
   login: 'تسجيل الدخول',
   activate: 'تفعيل الحساب',
-  owner: 'لوحة مالك المنصة',
+  owner: 'إدارة المركز الطبي',
   portal: 'بوابة المريض الرقمية',
   dashboard: 'لوحة الطبيب والمواعيد',
   reception: 'لوحة تحكم الاستقبال',
@@ -29,7 +29,7 @@ export const routeTitles: Record<AppRoute, string> = {
   prescriptions: 'الروشتات والأدوية',
   labs: 'المختبر والفحوصات',
   billing: 'الفوترة والتحصيل',
-  settings: 'إدارة العيادة والمراكز',
+  settings: 'إعدادات المركز الطبي',
   clinics: 'اختيار العيادة',
 }
 

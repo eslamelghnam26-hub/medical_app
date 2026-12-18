@@ -82,7 +82,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
   const [registrationNotice, setRegistrationNotice] = useState<string | null>(null)
 
   return (
-    <main dir="rtl" lang="ar" className="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <main dir="rtl" lang="ar-EG" className="min-h-screen bg-slate-50 font-sans text-slate-900">
       <div className="mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(420px,520px)]">
         <section className="hidden flex-col justify-between bg-brand-950 p-8 text-white lg:flex xl:p-12">
           <div className="flex items-center justify-between">

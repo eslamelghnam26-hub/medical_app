@@ -45,6 +45,10 @@ coverage/
 # Local test outputs
 test-results/
 playwright-report/
+playwright-report-vercel/
+playwright-results/
+playwright-results-live/
+playwright-results-vercel/
 
 
 .vercel

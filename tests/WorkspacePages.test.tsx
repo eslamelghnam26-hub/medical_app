@@ -26,7 +26,12 @@ vi.mock('../src/lib/clinicalApi', () => ({
 }))
 
 vi.mock('../src/lib/clinicApi', () => ({
-  clinicApi: { getSettings: vi.fn(), listBranches: vi.fn(), listDoctors: vi.fn() },
+  clinicApi: {
+    getSettings: vi.fn(),
+    listBranches: vi.fn(),
+    listDepartments: vi.fn(),
+    listDoctors: vi.fn(),
+  },
 }))
 
 const api = vi.mocked(clinicalApi)
@@ -48,6 +53,10 @@ function setupList(empty = false) {
     pageSize: 50,
   })
   api.listPatients.mockResolvedValue({ items: [patient], total: 1, page: 1, pageSize: 100 })
+  vi.mocked(clinicApi.listDepartments).mockResolvedValue({
+    items: [{ id: '22222222-2222-4222-8222-222222222222', name: 'عيادة القلب' }],
+    total: 1,
+  } as never)
   vi.mocked(clinicApi.listDoctors).mockResolvedValue({ items: [], total: 0 })
 }
 
@@ -113,12 +122,20 @@ describe('ReceptionWorkspacePage (M-9)', () => {
     expect(api.createAppointment).not.toHaveBeenCalled()
 
     fireEvent.change(within(dialog).getByLabelText(/المريض/), { target: { value: patient.id } })
+    fireEvent.change(within(dialog).getByRole('combobox', { name: /العيادة/ }), {
+      target: { value: '22222222-2222-4222-8222-222222222222' },
+    })
     fireEvent.change(within(dialog).getByLabelText(/الوقت \(توقيت العيادة\)/), { target: { value: '2026-02-14T09:00' } })
     fireEvent.change(within(dialog).getByLabelText(/المدة بالدقائق/), { target: { value: '30' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'حجز' }))
     await waitFor(() => {
       expect(api.createAppointment).toHaveBeenCalledWith(
-        expect.objectContaining({ patientId: patient.id, startAt: '2026-02-14T09:00', durationMinutes: 30 }),
+        expect.objectContaining({
+          patientId: patient.id,
+          departmentId: '22222222-2222-4222-8222-222222222222',
+          startAt: '2026-02-14T09:00',
+          durationMinutes: 30,
+        }),
       )
     })
   })

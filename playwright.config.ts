@@ -5,17 +5,33 @@ const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
   testDir: './e2e',
+  outputDir: './playwright-results',
   testMatch: '**/*.pw.ts',
-  fullyParallel: true,
+  // The mock suite shares one Vite dev server. Running the three browser
+  // projects in parallel can starve Chromium's initial module/auth load on
+  // constrained machines, so collect tests serially for stable results.
+  fullyParallel: false,
+  workers: 1,
   forbidOnly: Boolean(process.env.CI),
-  retries: 0,
-  reporter: 'list',
+  retries: process.env.CI ? 2 : 0,
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: 'playwright-report' }],
+  ],
   use: {
     baseURL,
-    trace: 'on-first-retry',
-    locale: 'ar-SA',
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    locale: 'ar-EG',
+    timezoneId: 'Africa/Cairo',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  expect: { timeout: 10_000 },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
   webServer: {
     command: `npm run dev -- --port ${port} --strictPort --host 127.0.0.1`,
     url: baseURL,

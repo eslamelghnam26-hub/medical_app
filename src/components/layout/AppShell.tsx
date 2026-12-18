@@ -142,7 +142,7 @@ export function AppShell({
   }
 
   return (
-    <main dir="rtl" lang="ar" className="min-h-screen overflow-x-hidden bg-slate-50 font-sans text-slate-900">
+    <main dir="rtl" lang="ar-EG" className="min-h-screen overflow-x-hidden bg-slate-50 font-sans text-slate-900">
       <div className="flex min-h-screen w-full flex-col lg:flex-row">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between bg-white shadow-card lg:flex">
           <div>

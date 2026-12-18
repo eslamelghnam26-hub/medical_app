@@ -14,6 +14,7 @@ const apiBaseUrl = `http://127.0.0.1:${apiPort}/api/v1`
 
 export default defineConfig({
   testDir: './e2e-live',
+  outputDir: './playwright-results-live',
   testMatch: '**/*.pw.ts',
   fullyParallel: false,
   workers: 1,
@@ -25,8 +26,8 @@ export default defineConfig({
   use: {
     baseURL: webBaseUrl,
     trace: 'retain-on-failure',
-    locale: 'ar-SA',
-    timezoneId: 'Asia/Riyadh',
+    locale: 'ar-EG',
+    timezoneId: 'Africa/Cairo',
   },
   projects: [{ name: 'chromium-live', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
